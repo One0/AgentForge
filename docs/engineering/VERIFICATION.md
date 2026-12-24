@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | ED25519 verified across `79d4516`..`6571c0d` | PASS |
+| Signed commits | ED25519 verified across `79d4516`..`bd082b4` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -76,7 +76,18 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 008 — The Command Center (2026-12-24)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| `@tanstack/react-query` install & `pnpm peers check` | Pending Step 1 | NOT RUN |
-| `make web-check` (lint, tsc, Vitest, build) | Pending implementation | NOT RUN |
-| `make secret-check` (`gitleaks git . --redact`) | Pending implementation | NOT RUN |
-| GitHub Actions CI (PR #6) | Pending PR creation | NOT RUN |
+| `pnpm peers check` (after `@tanstack/react-query`) | `No peer dependency issues found` | PASS |
+| `make web-check` (local, Node `v24.22.1`) | `eslint` clean; `tsc` clean; `Vitest` `6/14 passed` (`1.20s`); `next build` (`16.5.3` Turbopack, `664ms`) | PASS |
+| Post-commit `make secret-check` | `17 commits scanned`, `~839.35 KB` in `452ms`, `no leaks found` | PASS |
+| Manual browser check (`http://localhost:3000`) | Owner-confirmed after PR #6 checks | PASS |
+| `apps/web/AGENTS.md` audit | Auto-generated Next.js 16 note (`17` lines); committed to keep tree clean | PASS |
+| GitHub Actions CI (`PR #6`, `bd082b4`) | Run `51565869292` (`57s`): `Backend` `18s` + `MySQL 8.4` `37s` + `Frontend` `36s` | PASS |
+| PR #6 merged into `main` | Merge commit `34870d4` (`21 files changed`) | PASS |
+
+## Mission 009 — The Model Gateway (2026-12-24)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| `make api-check` (Ruff, `mypy --strict`, `pytest` + cov) | Pending local execution | NOT RUN |
+| `make web-check` (ESLint, `tsc`, `Vitest`, `next build`) | Pending local execution | NOT RUN |
+| `make secret-check` (`gitleaks git . --redact`) | Pending local execution | NOT RUN |
+| GitHub Actions CI (PR #7) | Pending PR creation | NOT RUN |
