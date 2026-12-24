@@ -12,10 +12,14 @@ authors = [
     { name = "Internet Terminal Advanced Technologies Sp. z o.o." },
 ]
 dependencies = [
+    "alembic>=1.20.1",
+    "cryptography>=51.0.1",
     "fastapi>=0.168.4",
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "pymysql>=1.2.4",
+    "sqlalchemy>=2.1.10",
     "uvicorn>=0.58.0",
 ]
 

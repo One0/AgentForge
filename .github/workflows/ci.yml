@@ -46,3 +46,57 @@ jobs:
 
       - name: Tests with coverage (pytest)
         run: uv run pytest
+
+  mysql-migrations:
+    name: MySQL 8.4 (migrations and readiness)
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_local_only_not_secret
+          MYSQL_DATABASE: agentforge_ci
+          MYSQL_USER: agentforge_ci
+          MYSQL_PASSWORD: ci_app_local_only_not_secret
+        ports:
+          - 127.0.0.1:3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=15
+    env:
+      AGENTFORGE_ENV: test
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: agentforge_ci
+      MYSQL_USER: agentforge_ci
+      MYSQL_PASSWORD: ci_app_local_only_not_secret
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup uv and Python
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version-file: .python-version
+
+      - name: Install dependencies from lockfile
+        run: uv sync --frozen --dev
+
+      - name: Verify Alembic upgrade, downgrade, and re-upgrade
+        run: |
+          uv run alembic upgrade head
+          uv run alembic current
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+
+      - name: Verify readiness probe against live MySQL 8.4
+        run: |
+          uv run python -c "from agentforge_api.core.config import get_settings; from agentforge_api.core.database import check_database_connection; assert check_database_connection(get_settings()) == 'ok'"
