@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | ED25519 verified across `79d4516`..`099717e` | PASS |
+| Signed commits | ED25519 verified across `79d4516`..`6571c0d` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -65,7 +65,18 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 007 — The Forge Foundation (2026-12-24)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| npm package versions & `peerDependencies` check | Pending Step 2 execution | NOT RUN |
-| `apps/web` scaffold & `DESIGN V2` shell | Pending version check | NOT RUN |
-| Frontend lint, typecheck, `Vitest` & build | Pending scaffold | NOT RUN |
-| CI `frontend-quality` job | Pending PR #5 | NOT RUN |
+| `pnpm` supply-chain & peers check | `Lockfile passes supply-chain policies`; `No peer dependency issues found` (`eslint@9.39.5` deprecated note accepted) | PASS |
+| `make web-check` (local, Node `v24.22.1`) | `eslint` clean; `next typegen && tsc --noEmit` clean; `Vitest` `v5.1.2` `3/7 passed` (`951ms`, no config warnings); `next build` (`16.5.3` Turbopack) | PASS |
+| `tsconfig.tsbuildinfo` untracked | Removed from index, `*.tsbuildinfo` ignored | PASS |
+| Post-commit `make secret-check` | `15 commits scanned`, `~777.58 KB` in `417ms`, `no leaks found` | PASS |
+| ED25519 SSH signatures (`a165d4a`, `5c90b15`, `6571c0d`) | `Good "git" signature`, `noreply` author email | PASS |
+| GitHub Actions CI (`PR #5`, `6571c0d`) | Run `51561574297` (`46s`): `Backend` `12s` + `Frontend` `35s` + `MySQL 8.4` `39s` | PASS |
+| PR #5 merged into `main` | Merge commit `24960d1` (`33 files changed`) | PASS |
+
+## Mission 008 — The Command Center (2026-12-24)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| `@tanstack/react-query` install & `pnpm peers check` | Pending Step 1 | NOT RUN |
+| `make web-check` (lint, tsc, Vitest, build) | Pending implementation | NOT RUN |
+| `make secret-check` (`gitleaks git . --redact`) | Pending implementation | NOT RUN |
+| GitHub Actions CI (PR #6) | Pending PR creation | NOT RUN |
