@@ -10,6 +10,7 @@ from agentforge_api.modules.providers.adapters.base import (
     ModelRequest,
     ModelResponse,
     ProviderHealth,
+    ProviderHealthState,
 )
 from agentforge_api.modules.providers.adapters.openai_compat import (
     build_chat_body,
@@ -69,7 +70,11 @@ class LMStudioAdapter:
             )
         except AppError as exc:
             latency_ms = int(round((time.perf_counter() - started) * 1000))
-            state = "unreachable" if exc.code in {"provider_unreachable", "provider_timeout"} else "error"
+            state: ProviderHealthState = (
+                "unreachable"
+                if exc.code in {"provider_unreachable", "provider_timeout"}
+                else "error"
+            )
             return ProviderHealth(
                 provider_slug=self.slug,
                 provider_type=self.provider_type,

@@ -167,7 +167,9 @@ class ModelGatewayService:
                 default_model=adapter.default_model,
                 is_local=adapter.is_local,
                 is_demo=adapter.is_demo,
-                egress_blocked=(not adapter.is_local and not self._settings.agentforge_allow_cloud_egress),
+                egress_blocked=(
+                    not adapter.is_local and not self._settings.agentforge_allow_cloud_egress
+                ),
                 api_key_env_var=adapter.api_key_env_var,
                 key_configured=self._is_key_configured(adapter),
             )
@@ -179,7 +181,9 @@ class ModelGatewayService:
             correlation_id=correlation_id_var.get(),
         )
 
-    async def test_provider(self, slug: str, *, timeout_seconds: float = 10.0) -> ProviderTestResponse:
+    async def test_provider(
+        self, slug: str, *, timeout_seconds: float = 10.0
+    ) -> ProviderTestResponse:
         adapter = self._get_adapter(slug)
         self._enforce_egress_policy(adapter, event_type="model_gateway.provider_tested")
         health = await adapter.check_connection(timeout_seconds)

@@ -16,6 +16,7 @@ from agentforge_api.core.errors import AppError
 from agentforge_api.main import create_app
 from agentforge_api.modules.audit.models import AuditLogRecord
 from agentforge_api.modules.providers import service as provider_service
+from agentforge_api.modules.providers.adapters.base import ProviderAdapter
 from agentforge_api.modules.providers.adapters.demo import DemoAdapter
 from agentforge_api.modules.providers.adapters.lm_studio import LMStudioAdapter
 from agentforge_api.modules.providers.adapters.openai_cloud import OpenAICloudAdapter
@@ -124,7 +125,13 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
         if request.url.path.endswith("/models"):
             return httpx.Response(
                 200,
-                json={"data": [{"id": "bionic-flint-24b", "owned_by": "local"}, "bad-item", {"id": ""}]},
+                json={
+                    "data": [
+                        {"id": "bionic-flint-24b", "owned_by": "local"},
+                        "bad-item",
+                        {"id": ""},
+                    ]
+                },
             )
         attempts["count"] += 1
         if attempts["count"] == 1:
@@ -242,7 +249,10 @@ def test_persist_audit_log_handles_unconfigured_and_db_errors(
     fake_session.commit.side_effect = SQLAlchemyError("down")
 
     def fake_gen():  # type: ignore[no-untyped-def]
-        yield fake_session
+        try:
+            yield fake_session
+        finally:
+            fake_session.close()
 
     monkeypatch.setattr(provider_service, "get_db_session", fake_gen)
     ok = persist_audit_log(_IsolatedSettings(mysql_password=SecretStr("local-pass")), record)
@@ -276,7 +286,7 @@ def test_gateway_routes_enforce_cloud_egress_and_audit_redaction() -> None:
         openai_api_key=SecretStr(fake_key),
     )
     app = create_app(settings_blocked)
-    adapters = {
+    adapters: dict[str, ProviderAdapter] = {
         "demo": DemoAdapter(),
         "openai": OpenAICloudAdapter(
             api_key_loader=lambda: fake_key,

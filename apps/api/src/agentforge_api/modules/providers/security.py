@@ -87,7 +87,9 @@ def validate_provider_url(
             message="Ambiguous numeric IP literals are not allowed.",
         )
 
-    if ip_obj is not None and (ip_obj.is_link_local or ip_obj.is_unspecified or ip_obj.is_multicast):
+    if ip_obj is not None and (
+        ip_obj.is_link_local or ip_obj.is_unspecified or ip_obj.is_multicast
+    ):
         raise AppError(
             code="ssrf_blocked",
             status_code=400,
