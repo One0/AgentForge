@@ -100,3 +100,38 @@ jobs:
       - name: Verify readiness probe against live MySQL 8.4
         run: |
           uv run python -c "from agentforge_api.core.config import get_settings; from agentforge_api.core.database import check_database_connection; assert check_database_connection(get_settings()) == 'ok'"
+
+  frontend-quality:
+    name: Frontend (lint, typecheck, test, build)
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies from lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint (ESLint)
+        run: pnpm --filter @agentforge/web lint
+
+      - name: Type check (Next typegen + tsc)
+        run: pnpm --filter @agentforge/web typecheck
+
+      - name: Tests (Vitest)
+        run: pnpm --filter @agentforge/web test
+
+      - name: Production build (Next.js)
+        run: pnpm --filter @agentforge/web build

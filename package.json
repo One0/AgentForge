@@ -1,0 +1,19 @@
+{
+  "name": "agentforge-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentForge local-first AI agent orchestration monorepo",
+  "author": "Internet Terminal Advanced Technologies Sp. z o.o.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "web:dev": "pnpm --filter @agentforge/web dev",
+    "web:lint": "pnpm --filter @agentforge/web lint",
+    "web:typecheck": "pnpm --filter @agentforge/web typecheck",
+    "web:test": "pnpm --filter @agentforge/web test",
+    "web:build": "pnpm --filter @agentforge/web build"
+  }
+}
