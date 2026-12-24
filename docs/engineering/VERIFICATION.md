@@ -19,18 +19,19 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 002 — Git Identity & Signing (2026-12-24)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| `user.name` / `user.email` | `One0` / configured locally (redacted) | PASS |
+| `user.name` / `user.email` | Global `One0` (local repo set to company author); GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Initial signed commit | Verified `Good "git" signature` (ED25519) on pre-amend root commit `b7ce18c`; re-verify after amend | PASS |
+| Signed commits | Verified `Good "git" signature` (ED25519) on `79d4516` and `a1f6625` | PASS |
 
-## Mission 003 — Repository Foundation (2026-12-24)
+## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Local Git init (`main`) | `git branch --show-current` returned `main` | PASS |
-| `LICENSE` (Apache-2.0) | Verified Apache License Version 2.0 header | PASS |
+| Local Git init (`main`) | Default branch `main` | PASS |
+| `LICENSE` (Apache-2.0) | Detected by GitHub API as `apache-2.0` (`Apache License 2.0`); appendix updated | PASS |
 | `Makefile` targets (`help`, `check-env`) | Executed cleanly with valid tabs | PASS |
 | `compose.yaml` validation | `make compose-validate` -> `PASS: compose.yaml valid` | PASS |
-| Secret scan (`gitleaks`) | `scanned ~68373 bytes in 38.1ms`, `no leaks found` | PASS |
-| Tracked-file cleanliness | Found unexpected `temp.md` in `b7ce18c`; pending removal + amend + re-scan | BLOCKED |
-| Public repo creation & push (`One0/AgentForge`) | Owner approved `--public`; pending cleanup before push | NOT RUN |
+| Secret scan (`gitleaks`) | `scanned ~42211 bytes in 7.81ms`, `no leaks found` | PASS |
+| Tracked-file cleanliness | `26` tracked files; `temp.md` removed before root push | PASS |
+| Public repo creation & push (`One0/AgentForge`) | `gh repo view`: `PUBLIC`, `main`, `https://github.com/One0/AgentForge` | PASS |
+| Author metadata PR (`chore/update-author-metadata`) | `NOTICE`, `LICENSE`, `CHANGELOG`, `ADR-0002`, docs committed (`a1f6625`); `README.md` fix & PR pending | NOT RUN |
