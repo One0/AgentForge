@@ -10,9 +10,10 @@ import {
   Sun,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 
+import { CommandPalette } from "@/features/command-palette/command-palette";
 import { publicEnv } from "@/shared/config/env";
 import { NAV_ITEMS, NAV_SECTIONS } from "@/shared/config/navigation";
 import {
@@ -33,7 +34,9 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   const theme = useSyncExternalStore(
     subscribePreferences,
@@ -55,6 +58,17 @@ export function AppShell({ children }: AppShellProps) {
   useEffect(() => {
     document.documentElement.dataset.reducedMotion = reducedMotion ? "true" : "false";
   }, [reducedMotion]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const toggleTheme = () => {
     setThemePreference(theme === "dark" ? "light" : "dark");
@@ -108,13 +122,15 @@ export function AppShell({ children }: AppShellProps) {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            disabled
-            title="Command Palette planned for Mission 008"
-            className="hidden items-center gap-2 rounded-md border border-[var(--af-border)] bg-[var(--af-surface-muted)] px-3 py-1.5 text-xs text-[var(--af-text-muted)] opacity-75 md:inline-flex"
+            onClick={() => setPaletteOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={paletteOpen}
+            aria-label="Open command palette"
+            className="inline-flex items-center gap-2 rounded-md border border-[var(--af-border)] bg-[var(--af-surface-muted)] px-3 py-1.5 text-xs text-[var(--af-text-muted)] transition-colors hover:border-[var(--af-blue)]/50 hover:text-[var(--af-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--af-blue)]"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Command Palette</span>
-            <kbd className="rounded border border-[var(--af-border)] bg-[var(--af-surface)] px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="hidden sm:inline">Command Palette</span>
+            <kbd className="hidden rounded border border-[var(--af-border)] bg-[var(--af-surface)] px-1.5 py-0.5 font-mono text-[10px] sm:inline">
               ⌘K
             </kbd>
           </button>
@@ -233,9 +249,20 @@ export function AppShell({ children }: AppShellProps) {
           </span>
         </div>
         <div className="font-mono text-xs">
-          AgentForge Progress: <span className="text-[var(--af-text)]">Level 5 • 600 XP</span>
+          AgentForge Progress: <span className="text-[var(--af-text)]">Level 6 • 750 XP</span>
         </div>
       </footer>
+
+      {paletteOpen ? (
+        <CommandPalette
+          theme={theme}
+          reducedMotion={reducedMotion}
+          onClose={() => setPaletteOpen(false)}
+          onNavigate={(href) => router.push(href)}
+          onToggleTheme={toggleTheme}
+          onToggleReducedMotion={toggleReducedMotion}
+        />
+      ) : null}
     </div>
   );
 }
