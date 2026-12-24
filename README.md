@@ -32,13 +32,15 @@ make db-status
 ## Documentation
 
 * [AI Collaboration Guide (`AGENTS.md`)](AGENTS.md)
-* [Project State](https://www.google.com/search?q=docs/engineering/PROJECT_STATE.md)
-* [AI Handoff](https://www.google.com/search?q=docs/engineering/AI_HANDOFF.md)
-* [Verification Log](https://www.google.com/search?q=docs/engineering/VERIFICATION.md)
-* [Mission Progress](https://www.google.com/search?q=docs/missions/PROGRESS.md)
-* [Design V2 Summary](https://www.google.com/search?q=docs/design/DESIGN_V2_SUMMARY.md)
-* [Architecture Decision Records](https://www.google.com/search?q=docs/architecture/adr/)
+* [Project State](docs/engineering/PROJECT_STATE.md)
+* [AI Handoff](docs/engineering/AI_HANDOFF.md)
+* [Verification Log](docs/engineering/VERIFICATION.md)
+* [Mission Progress](docs/missions/PROGRESS.md)
+* [Design V2 Summary](docs/design/DESIGN_V2_SUMMARY.md)
+* [Architecture Decision Records](docs/architecture/adr/)
 
-## License
+## Author & License
 
-Licensed under the [Apache License, Version 2.0](https://www.google.com/search?q=LICENSE). See [NOTICE](https://www.google.com/search?q=NOTICE).
+**Author & Copyright Holder:** Internet Terminal Advanced Technologies Sp. z o.o.
+
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).

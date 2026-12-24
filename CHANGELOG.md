@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Updated author and copyright holder metadata to `Internet Terminal Advanced Technologies Sp. z o.o.` in `NOTICE`, `LICENSE` appendix, `README.md`, `ADR-0002`, and project continuity docs.
+
 ### Added
 
 * Repository foundation files (`.gitignore`, `.gitattributes`, `.editorconfig`, `.python-version`, `.env.example`, `Makefile`, `compose.yaml`).
