@@ -1,0 +1,15 @@
+
+# Changelog
+
+All notable changes to AgentForge will be documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+* Repository foundation files (`.gitignore`, `.gitattributes`, `.editorconfig`, `.python-version`, `.env.example`, `Makefile`, `compose.yaml`).
+* Apache-2.0 license (`LICENSE`, `NOTICE`) and open-source governance (`README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/PULL_REQUEST_TEMPLATE.md`).
+* AI collaboration contract (`AGENTS.md`) and continuity docs (`PROJECT_STATE.md`, `AI_HANDOFF.md`, `VERIFICATION.md`, `PROGRESS.md`).
+* Architecture Decision Records `ADR-0001` through `ADR-0005`.
+* Accepted **DESIGN V2** specification summary (`docs/design/DESIGN_V2_SUMMARY.md`).

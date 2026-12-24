@@ -1,0 +1,27 @@
+# Optional MySQL 8.4 LTS alternative for developers not using native macOS Homebrew MySQL.
+# Do not run simultaneously with native MySQL on the same port (override MYSQL_PORT in .env if needed).
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: agentforge-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-agentforge}"
+      MYSQL_USER: "${MYSQL_USER:-agentforge_app}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - agentforge_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  agentforge_mysql_data:
