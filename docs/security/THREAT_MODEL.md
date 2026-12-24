@@ -1,0 +1,59 @@
+# AgentForge Threat Model (STRIDE)
+
+- **Version Target:** `v0.1.0 — Genesis` (living document updated with every security-relevant milestone)
+- **Last Updated:** 2026-12-24
+- **Baseline Commit:** `main` @ `4ea9c3d`
+- **Frameworks Referenced:** STRIDE, OWASP Top 10, OWASP Top 10 for LLM Applications, Least Privilege, Defense in Depth
+
+## 1. Protected Assets
+
+1. **Local source code & project files** on the developer's workstation.
+2. **API credentials & DB secrets** (`.env`, `MYSQL_PASSWORD`, future `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY`, GitHub tokens).
+3. **Host OS & network integrity** (preventing unintended shell commands, arbitrary file writes, or SSRF).
+4. **Database & audit trail integrity** (`providers`, `audit_logs`, future runs and approvals).
+5. **Developer trust in Demo vs Live outputs** (preventing spoofed/hallucinated statuses or unapproved GitHub actions).
+
+## 2. Trust Boundaries
+
+- **TB-1:** Browser / HTTP client -> FastAPI (`apps/api`)
+- **TB-2:** FastAPI -> MySQL `8.4` (`127.0.0.1:3309` dev / `3306` CI)
+- **TB-3:** FastAPI -> Local LM Studio (`127.0.0.1:1234/v1`)
+- **TB-4:** FastAPI -> External Cloud LLM APIs (gated by `AGENTFORGE_ALLOW_CLOUD_EGRESS`)
+- **TB-5:** External / LLM-generated content (prompts, diffs, repo files, tool outputs) -> AgentForge logic & UI
+- **TB-6:** Local developer workspace / `.env` -> Git repository / public GitHub (`One0/AgentForge`)
+
+---
+
+## 3. STRIDE Analysis
+
+*(Status labels describe the exact state on `main` @ `4ea9c3d`: **Implemented**, **Partial**, or **Planned**.)*
+
+| ID | Category | Threat Scenario | LLM / OWASP Angle | Mitigation | Status |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **T-01** | **Spoofing** | Forged `X-Correlation-ID` injects newlines or bogus log entries (log injection / CRLF). | Injection / Logging | Regex allowlist `^[A-Za-z0-9._\-]{1,64}$` in `main.py`; invalid values replaced by `uuid4().hex`; single-line JSON formatter in `logging.py`. | **Implemented** |
+| **T-02** | **Spoofing** | Unauthorized caller hits API if host port is exposed on shared LAN/Wi-Fi. | Broken Access Control | Default host `127.0.0.1`; `compose.yaml` binds strictly to `127.0.0.1`. Add explicit auth/session control before any non-loopback deployment. | **Partial** (loopback-only assumption) |
+| **T-03** | **Tampering** | Malicious or buggy agent modifies GitHub repository (`push`, `merge`, `release`) or deletes local files without consent. | Excessive Agency (LLM) | Read-only GitHub defaults; mandatory Human Approval Gates; `shell:exec` locked by default in design. Enforcement built in `v0.2`–`v0.3`. | **Planned** (`v0.2`–`v0.3`) |
+| **T-04** | **Tampering** | Prompt injection inside repository README/code/issues tricks an agent into bypassing role limits or invoking tools. | Prompt Injection (LLM) | Treat all repo/model outputs as untrusted; separate instructions from data; strict Pydantic validation; least-privilege tool allowlists + approval gates. Detection alone is not treated as a full defense. | **Planned** (`v0.1`–`v0.3`) |
+| **T-05** | **Tampering** | SQL injection or unsafe DSN interpolation via DB password characters (`@`, `/`, `:`). | SQL Injection | SQLAlchemy 2 parameterized queries and `URL.create()` in `core/database.py`; Alembic offline mode hides passwords. | **Implemented** |
+| **T-06** | **Repudiation** | Agent or user performs a sensitive config/policy change with no verifiable record. | Audit & Accountability | `audit_logs` table and `build_audit_log()` with `correlation_id` implemented; DB-level append-only / tamper-evident controls and full router wiring remain pending. | **Partial** (schema & helper ready) |
+| **T-07** | **Info Disclosure** | API keys, DB passwords, Bearer tokens, or private keys leak via logs, stack traces, `/system/status`, or DB dumps. | Sensitive Info Disclosure (LLM & OWASP) | `SecretStr` in `config.py`; `redaction.py` scrubs logs/errors/audit JSON; `500` hides internals; `/docs` disabled in `production`; `providers` stores `api_key_env_var` only. | **Implemented** |
+| **T-08** | **Info Disclosure** | Local source code is silently sent to a third-party cloud LLM API. | Data Exfiltration / Privacy | `AGENTFORGE_ALLOW_CLOUD_EGRESS=false` default; `ADR-0006` fail-closed `403 cloud_egress_denied` gate; UI policy toggle in `DESIGN V2`. | **Partial** (config flag ready; gateway enforcement in `Mission 009`) |
+| **T-09** | **Info Disclosure** | Secrets accidentally committed to public GitHub (`One0/AgentForge`). | Credential Leakage | `.gitignore` blocks `.env`, keys, certs; local `.env` `chmod 600`; `gitleaks git . --no-banner --redact` via `make secret-check` + working-dir audit `make secret-check-dir`. | **Implemented** (local; CI job planned) |
+| **T-10** | **Info Disclosure / SSRF** | User-supplied provider `base_url` probes internal services or cloud metadata (`169.254.169.254`), or `api_key_env_var` reads unintended env vars (e.g., `MYSQL_PASSWORD`). | SSRF / Insecure Config | Currently `config.py` checks `http`/`https` scheme and netloc only. `Mission 009` must add explicit env-var allowlisting, metadata-IP blocking, credential stripping, and redirect controls per `ADR-0006`. | **Planned** (`Mission 009` blocker) |
+| **T-11** | **DoS** | Runaway agent loop, oversized prompt, hung upstream model, or deeply nested JSON exhausts memory/time/budget. | Unbounded Consumption (LLM) | `redaction.py` caps recursion (`max_depth=8`); `providers` enforces `timeout_seconds >= 1` and `max_retries <= 10`; `connect_timeout` defaults to `3s`. Request/token/step runtime enforcement due in `Mission 009`–`014`. | **Partial** |
+| **T-12** | **Elevation of Privilege** | AI-generated shell command or file path escapes workspace (`../../`, command injection) or XSS renders untrusted model Markdown in Web UI. | Command Injection / Path Traversal / Improper Output Handling (LLM) | Security headers (`nosniff`, `DENY`, `no-referrer`) already in `apps/api`. Future `apps/web` must sanitize rendered Markdown/HTML (no raw `dangerouslySetInnerHTML`), and `v0.3` tool execution must use real isolation (not just command allowlists). | **Partial** (headers implemented; tool sandbox & UI escaping planned) |
+| **T-13** | **Supply Chain** | Compromised PyPI/npm package or mutable GitHub Action tag injects malicious code into builds/CI. | Vulnerable Components / Supply Chain | `uv.lock` with `--frozen` in CI; `persist-credentials: false`; read-only `permissions: contents: read`. Pending: SHA-pinning Actions (also clears Node 20 deprecation upgrades), Dependabot, CodeQL, Trivy, SBOM. | **Partial** |
+
+---
+
+## 4. Residual Risks & Priority Backlog
+
+1. **High (before `Mission 009` merge):** Implement SSRF policy checks, `api_key_env_var` allowlist, and hard `cloud_egress_denied` enforcement before enabling any live HTTP calls to provider URLs.
+2. **Medium (before `v0.1.0` release):** Upgrade/SHA-pin GitHub Actions (`actions/checkout`, `astral-sh/setup-uv`), add automated `gitleaks` CI check, and add `dependabot.yml` + `CodeQL`.
+3. **Medium (before `apps/web` merge in `Mission 008`):** Ensure rendered model outputs, activity logs, and diffs are escaped by default and covered by XSS regression tests.
+4. **High (before `v0.3.0` tool execution):** Design and test real OS/container isolation before allowing execution of any untrusted AI-generated code or commands.
+5. **Known Non-Blocking Warning:** `StarletteDeprecationWarning` (`httpx` with `starlette.testclient`) tracked for maintenance review.
+
+## 5. Reporting Security Issues
+
+See [SECURITY.md](../../SECURITY.md) — please report vulnerabilities privately rather than in public GitHub issues.

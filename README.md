@@ -31,13 +31,16 @@ make db-status
 
 ## Documentation
 
-* [AI Collaboration Guide (`AGENTS.md`)](AGENTS.md)
-* [Project State](docs/engineering/PROJECT_STATE.md)
-* [AI Handoff](docs/engineering/AI_HANDOFF.md)
-* [Verification Log](docs/engineering/VERIFICATION.md)
-* [Mission Progress](docs/missions/PROGRESS.md)
-* [Design V2 Summary](docs/design/DESIGN_V2_SUMMARY.md)
-* [Architecture Decision Records](docs/architecture/adr/)
+- [AI Collaboration Guide (`AGENTS.md`)](AGENTS.md)
+- [Architecture Overview (C4 & Sequences)](docs/architecture/ARCHITECTURE.md)
+- [Database Design & ERD](docs/architecture/ERD.md)
+- [STRIDE Threat Model](docs/security/THREAT_MODEL.md)
+- [Architecture Decision Records](docs/architecture/adr/)
+- [Design V2 Summary](docs/design/DESIGN_V2_SUMMARY.md)
+- [Project State](docs/engineering/PROJECT_STATE.md)
+- [AI Handoff](docs/engineering/AI_HANDOFF.md)
+- [Verification Log](docs/engineering/VERIFICATION.md)
+- [Mission Progress](docs/missions/PROGRESS.md)
 
 ## Author & License
 

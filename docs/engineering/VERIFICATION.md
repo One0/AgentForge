@@ -12,7 +12,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Node.js / pnpm | `v24.22.1` / `12.25.1` | PASS |
 | `uv` | `0.13.14` | PASS |
 | Newer Python builds | `3.14.10`, `3.14.7`, `3.13.18` detected | PASS |
-| MySQL formulas | `mysql 26.10.0_1` & `mysql@8.4 8.4.13_1` installed (`which mysql` -> `8.4.13_1`) | PASS |
+| MySQL formulas | `mysql 26.10.0_1` & `mysql@8.4 8.4.13_1` installed; `/opt/homebrew/var/mysql` holds `261000` (`acore_*`) | PASS |
 | Docker | `29.8.2` | PASS |
 | LM Studio (`:1234`) | Local server was not running during audit | NOT RUN |
 
@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | Verified ED25519 signatures on `79d4516`, `a1f6625`, `9c777bc`, `948fd58` | PASS |
+| Signed commits | ED25519 verified across `79d4516`..`e5cf034` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -38,15 +38,24 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `Ruff` lint & format | `All checks passed!`, `16 files already formatted` | PASS |
 | `mypy src tests` (`--strict`) | `Success: no issues found in 16 source files` | PASS |
 | `pytest` + branch coverage (`>= 85%`) | `19 passed, 1 warning in 0.40s`, `97.60%` coverage | PASS |
-| Secret scan (`gitleaks`) | `~338.45 KB` in `87.8ms`, `no leaks found` | PASS |
 | GitHub Actions CI (`PR #2`, `948fd58`) | Run `51513394026` (`12s` check / `17s` workflow) | PASS |
 | PR #2 merged into `main` | Merge commit `ab65a30` | PASS |
 
 ## Mission 005 — The Database Keeper (2026-12-24)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Existing `/opt/homebrew/var/mysql` safety audit | `23911` entries detected; pending Step 0 inspection | BLOCKED |
-| Backend unit gate (`make api-check`) | Pending execution | NOT RUN |
-| Secret scan (`gitleaks`) | Pending execution | NOT RUN |
-| Local MySQL 8.4 migration test | Pending safe MySQL start | NOT RUN |
-| CI `mysql-migrations` job (`mysql:8.4`) | Pending PR #3 | NOT RUN |
+| Existing `/opt/homebrew/var/mysql` safety audit | Identified `261000` (`acore_*`) and `MY-014061` downgrade block; left untouched | PASS |
+| Local Docker `mysql:8.4` (`127.0.0.1:3309`) | Container `healthy`; `.env` `chmod 600` and gitignored | PASS |
+| Local Alembic cycle & readiness probe | `upgrade` -> `downgrade base` -> `upgrade head` (`0001_initial_core_tables`); `DB_CHECK: ok`; tables verified | PASS |
+| `make api-check` (local, Python `3.14.7`) | `Ruff` clean (`24 files`), `mypy` clean (`22 source files`), `25 passed, 1 warning in 1.08s`, `96.67%` coverage | PASS |
+| Secret scan (`gitleaks git . --redact`) | `10 commits scanned`, `no leaks found` (2 expected hits in gitignored `.env` only during `dir` scan) | PASS |
+| GitHub Actions CI (`PR #3`, `e5cf034`) | Run `51517070611` (`47s`): `Backend` `19s` + `MySQL 8.4` `28s`; `python-version-file` annotation resolved | PASS |
+| PR #3 merged into `main` | Merge commit `4ea9c3d` | PASS |
+
+## Mission 006 — The Architecture Blueprint (2026-12-24)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Relative Markdown links & Mermaid fence check | Pending local Verification script | NOT RUN |
+| `Makefile` `secret-check` (`gitleaks git .`) | Pending local execution | NOT RUN |
+| GitHub Actions CI (PR #4) | Pending PR creation | NOT RUN |
+| Mermaid visual render on GitHub | Pending PR preview inspection | NOT RUN |
