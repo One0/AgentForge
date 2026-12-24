@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     mysql_database: str = "agentforge"
     mysql_user: str = "agentforge_app"
     mysql_password: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    mysql_connect_timeout_seconds: int = Field(default=3, ge=1, le=30)
 
     lm_studio_base_url: str = "http://127.0.0.1:1234/v1"
     lm_studio_default_model: str = "bionic-flint-24b"

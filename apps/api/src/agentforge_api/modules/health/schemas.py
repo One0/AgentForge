@@ -1,4 +1,4 @@
-"""Response schemas for health and system status endpoints."""
+"""Response schemas for health, readiness, and system status endpoints."""
 
 from typing import Literal
 
@@ -6,7 +6,8 @@ from pydantic import BaseModel
 
 from agentforge_api.core.config import Environment
 
-CheckState = Literal["ok", "not_checked"]
+CheckState = Literal["ok", "error", "not_configured", "not_checked"]
+ReadinessStatus = Literal["ok", "degraded"]
 
 
 class SubsystemChecks(BaseModel):
@@ -22,6 +23,17 @@ class HealthResponse(BaseModel):
     environment: Environment
     demo_mode: bool
     cloud_egress_allowed: bool
+    checks: SubsystemChecks
+    correlation_id: str
+
+
+class ReadinessResponse(BaseModel):
+    status: ReadinessStatus
+    ready: bool
+    service: str
+    version: str
+    environment: Environment
+    demo_mode: bool
     checks: SubsystemChecks
     correlation_id: str
 
