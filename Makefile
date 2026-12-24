@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help check-env db-status db-start db-stop compose-validate secret-check
+.PHONY: help check-env db-status db-start db-stop compose-validate secret-check api-sync api-dev api-lint api-format api-typecheck api-test api-check
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -31,3 +31,23 @@ secret-check: ## Run gitleaks if installed locally
 	else \
 		echo "SKIPPED: gitleaks not installed (install with: brew install gitleaks)"; \
 	fi
+
+api-sync: ## Install backend dependencies from uv.lock
+	@cd apps/api && uv sync --dev
+
+api-dev: ## Run FastAPI dev server locally on 127.0.0.1:8000
+	@cd apps/api && uv run uvicorn agentforge_api.main:app --reload --host 127.0.0.1 --port 8000
+
+api-lint: ## Run Ruff lint and format checks
+	@cd apps/api && uv run ruff check . && uv run ruff format --check .
+
+api-format: ## Format backend Python code with Ruff
+	@cd apps/api && uv run ruff format .
+
+api-typecheck: ## Run strict mypy type checks
+	@cd apps/api && uv run mypy src tests
+
+api-test: ## Run backend pytest suite with coverage gate
+	@cd apps/api && uv run pytest
+
+api-check: api-lint api-typecheck api-test ## Run full local backend quality gate
