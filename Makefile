@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help check-env db-status db-start db-stop compose-validate secret-check api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status
+.PHONY: help check-env db-status db-start db-stop compose-validate secret-check secret-check-dir api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -25,9 +25,16 @@ db-stop: ## Stop native Homebrew mysql@8.4 service
 compose-validate: ## Validate optional Docker Compose file syntax
 	@docker compose --env-file .env.example config --quiet && echo "PASS: compose.yaml valid"
 
-secret-check: ## Run gitleaks if installed locally
+secret-check: ## Scan git history and commits for secrets with gitleaks (redacted)
 	@if command -v gitleaks >/dev/null 2>&1; then \
-		gitleaks dir . --no-banner; \
+		gitleaks git . --no-banner --redact; \
+	else \
+		echo "SKIPPED: gitleaks not installed (install with: brew install gitleaks)"; \
+	fi
+
+secret-check-dir: ## Scan full working directory including gitignored files (redacted)
+	@if command -v gitleaks >/dev/null 2>&1; then \
+		gitleaks dir . --no-banner --redact; \
 	else \
 		echo "SKIPPED: gitleaks not installed (install with: brew install gitleaks)"; \
 	fi
