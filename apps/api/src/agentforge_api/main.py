@@ -1,0 +1,91 @@
+"""FastAPI application factory for the AgentForge modular monolith."""
+
+from collections.abc import Awaitable, Callable
+import logging
+import re
+import time
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.responses import Response
+
+from agentforge_api import __version__
+from agentforge_api.core.config import Settings, get_settings
+from agentforge_api.core.errors import register_exception_handlers
+from agentforge_api.core.logging import configure_logging, correlation_id_var
+from agentforge_api.modules.health.router import health_router, system_router
+
+_CORRELATION_ID_PATTERN = re.compile(r"^[A-Za-z0-9._\-]{1,64}$")
+logger = logging.getLogger("agentforge_api.http")
+
+
+def _resolve_correlation_id(raw_value: str | None) -> str:
+    if raw_value is not None and _CORRELATION_ID_PATTERN.fullmatch(raw_value):
+        return raw_value
+    return uuid4().hex
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    """Create and configure a FastAPI instance."""
+    resolved_settings = settings or get_settings()
+    configure_logging(resolved_settings.agentforge_log_level)
+
+    is_production = resolved_settings.agentforge_env == "production"
+    app = FastAPI(
+        title="AgentForge API",
+        version=__version__,
+        docs_url=None if is_production else "/docs",
+        redoc_url=None if is_production else "/redoc",
+        openapi_url=None if is_production else "/openapi.json",
+    )
+
+    if settings is not None:
+        app.dependency_overrides[get_settings] = lambda: resolved_settings
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=resolved_settings.cors_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization", "X-Correlation-ID"],
+    )
+
+    @app.middleware("http")
+    async def request_context_middleware(
+        request: Request,
+        call_next: Callable[[Request], Awaitable[Response]],
+    ) -> Response:
+        correlation_id = _resolve_correlation_id(request.headers.get("X-Correlation-ID"))
+        token = correlation_id_var.set(correlation_id)
+        started_at = time.perf_counter()
+        try:
+            response = await call_next(request)
+            duration_ms = round((time.perf_counter() - started_at) * 1000, 2)
+            response.headers["X-Correlation-ID"] = correlation_id
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            response.headers["X-Frame-Options"] = "DENY"
+            response.headers["Referrer-Policy"] = "no-referrer"
+            response.headers["Cache-Control"] = "no-store"
+            logger.info(
+                "HTTP request completed",
+                extra={
+                    "extra_fields": {
+                        "method": request.method,
+                        "path": request.url.path,
+                        "status_code": response.status_code,
+                        "duration_ms": duration_ms,
+                    }
+                },
+            )
+            return response
+        finally:
+            correlation_id_var.reset(token)
+
+    register_exception_handlers(app)
+    app.include_router(health_router)
+    app.include_router(system_router, prefix="/api/v1")
+    return app
+
+
+app = create_app()

@@ -1,0 +1,104 @@
+"""Typed application settings aligned with the root .env.example contract."""
+
+from functools import lru_cache
+from typing import Literal
+from urllib.parse import urlparse
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+Environment = Literal["development", "test", "production"]
+LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+
+
+def _is_secret_configured(secret: SecretStr) -> bool:
+    return bool(secret.get_secret_value().strip())
+
+
+class Settings(BaseSettings):
+    """Runtime configuration loaded from environment variables and optional .env files."""
+
+    model_config = SettingsConfigDict(
+        env_file=("../../.env", ".env"),
+        env_file_encoding="utf-8",
+        env_ignore_empty=True,
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    agentforge_env: Environment = "development"
+    agentforge_demo_mode: bool = True
+    agentforge_allow_cloud_egress: bool = False
+    agentforge_log_level: LogLevel = "INFO"
+
+    agentforge_api_host: str = "127.0.0.1"
+    agentforge_api_port: int = Field(default=8000, ge=1, le=65535)
+    agentforge_web_origin: str = "http://localhost:3000"
+
+    mysql_host: str = "127.0.0.1"
+    mysql_port: int = Field(default=3306, ge=1, le=65535)
+    mysql_database: str = "agentforge"
+    mysql_user: str = "agentforge_app"
+    mysql_password: SecretStr = Field(default_factory=lambda: SecretStr(""))
+
+    lm_studio_base_url: str = "http://127.0.0.1:1234/v1"
+    lm_studio_default_model: str = "bionic-flint-24b"
+
+    openai_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    anthropic_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    gemini_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
+
+    @field_validator("agentforge_env", mode="before")
+    @classmethod
+    def normalize_env(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+    @field_validator("agentforge_log_level", mode="before")
+    @classmethod
+    def normalize_log_level(cls, value: object) -> object:
+        return value.strip().upper() if isinstance(value, str) else value
+
+    @field_validator("agentforge_web_origin")
+    @classmethod
+    def validate_web_origin(cls, value: str) -> str:
+        cleaned = value.strip().rstrip("/")
+        if "*" in cleaned:
+            raise ValueError("Wildcard CORS origins are not allowed.")
+        parsed = urlparse(cleaned)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("AGENTFORGE_WEB_ORIGIN must be a valid http(s) URL.")
+        return cleaned
+
+    @field_validator("lm_studio_base_url")
+    @classmethod
+    def validate_lm_studio_url(cls, value: str) -> str:
+        cleaned = value.strip().rstrip("/")
+        parsed = urlparse(cleaned)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("LM_STUDIO_BASE_URL must be a valid http(s) URL.")
+        return cleaned
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [self.agentforge_web_origin]
+
+    def safe_summary(self) -> dict[str, object]:
+        """Return non-secret configuration flags safe for diagnostics and status endpoints."""
+        return {
+            "environment": self.agentforge_env,
+            "demo_mode": self.agentforge_demo_mode,
+            "cloud_egress_allowed": self.agentforge_allow_cloud_egress,
+            "providers_configured": {
+                "lm_studio": bool(self.lm_studio_base_url),
+                "openai": _is_secret_configured(self.openai_api_key),
+                "anthropic": _is_secret_configured(self.anthropic_api_key),
+                "gemini": _is_secret_configured(self.gemini_api_key),
+            },
+            "database_password_configured": _is_secret_configured(self.mysql_password),
+        }
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return cached runtime settings."""
+    return Settings()
