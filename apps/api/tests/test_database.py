@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 from pydantic_settings import SettingsConfigDict
+from sqlalchemy import Table
 from sqlalchemy.exc import OperationalError
 
 from agentforge_api.core import database
@@ -124,10 +125,12 @@ def test_readiness_endpoint_modes(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_provider_and_audit_models_enforce_security_metadata() -> None:
-    provider_cols = set(ProviderRecord.__table__.columns.keys())
+    provider_table = ProviderRecord.__table__
+    assert isinstance(provider_table, Table)
+    provider_cols = set(provider_table.columns.keys())
     assert "api_key_env_var" in provider_cols
     assert "api_key" not in provider_cols
-    constraint_names = {c.name for c in ProviderRecord.__table__.constraints}
+    constraint_names = {c.name for c in provider_table.constraints}
     assert "ck_providers_timeout_positive" in constraint_names
     assert "ck_providers_max_retries_range" in constraint_names
 
