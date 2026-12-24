@@ -1,30 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { publicEnv } from "@/shared/config/env";
-import { type ApiHealthState, fetchApiHealth } from "@/shared/lib/api-health";
+import { fetchApiHealth } from "@/shared/lib/api-health";
 
 export function ApiHealthBadge() {
-  const [health, setHealth] = useState<ApiHealthState>({ state: "checking" });
+  const { data: health } = useQuery({
+    queryKey: ["system", "health"],
+    queryFn: ({ signal }) => fetchApiHealth(publicEnv.apiBaseUrl, signal),
+  });
 
-  useEffect(() => {
-    const controller = new AbortController();
-    let active = true;
-
-    fetchApiHealth(publicEnv.apiBaseUrl, controller.signal).then((result) => {
-      if (active) {
-        setHealth(result);
-      }
-    });
-
-    return () => {
-      active = false;
-      controller.abort();
-    };
-  }, []);
-
-  if (health.state === "online") {
+  if (health?.state === "online") {
     return (
       <span
         className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-600 dark:text-emerald-300"
@@ -36,7 +23,7 @@ export function ApiHealthBadge() {
     );
   }
 
-  if (health.state === "offline") {
+  if (health?.state === "offline") {
     return (
       <span
         className="inline-flex items-center gap-1.5 font-mono text-xs text-amber-700 dark:text-amber-300"

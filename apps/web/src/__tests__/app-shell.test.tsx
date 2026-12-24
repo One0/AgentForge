@@ -1,14 +1,29 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { QueryProvider } from "@/shared/providers/query-provider";
 import { AppShell } from "@/widgets/app-shell/app-shell";
+
+const pushMock = vi.fn();
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
+  useRouter: () => ({ push: pushMock }),
 }));
+
+function renderShell() {
+  return render(
+    <QueryProvider>
+      <AppShell>
+        <div>Workspace Content</div>
+      </AppShell>
+    </QueryProvider>,
+  );
+}
 
 describe("AppShell", () => {
   beforeEach(() => {
+    pushMock.mockClear();
     window.localStorage.clear();
     document.documentElement.dataset.theme = "dark";
     document.documentElement.dataset.reducedMotion = "false";
@@ -19,16 +34,13 @@ describe("AppShell", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders DEMO MODE badge, active navigation, and honest offline API status", async () => {
-    render(
-      <AppShell>
-        <div>Workspace Content</div>
-      </AppShell>,
-    );
+  it("renders DEMO MODE badge, active navigation, Level 6 progress, and honest offline API status", async () => {
+    renderShell();
 
     expect(screen.getByText("AgentForge")).toBeInTheDocument();
     expect(screen.getByText("DEMO MODE")).toBeInTheDocument();
     expect(screen.getByText("Workspace Content")).toBeInTheDocument();
+    expect(screen.getByText(/Level 6 • 750 XP/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Command Center/i })).toHaveAttribute(
       "aria-current",
       "page",
@@ -39,21 +51,15 @@ describe("AppShell", () => {
     });
   });
 
-  it("toggles Dark/Light theme, Reduced Motion, and collapsible sidebar", async () => {
-    render(
-      <AppShell>
-        <div>Workspace</div>
-      </AppShell>,
-    );
+  it("toggles Dark/Light theme, Reduced Motion, sidebar, and opens Command Palette with Cmd+K", async () => {
+    renderShell();
 
-    const themeButton = screen.getByRole("button", { name: /Switch to light theme/i });
-    fireEvent.click(themeButton);
+    fireEvent.click(screen.getByRole("button", { name: /Switch to light theme/i }));
     await waitFor(() => {
       expect(document.documentElement.dataset.theme).toBe("light");
     });
 
-    const motionButton = screen.getByRole("button", { name: /Toggle reduced motion/i });
-    fireEvent.click(motionButton);
+    fireEvent.click(screen.getByRole("button", { name: /Toggle reduced motion/i }));
     await waitFor(() => {
       expect(document.documentElement.dataset.reducedMotion).toBe("true");
     });
@@ -65,5 +71,12 @@ describe("AppShell", () => {
       "aria-expanded",
       "false",
     );
+
+    fireEvent.keyDown(window, { key: "k", metaKey: true });
+    expect(screen.getByRole("dialog", { name: /Command Palette/i })).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("textbox", { name: /Search commands/i }), {
+      key: "Escape",
+    });
+    expect(screen.queryByRole("dialog", { name: /Command Palette/i })).not.toBeInTheDocument();
   });
 });
