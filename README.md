@@ -39,6 +39,8 @@ make db-status
 * [Design V2 Summary](https://www.google.com/search?q=docs/design/DESIGN_V2_SUMMARY.md)
 * [Architecture Decision Records](https://www.google.com/search?q=docs/architecture/adr/)
 
-## License
+## Author & License
+
+**Author & Copyright Holder:** Internet Terminal Advanced Technologies Sp. z o.o.
 
 Licensed under the [Apache License, Version 2.0](https://www.google.com/search?q=LICENSE). See [NOTICE](https://www.google.com/search?q=NOTICE).
