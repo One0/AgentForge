@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help check-env db-status db-start db-stop compose-validate secret-check secret-check-dir api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status
+.PHONY: help check-env db-status db-start db-stop compose-validate secret-check secret-check-dir api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status web-install web-dev web-lint web-typecheck web-test web-build web-check
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -80,3 +80,23 @@ compose-down: ## Stop optional Docker MySQL 8.4 container (keeps volume)
 
 compose-status: ## Show Docker Compose MySQL container status
 	@docker compose ps mysql
+
+web-install: ## Install frontend workspace dependencies from pnpm-lock.yaml
+	@pnpm install
+
+web-dev: ## Run Next.js dev server locally on 127.0.0.1:3000
+	@pnpm --filter @agentforge/web dev
+
+web-lint: ## Run ESLint across apps/web
+	@pnpm --filter @agentforge/web lint
+
+web-typecheck: ## Run Next.js typegen and strict TypeScript checks
+	@pnpm --filter @agentforge/web typecheck
+
+web-test: ## Run frontend Vitest unit and component tests
+	@pnpm --filter @agentforge/web test
+
+web-build: ## Run production Next.js build for apps/web
+	@NEXT_TELEMETRY_DISABLED=1 pnpm --filter @agentforge/web build
+
+web-check: web-lint web-typecheck web-test web-build ## Run full local frontend quality gate

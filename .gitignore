@@ -45,3 +45,6 @@ test-results/
 *.sqlite3
 tmp/
 .agentforge-data/
+apps/web/next-env.d.ts
+.pnpm-store/
+*.tsbuildinfo

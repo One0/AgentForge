@@ -1,0 +1,76 @@
+export type ThemeMode = "dark" | "light";
+
+const THEME_STORAGE_KEY = "agentforge.theme";
+const MOTION_STORAGE_KEY = "agentforge.reduced-motion";
+
+const listeners = new Set<() => void>();
+
+function notify(): void {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+export function subscribePreferences(listener: () => void): () => void {
+  listeners.add(listener);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === THEME_STORAGE_KEY || event.key === MOTION_STORAGE_KEY) {
+      listener();
+    }
+  };
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+export function getThemeSnapshot(): ThemeMode {
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+export function getServerThemeSnapshot(): ThemeMode {
+  return "dark";
+}
+
+export function setThemePreference(next: ThemeMode): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {
+    // Ignore storage write errors in restricted browsing contexts.
+  }
+  notify();
+}
+
+export function getReducedMotionSnapshot(): boolean {
+  try {
+    const stored = window.localStorage.getItem(MOTION_STORAGE_KEY);
+    if (stored === "true") {
+      return true;
+    }
+    if (stored === "false") {
+      return false;
+    }
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+}
+
+export function getServerReducedMotionSnapshot(): boolean {
+  return false;
+}
+
+export function setReducedMotionPreference(next: boolean): void {
+  try {
+    window.localStorage.setItem(MOTION_STORAGE_KEY, next ? "true" : "false");
+  } catch {
+    // Ignore storage write errors in restricted browsing contexts.
+  }
+  notify();
+}

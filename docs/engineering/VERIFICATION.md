@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | ED25519 verified across `79d4516`..`e5cf034` | PASS |
+| Signed commits | ED25519 verified across `79d4516`..`099717e` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -55,7 +55,17 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 006 — The Architecture Blueprint (2026-12-24)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Relative Markdown links & Mermaid fence check | Pending local Verification script | NOT RUN |
-| `Makefile` `secret-check` (`gitleaks git .`) | Pending local execution | NOT RUN |
-| GitHub Actions CI (PR #4) | Pending PR creation | NOT RUN |
-| Mermaid visual render on GitHub | Pending PR preview inspection | NOT RUN |
+| Relative Markdown links & Mermaid fence check | `DOCS_CHECK: PASS` (`22` Markdown files, `5` Mermaid diagrams, `0` errors) | PASS |
+| `Makefile` `secret-check` (`gitleaks git . --redact`) | `12 commits scanned`, `~331.86 KB` in `229ms`, `no leaks found` | PASS |
+| ED25519 SSH signatures (`094296c`, `099717e`) | `Good "git" signature`, `noreply` author email | PASS |
+| GitHub Actions CI (`PR #4`, `099717e`) | `Backend` `18s` + `MySQL 8.4` `44s` | PASS |
+| Mermaid visual render on GitHub | Confirmed clean for all 5 diagrams in PR #4 | PASS |
+| PR #4 merged into `main` | Merge commit `2a588ef` (`11 files changed`) | PASS |
+
+## Mission 007 — The Forge Foundation (2026-12-24)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| npm package versions & `peerDependencies` check | Pending Step 2 execution | NOT RUN |
+| `apps/web` scaffold & `DESIGN V2` shell | Pending version check | NOT RUN |
+| Frontend lint, typecheck, `Vitest` & build | Pending scaffold | NOT RUN |
+| CI `frontend-quality` job | Pending PR #5 | NOT RUN |
