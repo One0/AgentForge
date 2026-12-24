@@ -14,7 +14,7 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
 - License: Apache-2.0 (`ADR-0002`).
 - Author / Copyright Holder: Internet Terminal Advanced Technologies Sp. z o.o. (GitHub slug: `One0/AgentForge`).
 - Runtime: Python `3.14` via `uv` (`ADR-0003`); `3.13` fallback.
-- Local-first DB: Native Homebrew MySQL `8.4` (`ADR-0004`); `compose.yaml` alternative.
+- Local-first DB: Native Homebrew MySQL `8.4` (`ADR-0004`); `compose.yaml` alternative. On this maintainer workstation, Docker `mysql:8.4` runs on `127.0.0.1:3309` via `.env` to avoid conflicting with `/opt/homebrew/var/mysql` (`261000`, `acore_*`).
 - Local-first AI: Demo Mode + LM Studio (`127.0.0.1:1234/v1`, Bionic Flint 24B); `AGENTFORGE_ALLOW_CLOUD_EGRESS=false` (`ADR-0005`).
 - Visual design: `DESIGN V2` accepted.
 

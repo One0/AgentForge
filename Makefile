@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help check-env db-status db-start db-stop compose-validate secret-check api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision
+.PHONY: help check-env db-status db-start db-stop compose-validate secret-check api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -64,3 +64,12 @@ db-downgrade: ## Roll back the latest Alembic migration (alembic downgrade -1)
 db-revision: ## Generate a new empty Alembic revision (usage: make db-revision MSG="...")
 	@test -n "$(MSG)" || (echo "Set MSG, e.g. make db-revision MSG=add_agents_table" && exit 1)
 	@cd apps/api && uv run alembic revision -m "$(MSG)"
+
+compose-up: ## Start optional Docker MySQL 8.4 container (reads .env)
+	@docker compose up -d mysql
+
+compose-down: ## Stop optional Docker MySQL 8.4 container (keeps volume)
+	@docker compose stop mysql
+
+compose-status: ## Show Docker Compose MySQL container status
+	@docker compose ps mysql
