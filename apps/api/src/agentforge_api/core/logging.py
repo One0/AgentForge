@@ -1,10 +1,10 @@
 """Structured JSON logging with correlation IDs and automatic secret redaction."""
 
+import json
+import logging
 from collections.abc import Mapping
 from contextvars import ContextVar
 from datetime import UTC, datetime
-import json
-import logging
 from typing import Any
 
 from agentforge_api.core.redaction import redact_mapping, redact_text

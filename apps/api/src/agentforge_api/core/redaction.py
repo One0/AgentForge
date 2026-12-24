@@ -1,7 +1,7 @@
 """Secret redaction utilities for logs, audit records, and error payloads."""
 
-from collections.abc import Mapping
 import re
+from collections.abc import Mapping
 from typing import Any
 
 REDACTED_PLACEHOLDER = "[REDACTED]"
@@ -88,20 +88,11 @@ def redact_value(
             for k, v in value.items()
         }
     if isinstance(value, list):
-        return [
-            redact_value(item, _depth=_depth + 1, max_depth=max_depth)
-            for item in value
-        ]
+        return [redact_value(item, _depth=_depth + 1, max_depth=max_depth) for item in value]
     if isinstance(value, tuple):
-        return tuple(
-            redact_value(item, _depth=_depth + 1, max_depth=max_depth)
-            for item in value
-        )
+        return tuple(redact_value(item, _depth=_depth + 1, max_depth=max_depth) for item in value)
     if isinstance(value, set):
-        return {
-            redact_value(item, _depth=_depth + 1, max_depth=max_depth)
-            for item in value
-        }
+        return {redact_value(item, _depth=_depth + 1, max_depth=max_depth) for item in value}
     return value
 
 
@@ -112,6 +103,5 @@ def redact_mapping(
 ) -> dict[str, Any]:
     """Return a redacted shallow/nested dict copy of a mapping."""
     return {
-        str(k): redact_value(v, key=str(k), _depth=0, max_depth=max_depth)
-        for k, v in data.items()
+        str(k): redact_value(v, key=str(k), _depth=0, max_depth=max_depth) for k, v in data.items()
     }

@@ -1,9 +1,9 @@
 """FastAPI application factory for the AgentForge modular monolith."""
 
-from collections.abc import Awaitable, Callable
 import logging
 import re
 import time
+from collections.abc import Awaitable, Callable
 from uuid import uuid4
 
 from fastapi import FastAPI, Request

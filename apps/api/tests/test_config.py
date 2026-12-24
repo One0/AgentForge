@@ -1,8 +1,8 @@
 """Tests for runtime configuration defaults and security validators."""
 
+import pytest
 from pydantic import SecretStr, ValidationError
 from pydantic_settings import SettingsConfigDict
-import pytest
 
 from agentforge_api.core.config import Settings
 
@@ -38,8 +38,8 @@ def test_defaults_enforce_local_first_and_block_cloud_egress(
 
 def test_normalizes_env_and_log_level() -> None:
     settings = _IsolatedSettings(
-        agentforge_env="  PRODUCTION ",  # type: ignore[arg-type]
-        agentforge_log_level=" debug ",  # type: ignore[arg-type]
+        agentforge_env="  PRODUCTION ",
+        agentforge_log_level=" debug ",
     )
     assert settings.agentforge_env == "production"
     assert settings.agentforge_log_level == "DEBUG"
