@@ -11,6 +11,7 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
 ## Decisions Locked
 - Architecture: Modular Monolith (`ADR-0001`).
 - License: Apache-2.0 (`ADR-0002`).
+- Author / Copyright Holder: Internet Terminal Advanced Technologies Sp. z o.o. (GitHub repository slug remains `One0/AgentForge`).
 - Local-first defaults: Demo Mode + LM Studio (`127.0.0.1:1234/v1`, Bionic Flint 24B); `AGENTFORGE_ALLOW_CLOUD_EGRESS=false` (`ADR-0005`).
 - Visual design: `DESIGN V2` accepted.
 - Public repository creation (`One0/AgentForge`) approved by owner after clean root commit verification.

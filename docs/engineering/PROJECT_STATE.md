@@ -6,6 +6,7 @@
 - **Active Branch:** `main`
 - **Current Target Version:** `v0.1.0-dev` (`Genesis`)
 - **License:** Apache-2.0 (`ADR-0002`)
+- **Author / Copyright Holder:** Internet Terminal Advanced Technologies Sp. z o.o.
 - **Accepted Design:** `DESIGN V2`
 - **Python Runtime:** `3.14` via `uv` (`.python-version`)
 - **Database:** Native Homebrew MySQL `8.4.13` (service stopped; `compose.yaml` alternative validated)
