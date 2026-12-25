@@ -72,7 +72,7 @@ Most AI agent demos default to unrestricted shell access, silent cloud calls, an
 | **Observability & Auth** | Structured JSON logs, `X-Correlation-ID` propagation, secret redaction, `/health` and `/health/ready` probes | Multi-user authentication, RBAC, and read-only `audit_logs` explorer UI |
 | **Supply Chain & CI** | SHA-pinned GitHub Actions (`permissions: contents: read`, `persist-credentials: false`), `gitleaks` history scanning, ED25519 SSH-signed commits and release tag | MySQL integration test coverage expansion for `agents/repository.py` |
 
-> **Honest status note:** `v0.1.0` is a single-owner, local-first foundation. It does **not** expose unrestricted OS shell execution, autonomous Git mutations, or multi-tenant auth. See [`docs/security/THREAT_MODEL.md`](docs/security/THREAT_MODEL.md) for current mitigations and tracked residual risks.
+> **Honest status note (`v0.1.0` → `ADR-0007` target):** Current code on `main` runs as a single-owner local foundation (`AGENTFORGE_ALLOW_CLOUD_EGRESS=false` by default). The accepted strategic target ([`ADR-0007`](docs/architecture/adr/ADR-0007-cloud-first-strategy-and-vps-hosting.md)) is **Cloud-First** (prioritizing **OpenAI**, **Anthropic**, and **Google Gemini** with self-hosted **VPS / Dedicated Server** deployment while preserving full local execution and offline `DemoAdapter` CI). Auth/RBAC/TLS, outbound secret scrubbing, and cost budgets are mandatory gates prior to public VPS exposure.
 
 ---
 
@@ -308,7 +308,7 @@ AgentForge/
 ### Architecture & ADRs
 - [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) — C4 diagrams, component overview, and Model Gateway sequence flow
 - [`docs/architecture/ERD.md`](docs/architecture/ERD.md) — Target and implemented MySQL `8.4` schema
-- [`ADR-0001`](docs/architecture/adr/ADR-0001-modular-monolith.md) Modular Monolith · [`ADR-0002`](docs/architecture/adr/ADR-0002-license-apache-2.md) Apache-2.0 · [`ADR-0003`](docs/architecture/adr/ADR-0003-python-314-uv.md) Python `3.14` & `uv` · [`ADR-0004`](docs/architecture/adr/ADR-0004-mysql-84-native-first.md) MySQL `8.4` · [`ADR-0005`](docs/architecture/adr/ADR-0005-local-first-model-gateway.md) Local-First Gateway · [`ADR-0006`](docs/architecture/adr/ADR-0006-provider-adapter-contract.md) Provider Adapter & Egress Policy
+- [`ADR-0001`](docs/architecture/adr/ADR-0001-modular-monolith.md) Modular Monolith · [`ADR-0002`](docs/architecture/adr/ADR-0002-license-apache-2.md) Apache-2.0 · [`ADR-0003`](docs/architecture/adr/ADR-0003-python-314-uv.md) Python `3.14` & `uv` · [`ADR-0004`](docs/architecture/adr/ADR-0004-mysql-84-native-first.md) MySQL `8.4` · [`ADR-0005`](docs/architecture/adr/ADR-0005-local-first-model-gateway.md) Local-First (Superseded) · [`ADR-0006`](docs/architecture/adr/ADR-0006-provider-adapter-contract.md) Provider Adapter & Egress Policy · [`ADR-0007`](docs/architecture/adr/ADR-0007-cloud-first-strategy-and-vps-hosting.md) Cloud-First & VPS Hosting
 
 ### Design, Security & Engineering Continuity
 - [`docs/design/DESIGN_V2_SUMMARY.md`](docs/design/DESIGN_V2_SUMMARY.md) — Accepted **DESIGN V2** visual system

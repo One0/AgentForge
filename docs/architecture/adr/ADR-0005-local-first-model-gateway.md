@@ -1,6 +1,7 @@
 # ADR-0005: Local-First Model Gateway & Explicit Cloud Egress
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0007](ADR-0007-cloud-first-strategy-and-vps-hosting.md) (2026-12-25)
+- **Historical Note:** Describes the initial `v0.1.0` runtime default, which stays active in code until the `ADR-0007` phased migration finishes.
 - **Date:** 2026-12-24
 
 ## Context
