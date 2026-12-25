@@ -47,8 +47,14 @@ def build_anthropic_messages_body(request: ModelRequest) -> dict[str, Any]:
     return body
 
 
-def parse_anthropic_models_payload(payload: dict[str, Any]) -> list[ModelDescriptor]:
+def parse_anthropic_models_payload(payload: object) -> list[ModelDescriptor]:
     """Normalize Anthropic /v1/models response into ModelDescriptor entries."""
+    if not isinstance(payload, dict):
+        raise AppError(
+            code="provider_invalid_response",
+            status_code=502,
+            message="Anthropic models response must be a JSON object.",
+        )
     raw_data = payload.get("data")
     if not isinstance(raw_data, list):
         raise AppError(
@@ -67,12 +73,18 @@ def parse_anthropic_models_payload(payload: dict[str, Any]) -> list[ModelDescrip
 
 
 def parse_anthropic_message_payload(
-    payload: dict[str, Any],
+    payload: object,
     *,
     fallback_model: str,
     latency_ms: int,
 ) -> ModelResponse:
     """Normalize Anthropic /v1/messages response into a ModelResponse."""
+    if not isinstance(payload, dict):
+        raise AppError(
+            code="provider_invalid_response",
+            status_code=502,
+            message="Anthropic message response must be a JSON object.",
+        )
     raw_content = payload.get("content")
     if not isinstance(raw_content, list):
         raise AppError(

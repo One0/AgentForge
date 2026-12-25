@@ -201,6 +201,14 @@ def test_anthropic_adapter_mock_transport_headers_and_errors() -> None:
         parse_anthropic_message_payload({}, fallback_model="m", latency_ms=1)
     assert bad_msg.value.code == "provider_invalid_response"
 
+    with pytest.raises(AppError) as bad_models_type:
+        parse_anthropic_models_payload([])
+    assert bad_models_type.value.code == "provider_invalid_response"
+
+    with pytest.raises(AppError) as bad_msg_type:
+        parse_anthropic_message_payload([], fallback_model="m", latency_ms=1)
+    assert bad_msg_type.value.code == "provider_invalid_response"
+
 
 def test_gemini_adapter_mock_transport_headers_model_validation_and_errors() -> None:
     with pytest.raises(AppError) as bad_model:
@@ -299,6 +307,14 @@ def test_gemini_adapter_mock_transport_headers_model_validation_and_errors() -> 
         parse_gemini_generate_payload({"candidates": []}, fallback_model="m", latency_ms=1)
     assert bad_gen.value.code == "provider_invalid_response"
 
+    with pytest.raises(AppError) as bad_models_type:
+        parse_gemini_models_payload([])
+    assert bad_models_type.value.code == "provider_invalid_response"
+
+    with pytest.raises(AppError) as bad_gen_type:
+        parse_gemini_generate_payload([], fallback_model="m", latency_ms=1)
+    assert bad_gen_type.value.code == "provider_invalid_response"
+
 
 def test_gateway_and_agent_dry_run_block_outbound_secrets_with_audit() -> None:
     calls = 0
@@ -321,6 +337,11 @@ def test_gateway_and_agent_dry_run_block_outbound_secrets_with_audit() -> None:
     leaked_gemini = "AI" + "za" + ("Z" * 35)
 
     audits: list[AuditLogRecord] = []
+
+    def record_audit(rec: AuditLogRecord) -> bool:
+        audits.append(rec)
+        return True
+
     settings = Settings(
         _env_file=None,
         agentforge_allow_cloud_egress=True,
@@ -346,7 +367,7 @@ def test_gateway_and_agent_dry_run_block_outbound_secrets_with_audit() -> None:
                 transport=httpx.MockTransport(counting_handler),
             ),
         },
-        audit_writer=lambda rec: (audits.append(rec), True)[1],
+        audit_writer=record_audit,
     )
 
     with pytest.raises(AppError) as prompt_block:
@@ -422,7 +443,7 @@ def test_gateway_and_agent_dry_run_block_outbound_secrets_with_audit() -> None:
         settings,
         repository=repo,
         gateway=gateway,
-        audit_writer=lambda rec: (audits.append(rec), True)[1],
+        audit_writer=record_audit,
     )
     with pytest.raises(AppError) as agent_block:
         asyncio.run(

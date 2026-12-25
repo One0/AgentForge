@@ -64,8 +64,14 @@ def build_gemini_generate_body(request: ModelRequest) -> dict[str, Any]:
     return body
 
 
-def parse_gemini_models_payload(payload: dict[str, Any]) -> list[ModelDescriptor]:
+def parse_gemini_models_payload(payload: object) -> list[ModelDescriptor]:
     """Normalize Gemini /v1beta/models response into ModelDescriptor entries."""
+    if not isinstance(payload, dict):
+        raise AppError(
+            code="provider_invalid_response",
+            status_code=502,
+            message="Gemini models response must be a JSON object.",
+        )
     raw_models = payload.get("models")
     if not isinstance(raw_models, list):
         raise AppError(
@@ -90,12 +96,18 @@ def parse_gemini_models_payload(payload: dict[str, Any]) -> list[ModelDescriptor
 
 
 def parse_gemini_generate_payload(
-    payload: dict[str, Any],
+    payload: object,
     *,
     fallback_model: str,
     latency_ms: int,
 ) -> ModelResponse:
     """Normalize Gemini generateContent response into a ModelResponse."""
+    if not isinstance(payload, dict):
+        raise AppError(
+            code="provider_invalid_response",
+            status_code=502,
+            message="Gemini response must be a JSON object.",
+        )
     candidates = payload.get("candidates")
     if not isinstance(candidates, list) or not candidates or not isinstance(candidates[0], dict):
         raise AppError(
