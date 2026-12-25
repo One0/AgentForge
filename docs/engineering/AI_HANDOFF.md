@@ -3,7 +3,7 @@
 Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Gemini, Codex, Copilot, or local models).
 
 ## Verified Facts (as of 2026-12-25)
-- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `4a905fb`, `apache-2.0`).
+- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `62d4f3b`, `apache-2.0`).
 - Latest signed release: `v0.1.0 — Genesis` (`c28ffe8`, ED25519 SSH-signed tag, GitHub Release live).
 - Merged PRs:
   - `#1` (`cf473d7`): Author metadata (`Internet Terminal Advanced Technologies Sp. z o.o.`) & docs links fix.
@@ -19,9 +19,10 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
   - `#11` (`c28ffe8`): Final `v0.1.0` docs sync, restored `THREAT_MODEL.md` & `DESIGN_V2_SUMMARY.md` links (`f7256db`); tagged `v0.1.0`.
   - `#12` (`318f571`): Upgraded `README.md` with adaptive dark/light SVG hero banners, Mermaid diagram, security table, Quickstart, and 5 Retina screenshots (`docs/assets/`).
   - `#13` (`4e62e3b`): `v0.2.0` Foundation — MySQL `8.4` integration tests (`repository.py` `79.34%`), `scripts/verify_release.py` + `make release-check`/`docs-check`/`api-test-mysql`, UI synced to `Level 10 • 1525 XP` & `v0.2.0-dev`.
-  - `#14` (`4168895`): Workflows & Persistent Approval Gates — Alembic `0003_workflows_and_approvals` (`workflows`, `workflow_runs`, `approvals`), Kahn DAG validator, action allowlist, `SELECT ... FOR UPDATE` atomic decisions, PyMySQL `3819` handling, `LiveWorkflowsPanel` on `/` (`Start Live Run` -> `Approve` verified in browser), CI run `51822637243` & `main` push run `51823263845` PASS.
-  - `#15` (`4a905fb`): Audit Logs Explorer — strictly read-only `GET /api/v1/audit-logs` with filters, pagination, facets, read-time redaction, `/audit` UI (XSS regression covered), `Level 11 • 1950 XP`, CI PASS (`Backend` `15s`, `Frontend` `42s`, `MySQL 8.4` `44s`).
-- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; UI XP readout currently shows `Level 11 • 1950 XP` (sync to `Level 12 • 2150 XP` in Mission 015).
+  - `#14` (`4168895`): Workflows & Persistent Approval Gates — Alembic `0003_workflows_and_approvals` (`workflows`, `workflow_runs`, `approvals`), Kahn DAG validator, action allowlist, `SELECT ... FOR UPDATE` atomic decisions, PyMySQL `3819` handling, `LiveWorkflowsPanel` on `/`, CI run `51822637243` & `main` push run `51823263845` PASS.
+  - `#15` (`4a905fb`): Audit Logs Explorer — strictly read-only `GET /api/v1/audit-logs` with filters, pagination, facets, read-time redaction, `/audit` UI (XSS regression covered), `Level 11 • 1950 XP`, CI PASS & `main` push run `51827471456` (`49s`).
+  - `#16` (`62d4f3b`): Cloud-First Architecture — `ADR-0007` (superseding `ADR-0005`, amending `ADR-0006`), `ARCHITECTURE.md`, `THREAT_MODEL.md` (`T-02`, `T-08`, `T-11`, `T-14`), `README.md`, `AGENTFORGE_DEPLOYMENT_PROFILE` / `AGENTFORGE_OUTBOUND_SECRET_GUARD`, standalone `modules/providers/outbound_guard.py` (line-start and inline `\b` env-assignment matching) + tests, UI synced to `Level 12 • 2150 XP`, CI PASS (`Backend` `17s`, `Frontend` `42s`, `MySQL 8.4` `44s`).
+- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; UI XP readout currently shows `Level 12 • 2150 XP` (sync to `2375 XP` in Mission 016).
 
 ## Decisions Locked
 - Architecture: Modular Monolith (`ADR-0001`).
@@ -29,11 +30,11 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
 - Author / Copyright Holder: Internet Terminal Advanced Technologies Sp. z o.o. (GitHub slug: `One0/AgentForge`).
 - Runtime: Python `3.14` via `uv` (`ADR-0003`, `3.13` fallback); Node.js `24` + `pnpm`.
 - Database: MySQL `8.4 LTS`, Alembic-managed (`ADR-0004`).
-- Strategic shift approved by owner (2026-12-25): **Cloud-First** (frontier cloud LLM models + future cloud hosting of the application **with preserved local execution**), superseding `ADR-0005` once formalized in `ADR-0007` (Mission 015). Keep `DemoAdapter` for offline CI/tests and `LMStudioAdapter` as optional local/private fallback. Current code default remains `AGENTFORGE_ALLOW_CLOUD_EGRESS=false` until deployment profiles & outbound secret guards land.
-- Model Gateway contract & SSRF/egress policy: `ADR-0006`.
+- Cloud-First AI & Hosting (`ADR-0007`, supersedes `ADR-0005`): Primary cloud trio **OpenAI**, **Anthropic**, **Google Gemini**; self-managed **VPS / Dedicated Server** target hosting with full local parity; preserve `DemoAdapter` (zero-key CI) and `LMStudioAdapter` (optional local fallback). Current runtime defaults remain `AGENTFORGE_DEPLOYMENT_PROFILE=local` and `AGENTFORGE_ALLOW_CLOUD_EGRESS=false` until outbound guard wiring, budgets (`T-11`), and auth/RBAC/TLS (`T-02`) complete.
+- Model Gateway contract & SSRF/egress policy: `ADR-0006` (amended 2026-12-25).
 - Visual design: `DESIGN V2` accepted.
 
 ## Working Style & Next Action
 - Communicate with owner in **Polish**; write all code, docs, UI, commits, tags, release notes, and detailed PR bodies (via `--body-file`) in **English**.
 - Do not include standalone `#` comments inside interactive `zsh` snippets.
-- Active milestone: **Mission 015 — Cloud-First Strategy (`ADR-0007`) & Architecture Alignment** (`feature/cloud-first-architecture`, PR #16 planned).
+- Active milestone: **Mission 016 — Cloud-First Gateway Execution (`ADR-0007`, Phase 1)** (`feature/cloud-gateway-adapters`, PR #17 planned).

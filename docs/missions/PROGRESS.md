@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
 - **Developer Level:** Level 12 (Observability & Audit Sentinel)
-- **Verified XP:** `2150 XP`
+- **Verified XP:** `2375 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
 - **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `feature/cloud-first-architecture` (base `main` @ `4a905fb`)
-- **Active Pull Request:** None (PR #16 planned for Mission 015)
-- **Current Quality Gate:** Mission 015 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Formalize **Cloud-First** direction (frontier cloud models + cloud-ready hosting with local parity) in `ADR-0007` (superseding `ADR-0005`), update `THREAT_MODEL.md` / `ARCHITECTURE.md` / `README.md`, and inspect `config.py` & `providers/` for deployment profiles and outbound secret guards.
+- **Active Branch:** `feature/cloud-gateway-adapters` (base `main` @ `62d4f3b`)
+- **Active Pull Request:** None (PR #17 planned for Mission 016)
+- **Current Quality Gate:** Mission 016 (`NOT RUN` — pre-flight pending)
+- **Next Objective:** Wire `outbound_guard.py` into `ModelGatewayService.generate()` and agent `dry-run` with redacted audit denials, and implement `AnthropicCloudAdapter` and `GeminiCloudAdapter` alongside `OpenAICloudAdapter` with `httpx.MockTransport` tests.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -19,7 +19,8 @@
 | 012 | `v0.2.0` Foundation & Test Debt (`PR #13`, `4e62e3b`) | 175 XP | PASS | 175 XP |
 | 013 | Workflows & Persistent Approval Gates (`PR #14`, `4168895`) | 250 XP | PASS | 250 XP |
 | 014 | Audit Logs Explorer & Live Observability (`PR #15`, `4a905fb`) | 200 XP | PASS | 200 XP |
-| 015 | Cloud-First Strategy (`ADR-0007`) & Architecture Alignment | 225 XP | IN PROGRESS | 0 XP |
+| 015 | Cloud-First Strategy (`ADR-0007`) & Architecture Alignment (`PR #16`, `62d4f3b`) | 225 XP | PASS | 225 XP |
+| 016 | Cloud-First Gateway Execution (`outbound_guard` + Anthropic & Gemini adapters) | 250 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -35,3 +36,4 @@
 - *Debt Clearer* (Mission 012 `PASS`, `4e62e3b`, MySQL `8.4` integration tests + `make release-check`).
 - *Gatekeeper of Persistence* (Mission 013 `PASS`, `4168895`, Alembic `0003` + atomic `approvals`).
 - *Audit Trail Sentinel* (Mission 014 `PASS`, `4a905fb`, read-only `/audit` explorer + read-time redaction).
+- *Cloud-First Architect* (Mission 015 `PASS`, `62d4f3b`, `ADR-0007` + `outbound_guard.py`).
