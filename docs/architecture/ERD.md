@@ -10,8 +10,8 @@
 
 | Table | Status | Mission / Release | Purpose |
 | --- | --- | --- | --- |
-| `providers` | **Implemented** | `005` (`v0.1.0-dev`) | AI provider adapter configs; stores `api_key_env_var`, never raw keys. |
-| `audit_logs` | **Implemented** | `005` (`v0.1.0-dev`) | Redacted security, policy, and orchestration event log. |
+| `providers` | **Implemented** | `005` (`v0.1.0`) | AI provider adapter configs; stores `api_key_env_var`, never raw keys. |
+| `audit_logs` | **Implemented** | `005` (`v0.1.0`) | Redacted security, policy, and orchestration event log. |
 | `agents` | **Planned** | `010` (`v0.1.0`) | Agent definitions, prompts, hard limits, and permission scopes. |
 | `agent_runs` | **Planned** | `009`–`010` (`v0.1.0`) | Individual execution records (latency, token metrics, demo flag, outcome). |
 | `workflows` | **Planned** | `014` (`v0.2.0`) | Versioned graph definitions for Workflow Studio. |

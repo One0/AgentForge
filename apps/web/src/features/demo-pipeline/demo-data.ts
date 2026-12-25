@@ -145,6 +145,6 @@ export const ROADMAP_SNAPSHOT: ReadonlyArray<MilestoneItem> = [
   { id: "007", label: "Web Shell & CI", status: "done" },
   { id: "008", label: "Command Center", status: "done" },
   { id: "009", label: "Model Gateway", status: "done" },
-  { id: "010", label: "Agent Studio", status: "active" },
-  { id: "011", label: "v0.1.0 Hardening", status: "next" },
+  { id: "010", label: "Agent Studio", status: "done" },
+  { id: "011", label: "v0.1.0 Hardening", status: "active" },
 ];
