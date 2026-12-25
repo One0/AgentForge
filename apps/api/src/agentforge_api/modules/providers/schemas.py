@@ -59,6 +59,8 @@ class GenerateRequest(BaseModel):
     max_tokens: int = Field(default=512, ge=1, le=4096)
     temperature: float = Field(default=0.2, ge=0.0, le=2.0)
     timeout_seconds: float = Field(default=30.0, ge=1.0, le=120.0)
+    fallback_providers: list[str] | None = Field(default=None, max_length=3)
+    max_estimated_cost_usd: float | None = Field(default=None, gt=0.0, le=100.0)
 
 
 class TokenUsageResponse(BaseModel):
@@ -76,5 +78,26 @@ class GenerateResponse(BaseModel):
     usage: TokenUsageResponse
     latency_ms: int
     finish_reason: str
+    estimated_cost_usd: float = 0.0
+    pricing_source: str = "local_zero_cost"
+    routing_attempt: int = 1
+    routed_from: str | None = None
+    fallback_reason: str | None = None
     audit_persisted: bool
+    correlation_id: str
+
+
+class BudgetStatusResponse(BaseModel):
+    date_utc: str
+    tokens_used: int
+    daily_token_limit: int
+    tokens_remaining: int
+    estimated_cost_usd: float
+    daily_budget_usd: float
+    budget_remaining_usd: float
+    request_count: int
+    persistent: bool
+    source: Literal["mysql_audit_logs", "unavailable_db_unconfigured", "unavailable_db_error"]
+    cloud_fallback_providers: list[str]
+    pricing_note: str
     correlation_id: str

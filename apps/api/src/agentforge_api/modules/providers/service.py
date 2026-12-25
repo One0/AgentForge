@@ -29,8 +29,20 @@ from agentforge_api.modules.providers.adapters.openai_cloud import (
     OPENAI_ENV_VAR,
     OpenAICloudAdapter,
 )
+from agentforge_api.modules.providers.budgets import (
+    PRICING_REFERENCE_NOTE,
+    DailyCloudUsage,
+    enforce_cloud_budget,
+    estimate_cost_usd,
+    estimate_prompt_tokens,
+)
 from agentforge_api.modules.providers.outbound_guard import enforce_outbound_secret_guard
+from agentforge_api.modules.providers.routing import (
+    build_routing_candidates,
+    is_fallback_eligible,
+)
 from agentforge_api.modules.providers.schemas import (
+    BudgetStatusResponse,
     GenerateRequest,
     GenerateResponse,
     ModelDescriptorResponse,
@@ -41,6 +53,10 @@ from agentforge_api.modules.providers.schemas import (
     TokenUsageResponse,
 )
 from agentforge_api.modules.providers.security import resolve_allowed_api_key
+from agentforge_api.modules.providers.usage_repository import (
+    DailyUsageReader,
+    read_daily_cloud_usage,
+)
 
 logger = logging.getLogger("agentforge_api.model_gateway")
 
@@ -102,6 +118,7 @@ class ModelGatewayService:
         *,
         adapters: Mapping[str, ProviderAdapter] | None = None,
         audit_writer: AuditWriter | None = None,
+        usage_reader: DailyUsageReader | None = None,
     ) -> None:
         self._settings = settings
         self._adapters: dict[str, ProviderAdapter] = (
@@ -109,6 +126,9 @@ class ModelGatewayService:
         )
         self._audit_writer: AuditWriter = audit_writer or (
             lambda record: persist_audit_log(self._settings, record)
+        )
+        self._usage_reader: DailyUsageReader = usage_reader or (
+            lambda: read_daily_cloud_usage(self._settings)
         )
 
     def _get_adapter(self, slug: str) -> ProviderAdapter:
@@ -247,86 +267,185 @@ class ModelGatewayService:
             correlation_id=correlation_id_var.get(),
         )
 
-    async def generate(self, payload: GenerateRequest) -> GenerateResponse:
-        adapter = self._get_adapter(payload.provider_slug)
-        self._enforce_egress_policy(adapter, event_type="model_gateway.generate")
+    def get_budget_status(self) -> BudgetStatusResponse:
+        usage = self._usage_reader()
+        token_limit = self._settings.agentforge_cloud_daily_token_limit
+        budget_limit = self._settings.agentforge_cloud_daily_budget_usd
+        return BudgetStatusResponse(
+            date_utc=usage.date_utc,
+            tokens_used=usage.tokens_used,
+            daily_token_limit=token_limit,
+            tokens_remaining=max(token_limit - usage.tokens_used, 0),
+            estimated_cost_usd=usage.estimated_cost_usd,
+            daily_budget_usd=budget_limit,
+            budget_remaining_usd=round(max(budget_limit - usage.estimated_cost_usd, 0.0), 6),
+            request_count=usage.request_count,
+            persistent=usage.persistent,
+            source=usage.source,
+            cloud_fallback_providers=self._settings.cloud_fallback_providers,
+            pricing_note=PRICING_REFERENCE_NOTE,
+            correlation_id=correlation_id_var.get(),
+        )
 
-        model_name = payload.model or adapter.default_model
+    async def generate(self, payload: GenerateRequest) -> GenerateResponse:
+        primary_adapter = self._get_adapter(payload.provider_slug)
+        candidates = build_routing_candidates(
+            primary_adapter=primary_adapter,
+            adapters=self._adapters,
+            requested_fallbacks=payload.fallback_providers,
+            configured_fallbacks=self._settings.cloud_fallback_providers,
+        )
+
         prompt_text = payload.prompt.strip()
-        if not adapter.is_local:
+        daily_usage: DailyCloudUsage | None = None
+        routed_from: str | None = None
+        fallback_reason: str | None = None
+
+        for attempt_index, adapter in enumerate(candidates, start=1):
+            self._enforce_egress_policy(adapter, event_type="model_gateway.generate")
+            model_name = (
+                (payload.model or adapter.default_model)
+                if attempt_index == 1
+                else adapter.default_model
+            )
+
+            if not adapter.is_local:
+                try:
+                    enforce_outbound_secret_guard(
+                        prompt_text,
+                        payload.system_prompt or "",
+                        enabled=self._settings.agentforge_outbound_secret_guard,
+                    )
+                except AppError as exc:
+                    raw_rules = exc.details.get("matched_rules") if exc.details else None
+                    matched_rules = list(raw_rules) if isinstance(raw_rules, list) else []
+                    self._record_audit(
+                        event_type="model_gateway.generate",
+                        resource_id=adapter.slug,
+                        outcome="denied",
+                        details={
+                            "provider_type": adapter.provider_type,
+                            "is_local": adapter.is_local,
+                            "model": model_name,
+                            "reason": exc.code,
+                            "matched_rules": matched_rules,
+                            "routing_attempt": attempt_index,
+                            "routed_from": routed_from,
+                        },
+                    )
+                    raise
+
+                if daily_usage is None:
+                    daily_usage = self._usage_reader()
+                prompt_tokens_est = estimate_prompt_tokens(prompt_text, payload.system_prompt)
+                try:
+                    enforce_cloud_budget(
+                        usage=daily_usage,
+                        prompt_tokens_est=prompt_tokens_est,
+                        max_tokens=payload.max_tokens,
+                        token_limit=self._settings.agentforge_cloud_daily_token_limit,
+                        budget_limit_usd=self._settings.agentforge_cloud_daily_budget_usd,
+                        max_request_cost_usd=payload.max_estimated_cost_usd,
+                        model=model_name,
+                    )
+                except AppError as exc:
+                    self._record_audit(
+                        event_type="model_gateway.generate",
+                        resource_id=adapter.slug,
+                        outcome="denied",
+                        details={
+                            "provider_type": adapter.provider_type,
+                            "is_local": adapter.is_local,
+                            "model": model_name,
+                            "reason": exc.code,
+                            "routing_attempt": attempt_index,
+                            "routed_from": routed_from,
+                        },
+                    )
+                    raise
+
+            request = ModelRequest(
+                model=model_name,
+                prompt=prompt_text,
+                system_prompt=payload.system_prompt,
+                max_tokens=payload.max_tokens,
+                temperature=payload.temperature,
+                timeout_seconds=payload.timeout_seconds,
+            )
             try:
-                enforce_outbound_secret_guard(
-                    prompt_text,
-                    payload.system_prompt or "",
-                    enabled=self._settings.agentforge_outbound_secret_guard,
-                )
+                result = await adapter.generate(request)
             except AppError as exc:
-                raw_rules = exc.details.get("matched_rules") if exc.details else None
-                matched_rules = list(raw_rules) if isinstance(raw_rules, list) else []
                 self._record_audit(
                     event_type="model_gateway.generate",
                     resource_id=adapter.slug,
-                    outcome="denied",
+                    outcome="error",
                     details={
                         "provider_type": adapter.provider_type,
+                        "is_local": adapter.is_local,
                         "model": model_name,
-                        "reason": exc.code,
-                        "matched_rules": matched_rules,
+                        "error_code": exc.code,
+                        "routing_attempt": attempt_index,
+                        "routed_from": routed_from,
+                        "fallback_reason": fallback_reason,
                     },
                 )
+                if attempt_index < len(candidates) and is_fallback_eligible(exc):
+                    routed_from = primary_adapter.slug
+                    fallback_reason = exc.code
+                    continue
                 raise
 
-        request = ModelRequest(
-            model=model_name,
-            prompt=prompt_text,
-            system_prompt=payload.system_prompt,
-            max_tokens=payload.max_tokens,
-            temperature=payload.temperature,
-            timeout_seconds=payload.timeout_seconds,
-        )
-        try:
-            result = await adapter.generate(request)
-        except AppError as exc:
-            self._record_audit(
-                event_type="model_gateway.generate",
-                resource_id=adapter.slug,
-                outcome="error",
-                details={
-                    "provider_type": adapter.provider_type,
-                    "model": model_name,
-                    "error_code": exc.code,
-                },
-            )
-            raise
-
-        audit_persisted = self._record_audit(
-            event_type="model_gateway.generate",
-            resource_id=adapter.slug,
-            outcome="ok",
-            details={
-                "provider_type": adapter.provider_type,
-                "model": result.model,
-                "is_demo": result.is_demo,
-                "prompt_tokens": result.usage.prompt_tokens,
-                "completion_tokens": result.usage.completion_tokens,
-                "total_tokens": result.usage.total_tokens,
-                "max_tokens": payload.max_tokens,
-                "latency_ms": result.latency_ms,
-            },
-        )
-        return GenerateResponse(
-            provider_slug=adapter.slug,
-            provider_type=result.provider_type,
-            model=result.model,
-            is_demo=result.is_demo,
-            content=result.content,
-            usage=TokenUsageResponse(
+            cost = estimate_cost_usd(
+                model=result.model,
+                is_local=adapter.is_local,
                 prompt_tokens=result.usage.prompt_tokens,
                 completion_tokens=result.usage.completion_tokens,
-                total_tokens=result.usage.total_tokens,
-            ),
-            latency_ms=result.latency_ms,
-            finish_reason=result.finish_reason,
-            audit_persisted=audit_persisted,
-            correlation_id=correlation_id_var.get(),
+            )
+            audit_persisted = self._record_audit(
+                event_type="model_gateway.generate",
+                resource_id=adapter.slug,
+                outcome="ok",
+                details={
+                    "provider_type": adapter.provider_type,
+                    "is_local": adapter.is_local,
+                    "model": result.model,
+                    "is_demo": result.is_demo,
+                    "prompt_tokens": result.usage.prompt_tokens,
+                    "completion_tokens": result.usage.completion_tokens,
+                    "total_tokens": result.usage.total_tokens,
+                    "max_tokens": payload.max_tokens,
+                    "latency_ms": result.latency_ms,
+                    "estimated_cost_usd": cost.estimated_cost_usd,
+                    "pricing_source": cost.pricing_source,
+                    "routing_attempt": attempt_index,
+                    "routed_from": routed_from,
+                    "fallback_reason": fallback_reason,
+                },
+            )
+            return GenerateResponse(
+                provider_slug=adapter.slug,
+                provider_type=result.provider_type,
+                model=result.model,
+                is_demo=result.is_demo,
+                content=result.content,
+                usage=TokenUsageResponse(
+                    prompt_tokens=result.usage.prompt_tokens,
+                    completion_tokens=result.usage.completion_tokens,
+                    total_tokens=result.usage.total_tokens,
+                ),
+                latency_ms=result.latency_ms,
+                finish_reason=result.finish_reason,
+                estimated_cost_usd=cost.estimated_cost_usd,
+                pricing_source=cost.pricing_source,
+                routing_attempt=attempt_index,
+                routed_from=routed_from,
+                fallback_reason=fallback_reason,
+                audit_persisted=audit_persisted,
+                correlation_id=correlation_id_var.get(),
+            )
+
+        raise AppError(
+            code="provider_routing_exhausted",
+            status_code=503,
+            message="All configured model provider candidates failed.",
         )

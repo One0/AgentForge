@@ -285,7 +285,14 @@ class AgentService:
         except AppError as exc:
             status_label = (
                 "denied"
-                if exc.code in {"cloud_egress_denied", "outbound_secret_detected"}
+                if exc.code
+                in {
+                    "cloud_egress_denied",
+                    "outbound_secret_detected",
+                    "cloud_budget_exceeded",
+                    "daily_token_limit_exceeded",
+                    "request_budget_exceeded",
+                }
                 else "failed"
             )
             raw_rules = exc.details.get("matched_rules") if exc.details else None

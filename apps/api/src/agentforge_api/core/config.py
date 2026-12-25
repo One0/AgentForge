@@ -1,5 +1,6 @@
 """Typed application settings aligned with the root .env.example contract."""
 
+import re
 from functools import lru_cache
 from typing import Literal, Self
 from urllib.parse import urlparse
@@ -10,6 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 Environment = Literal["development", "test", "production"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 DeploymentProfile = Literal["local", "cloud"]
+_PROVIDER_SLUG_PATTERN = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 
 
 def _is_secret_configured(secret: SecretStr) -> bool:
@@ -32,6 +34,9 @@ class Settings(BaseSettings):
     agentforge_demo_mode: bool = True
     agentforge_allow_cloud_egress: bool = False
     agentforge_outbound_secret_guard: bool = True
+    agentforge_cloud_daily_token_limit: int = Field(default=200_000, ge=1, le=50_000_000)
+    agentforge_cloud_daily_budget_usd: float = Field(default=2.0, gt=0.0, le=10_000.0)
+    agentforge_cloud_fallback_chain: str = ""
     agentforge_log_level: LogLevel = "INFO"
 
     agentforge_api_host: str = "127.0.0.1"
@@ -86,6 +91,23 @@ class Settings(BaseSettings):
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise ValueError("LM_STUDIO_BASE_URL must be a valid http(s) URL.")
         return cleaned
+
+    @field_validator("agentforge_cloud_fallback_chain", mode="before")
+    @classmethod
+    def validate_cloud_fallback_chain(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        items = [part.strip().lower() for part in value.split(",") if part.strip()]
+        for item in items:
+            if not _PROVIDER_SLUG_PATTERN.fullmatch(item):
+                raise ValueError(
+                    f"Invalid provider slug in AGENTFORGE_CLOUD_FALLBACK_CHAIN: {item}"
+                )
+        return ",".join(dict.fromkeys(items))
+
+    @property
+    def cloud_fallback_providers(self) -> list[str]:
+        return [p for p in self.agentforge_cloud_fallback_chain.split(",") if p]
 
     @model_validator(mode="after")
     def validate_cloud_production_origin(self) -> Self:
