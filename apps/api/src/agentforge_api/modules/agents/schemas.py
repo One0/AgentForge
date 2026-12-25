@@ -33,7 +33,9 @@ class AgentUpdateRequest(BaseModel):
     role: str | None = Field(default=None, min_length=2, max_length=64)
     provider_slug: str | None = Field(default=None, min_length=1, max_length=64)
     model_name: str | None = Field(default=None, min_length=1, max_length=128)
-    system_prompt: str | None = Field(default=None, min_length=1, max_length=MAX_SYSTEM_PROMPT_CHARS)
+    system_prompt: str | None = Field(
+        default=None, min_length=1, max_length=MAX_SYSTEM_PROMPT_CHARS
+    )
     max_tokens: int | None = Field(default=None, ge=1, le=4096)
     max_steps: int | None = Field(default=None, ge=1, le=20)
     timeout_seconds: int | None = Field(default=None, ge=1, le=120)

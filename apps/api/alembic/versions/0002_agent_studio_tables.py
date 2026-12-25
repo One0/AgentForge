@@ -121,12 +121,5 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_agent_runs_agent_created", table_name="agent_runs")
-    op.drop_index("ix_agent_runs_created_at", table_name="agent_runs")
-    op.drop_index("ix_agent_runs_correlation_id", table_name="agent_runs")
-    op.drop_index("ix_agent_runs_agent_id", table_name="agent_runs")
     op.drop_table("agent_runs")
-
-    op.drop_index("ix_agents_provider_slug", table_name="agents")
-    op.drop_index("ix_agents_slug", table_name="agents")
     op.drop_table("agents")
