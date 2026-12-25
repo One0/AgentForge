@@ -244,6 +244,24 @@ def test_agent_studio_crud_and_dry_run_lifecycle() -> None:
     assert patched.json()["version"] == 2
     assert patched.json()["provider_slug"] == "openai"
 
+    full_patch = client.patch(
+        "/api/v1/agents/code-reviewer",
+        json={
+            "name": "Code Reviewer v2",
+            "role": "security-reviewer",
+            "model_name": "gpt-4.1-mini",
+            "system_prompt": "Review diffs with strict bounds.",
+            "max_steps": 6,
+            "timeout_seconds": 25,
+            "permissions": ["repo:read", "audit:read"],
+        },
+    )
+    assert full_patch.status_code == 200
+    assert full_patch.json()["version"] == 3
+    assert full_patch.json()["name"] == "Code Reviewer v2"
+    assert full_patch.json()["max_steps"] == 6
+    assert full_patch.json()["permissions"] == ["repo:read", "audit:read"]
+
     denied = client.post(
         "/api/v1/agents/code-reviewer/dry-run",
         json={"task_prompt": "Try cloud egress"},

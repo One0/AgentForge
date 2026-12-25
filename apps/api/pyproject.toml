@@ -54,7 +54,10 @@ warn_unused_ignores = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --strict-markers --cov=agentforge_api --cov-branch --cov-report=term-missing"
+addopts = "-q --strict-markers -m 'not mysql_integration' --cov=agentforge_api --cov-branch --cov-report=term-missing"
+markers = [
+    "mysql_integration: requires a live MySQL 8.4 database with migrations applied",
+]
 
 [tool.coverage.run]
 branch = true
