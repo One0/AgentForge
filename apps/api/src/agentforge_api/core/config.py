@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     mysql_connect_timeout_seconds: int = Field(default=3, ge=1, le=30)
 
     lm_studio_base_url: str = "http://127.0.0.1:1234/v1"
-    lm_studio_default_model: str = "bionic-flint-24b"
+    lm_studio_default_model: str = "nvidia/nemotron-3-nano-4b"
 
     openai_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     anthropic_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
@@ -81,7 +81,13 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> list[str]:
-        return [self.agentforge_web_origin]
+        origins = [self.agentforge_web_origin]
+        if self.agentforge_env != "production":
+            if self.agentforge_web_origin == "http://localhost:3000":
+                origins.append("http://127.0.0.1:3000")
+            elif self.agentforge_web_origin == "http://127.0.0.1:3000":
+                origins.append("http://localhost:3000")
+        return origins
 
     def safe_summary(self) -> dict[str, object]:
         """Return non-secret configuration flags safe for diagnostics and status endpoints."""

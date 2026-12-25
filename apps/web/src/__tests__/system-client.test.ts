@@ -66,7 +66,7 @@ describe("system-client", () => {
       environment: "development",
       demo_mode: true,
       cloud_egress_allowed: false,
-      lm_studio_default_model: "bionic-flint-24b",
+      lm_studio_default_model: "nvidia/nemotron-3-nano-4b",
       providers_configured: {
         lm_studio: true,
         openai: false,

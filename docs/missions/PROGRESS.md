@@ -1,12 +1,12 @@
 # Mission Progress — AgentForge
 
-- **Developer Level:** Level 7 (Command Center Forger)
-- **Verified XP:** `925 XP`
+- **Developer Level:** Level 8 (Gateway Guardian)
+- **Verified XP:** `1125 XP`
 - **Current Version:** `v0.1.0-dev`
-- **Active Branch:** `feature/model-gateway` (base `main` @ `34870d4`)
-- **Active Pull Request:** None (PR #7 planned for Mission 009)
-- **Current Quality Gate:** Mission 009 (`NOT RUN`)
-- **Next Objective:** Implement Model Gateway (`ADR-0006`, `T-08`/`T-10`) across `apps/api` and `/models` in `apps/web`, then start **Mission 010 — Agent Studio**.
+- **Active Branch:** `fix/dev-cors-and-nemotron-default` (base `main` @ `06155db`)
+- **Active Pull Request:** None (PR #8 planned for hotfix `009.1`)
+- **Current Quality Gate:** Hotfix `009.1` (`NOT RUN`)
+- **Next Objective:** Verify dev loopback CORS + `nvidia/nemotron-3-nano-4b` live on `/models`, merge PR #8, then launch **Mission 010 — Agent Studio**.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -19,7 +19,7 @@
 | 006 | The Architecture Blueprint (C4, ERD, STRIDE, ADR-0006) | 150 XP | PASS | 150 XP |
 | 007 | The Forge Foundation (`apps/web` Next.js + TS strict) | 150 XP | PASS | 150 XP |
 | 008 | The Command Center (Demo Pipeline, `⌘K`, Diagnostics) | 175 XP | PASS | 175 XP |
-| 009 | The Model Gateway (Adapters, SSRF & Egress Gate) | 200 XP | IN PROGRESS | 0 XP |
+| 009 | The Model Gateway (Adapters, SSRF & Egress Gate) | 200 XP | PASS | 200 XP |
 | 010 | Agent Studio (Persistent Agents & Dry-Run Preview) | 200 XP | PLANNED | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
@@ -30,3 +30,4 @@
 - *Blueprint Architect* (Mission 006 `PASS`, `2a588ef`, C4 + ERD + STRIDE + `ADR-0006`).
 - *Forge Builder* (Mission 007 `PASS`, `24960d1`, `apps/web` + 3-job CI `51561574297`).
 - *Command Center Forger* (Mission 008 `PASS`, `34870d4`, Demo pipeline + `⌘K` + live diagnostics).
+- *Gateway Guardian* (Mission 009 `PASS`, `06155db`, Model Gateway + SSRF/egress + `/models` UI).

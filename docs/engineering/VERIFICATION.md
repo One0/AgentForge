@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | ED25519 verified across `79d4516`..`bd082b4` | PASS |
+| Signed commits | ED25519 verified across `79d4516`..`9a64f80` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -87,7 +87,17 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 009 — The Model Gateway (2026-12-24)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| `make api-check` (Ruff, `mypy --strict`, `pytest` + cov) | Pending local execution | NOT RUN |
-| `make web-check` (ESLint, `tsc`, `Vitest`, `next build`) | Pending local execution | NOT RUN |
-| `make secret-check` (`gitleaks git . --redact`) | Pending local execution | NOT RUN |
-| GitHub Actions CI (PR #7) | Pending PR creation | NOT RUN |
+| `make web-check` (local, Node `v24.22.1`) | `eslint` clean; `tsc` clean; `Vitest` `8/18 passed` (`1.32s`); `next build` (`16.5.3` Turbopack, `189ms`) | PASS |
+| Post-commit `make secret-check` | `20 commits scanned`, `~922.90 KB` in `450ms`, `no leaks found` | PASS |
+| ED25519 SSH signatures (`a903134`, `d07b06c`, `9a64f80`) | `Good "git" signature`, `noreply` author email | PASS |
+| GitHub Actions CI (`PR #7`, `9a64f80`) | Run `51571784836` (`55s`): `Frontend` `32s` + `MySQL 8.4` `39s` + `Backend` `16s` | PASS |
+| PR #7 merged into `main` | Merge commit `06155db` (`27 files changed`) | PASS |
+
+## Mission 009.1 — Dev CORS & Default Model Sync (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Live LM Studio `/v1/models` (`127.0.0.1:1234`) | Confirmed `nvidia/nemotron-3-nano-4b` on running `Bionic` server | PASS |
+| Root cause diagnostic (`curl` preflight) | `127.0.0.1:3000` returned `400 Disallowed CORS origin`; `localhost:3000` allowed | PASS |
+| `make api-check` & `make web-check` | Pending local execution | NOT RUN |
+| Live `127.0.0.1:3000/models` + `nvidia/nemotron-3-nano-4b` smoke | Pending `make api-dev` restart | NOT RUN |
+| GitHub Actions CI (PR #8) | Pending PR creation | NOT RUN |

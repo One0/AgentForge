@@ -127,7 +127,7 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
                 200,
                 json={
                     "data": [
-                        {"id": "bionic-flint-24b", "owned_by": "local"},
+                        {"id": "nvidia/nemotron-3-nano-4b", "owned_by": "local"},
                         "bad-item",
                         {"id": ""},
                     ]
@@ -137,11 +137,11 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
         if attempts["count"] == 1:
             return httpx.Response(503, text="temporary overload")
         body = json.loads(request.content.decode("utf-8"))
-        assert body["model"] == "bionic-flint-24b"
+        assert body["model"] == "nvidia/nemotron-3-nano-4b"
         return httpx.Response(
             200,
             json={
-                "model": "bionic-flint-24b",
+                "model": "nvidia/nemotron-3-nano-4b",
                 "choices": [{"message": {"content": "hello local"}, "finish_reason": "stop"}],
                 "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
             },
@@ -149,7 +149,7 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
 
     adapter = LMStudioAdapter(
         base_url="http://127.0.0.1:1234/v1",
-        default_model="bionic-flint-24b",
+        default_model="nvidia/nemotron-3-nano-4b",
         max_retries=1,
         retry_backoff_seconds=0.0,
         transport=httpx.MockTransport(handler),
@@ -163,7 +163,7 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
     result = asyncio.run(
         adapter.generate(
             ModelRequest(
-                model="bionic-flint-24b",
+                model="nvidia/nemotron-3-nano-4b",
                 prompt="hi",
                 system_prompt="be concise",
                 max_tokens=128,
@@ -179,7 +179,7 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
 
     err_adapter = LMStudioAdapter(
         base_url="http://127.0.0.1:1234/v1",
-        default_model="bionic-flint-24b",
+        default_model="nvidia/nemotron-3-nano-4b",
         max_retries=0,
         transport=httpx.MockTransport(
             lambda _req: httpx.Response(500, text=f"crash token={fake_secret}")
@@ -192,7 +192,7 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
 
     timeout_adapter = LMStudioAdapter(
         base_url="http://127.0.0.1:1234/v1",
-        default_model="bionic-flint-24b",
+        default_model="nvidia/nemotron-3-nano-4b",
         max_retries=0,
         transport=httpx.MockTransport(
             lambda _req: (_ for _ in ()).throw(httpx.ReadTimeout("timed out"))
@@ -203,7 +203,7 @@ def test_lm_studio_adapter_contract_and_retry_with_mock_transport() -> None:
 
     bad_json_adapter = LMStudioAdapter(
         base_url="http://127.0.0.1:1234/v1",
-        default_model="bionic-flint-24b",
+        default_model="nvidia/nemotron-3-nano-4b",
         max_retries=0,
         transport=httpx.MockTransport(lambda _req: httpx.Response(200, text="not-json")),
     )

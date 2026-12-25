@@ -465,7 +465,7 @@ export function CommandCenter({ stepDelayMs }: CommandCenterProps) {
                 <dd className="font-mono text-[11px] text-[var(--af-text)]">
                   {systemState?.state === "ok"
                     ? systemState.payload.lm_studio_default_model
-                    : "bionic-flint-24b"}
+                    : "nvidia/nemotron-3-nano-4b"}
                 </dd>
               </div>
             </div>
@@ -473,8 +473,7 @@ export function CommandCenter({ stepDelayMs }: CommandCenterProps) {
 
           <p className="mt-auto text-[11px] leading-4 text-[var(--af-text-muted)]">
             Endpoint: <span className="font-mono">{publicEnv.apiBaseUrl}</span>. Start FastAPI with{" "}
-            <span className="font-mono">make api-dev</span> and open{" "}
-            <span className="font-mono">http://localhost:3000</span> for matching default CORS.
+            <span className="font-mono">make api-dev</span> (dev CORS allows localhost and 127.0.0.1).
           </p>
         </section>
       </div>
@@ -487,7 +486,7 @@ export function CommandCenter({ stepDelayMs }: CommandCenterProps) {
           <h2 className="text-xs font-semibold tracking-wider text-[var(--af-text-muted)] uppercase">
             Roadmap Snapshot — v0.1.0 Genesis
           </h2>
-          <span className="font-mono text-xs text-[var(--af-text)]">Level 7 • 925 XP</span>
+          <span className="font-mono text-xs text-[var(--af-text)]">Level 8 • 1125 XP</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {ROADMAP_SNAPSHOT.map((item) => (
