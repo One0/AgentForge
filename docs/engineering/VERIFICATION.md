@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`457f58b` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`a85ae64` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -186,16 +186,25 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Live `GET /api/v1/models/budget-status` | `persistent: true`, `source: "mysql_audit_logs"`, `daily_token_limit: 200000`, `daily_budget_usd: 2.0`, `cloud_fallback_providers: []` | PASS |
 | Pre-fix static checks | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock --check` (`42`), `pnpm peers`, `pnpm audit --prod`, `Ruff` (`74`) | PASS |
 | Post-commit `make secret-check` & ED25519 | `48 commits scanned`, `~1.42 MB` in `525ms`, `no leaks found`; `7715cb3`, `457f58b` signed | PASS |
-| GitHub Actions CI (`PR #18`, `457f58b`) | `Backend` `17s`, `Frontend` `37s`, `MySQL 8.4` `43s` | PASS |
+| GitHub Actions CI (`PR #18`, `457f58b` & `main` `f469cac`) | PR: `Backend` `17s`, `Frontend` `37s`, `MySQL 8.4` `43s`; `main` push run `51861618552` (`48s`) | PASS |
 | PR #18 merged into `main` | Merge commit `f469cac` (`21 files changed, 1175 insertions(+), 92 deletions(-)`) | PASS |
-| `main` push CI (`f469cac`) | Pending check in Mission 018 Step 2 | NOT RUN |
 | Post-fix local `make release-check` stdout | Not pasted in PR #18 log (automated checks covered by CI) | NOT RUN |
 
 ## Mission 018 — Auth/RBAC & Hardened Sessions (T-02) (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`pyproject.toml`, `main.py`, routers, `apps/web/` clients) | Pending Step 2 | NOT RUN |
-| Alembic `0004` (`users`, `auth_sessions`) + `modules/auth/` | Pending implementation | NOT RUN |
-| RBAC matrix, CSRF origin check, login rate limit & `local` vs `cloud` | Pending implementation | NOT RUN |
-| Frontend `/login`, `credentials: "include"` & session status in `AppShell` | Pending implementation | NOT RUN |
-| `make api-test-mysql`, `make release-check`, live smoke & CI (`PR #19`) | Pending PR creation | NOT RUN |
+| Alembic `0003 <-> 0004` cycle | `upgrade` -> `downgrade` -> `upgrade` -> `0004_auth_users_and_sessions (head)` | PASS |
+| `make api-test-mysql` (MySQL `8.4`, same API code) | `5 passed, 108 deselected, 1 warning in 0.97s`; `agents` `79%`, `audit` `89%`, `auth` `73%`, `usage_repository` `80%`, `workflows` `78%`, total `78.58%` (threshold `75%`) | PASS |
+| `AUTH_SMOKE 01–07` & cleanup | `ALL_AUTH_SMOKE_CHECKS: PASS`; `CLEANED_SMOKE_AUDIT_ROWS: 1` | PASS |
+| Full post-fix `make release-check` | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `86`, `mypy` `81`, `108 passed`, `91.76%`; `auth/cli.py` `0%` noted); `web-check` (`Vitest` `16/16` / `36/36`, `next build` `16.5.3` Turbopack `654ms`); pre-commit `secret-check` `49 commits` clean | PASS |
+| Post-commit `make secret-check` & ED25519 | `50 commits scanned`, `~1.54 MB` in `492ms`, `no leaks found`; `dbbccc4`, `a85ae64` signed | PASS |
+| GitHub Actions CI (`PR #19`, `a85ae64`) | `Backend` `17s`, `Frontend` `48s`, `MySQL 8.4` `40s` | PASS |
+| PR #19 merged into `main` | Merge commit `8e05adc` (`39 files changed, 3283 insertions(+), 43 deletions(-)`) | PASS |
+| `main` push CI (`8e05adc`) | Pending check in Mission 019 Step 2 | NOT RUN |
+
+## Mission 019 — Model Gateway Budget & Routing UI (`/models`) (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`models-client.ts`, `model-gateway.tsx`, tests, `providers/schemas.py`) | Pending Step 2 | NOT RUN |
+| Live budget card, fallback selector & cost/routing telemetry UI | Pending implementation | NOT RUN |
+| `make release-check`, `secret-check`, ED25519 & CI (`PR #20`) | Pending PR creation | NOT RUN |

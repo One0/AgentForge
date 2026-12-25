@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
-- **Developer Level:** Level 14 (Budget & Routing Strategist)
-- **Verified XP:** `2875 XP`
+- **Developer Level:** Level 15 (Access Control Guardian)
+- **Verified XP:** `3175 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
 - **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `feature/auth-rbac-sessions` (base `main` @ `f469cac`)
-- **Active Pull Request:** None (PR #19 planned for Mission 018)
-- **Current Quality Gate:** Mission 018 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Ship Alembic `0004` (`users`, `auth_sessions`), hardened cookie sessions with CSRF/rate-limiting, RBAC (`admin`, `operator`, `viewer`), strict `local` vs `cloud` enforcement, and `apps/web/` login/session UX as the `T-02` release gate before VPS exposure.
+- **Active Branch:** `feature/models-budget-routing-ui` (base `main` @ `8e05adc`)
+- **Active Pull Request:** None (PR #20 planned for Mission 019)
+- **Current Quality Gate:** Mission 019 (`NOT RUN` — pre-flight pending)
+- **Next Objective:** Upgrade `/models` with a live daily cloud budget card (`GET /api/v1/models/budget-status`), explicit cloud fallback chain selection and per-request cost cap in generation form, and cost/routing telemetry display in generation results.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -22,7 +22,8 @@
 | 015 | Cloud-First Strategy (`ADR-0007`) & Architecture Alignment (`PR #16`, `62d4f3b`) | 225 XP | PASS | 225 XP |
 | 016 | Cloud-First Gateway Execution (`PR #17`, `5b7fa7c`) | 250 XP | PASS | 250 XP |
 | 017 | Cloud Spend/Token Budgets & Model Routing (`PR #18`, `f469cac`) | 250 XP | PASS | 250 XP |
-| 018 | Auth/RBAC & Hardened Sessions (`T-02` — VPS Gate) | 300 XP | IN PROGRESS | 0 XP |
+| 018 | Auth/RBAC & Hardened Sessions (`PR #19`, `8e05adc`) | 300 XP | PASS | 300 XP |
+| 019 | Model Gateway Budget & Routing UI (`/models`) | 200 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -41,3 +42,4 @@
 - *Cloud-First Architect* (Mission 015 `PASS`, `62d4f3b`, `ADR-0007` + `outbound_guard.py`).
 - *Cloud Gateway Engineer* (Mission 016 `PASS`, `5b7fa7c`, Anthropic/Gemini adapters + wired outbound guard).
 - *Budget & Routing Strategist* (Mission 017 `PASS`, `f469cac`, fail-closed daily budgets + fallback routing).
+- *Access Control Guardian* (Mission 018 `PASS`, `8e05adc`, Alembic `0004` + RBAC cookie sessions + rate limiting).
