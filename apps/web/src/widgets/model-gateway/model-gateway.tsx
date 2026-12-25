@@ -115,8 +115,8 @@ export function ModelGateway() {
           <div>
             <p className="font-semibold">Model Gateway API is currently unreachable</p>
             <p className="mt-0.5 text-[var(--af-text-muted)]">
-              Start FastAPI with <span className="font-mono">make api-dev</span> and open{" "}
-              <span className="font-mono">http://localhost:3000</span> ({formatError(providersQuery.error)}).
+              Start FastAPI with <span className="font-mono">make api-dev</span> and confirm local CORS allows{" "}
+              your browser origin ({formatError(providersQuery.error)}).
             </p>
           </div>
         </div>
