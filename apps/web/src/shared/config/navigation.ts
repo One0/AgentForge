@@ -4,6 +4,7 @@ import {
   Cpu,
   GitBranch,
   LayoutDashboard,
+  ScrollText,
   Settings,
   ShieldCheck,
   Trophy,
@@ -54,6 +55,14 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     section: "Core",
     status: "active",
     icon: Bot,
+  },
+  {
+    id: "audit-logs",
+    label: "Audit Logs",
+    href: "/audit",
+    section: "Core",
+    status: "active",
+    icon: ScrollText,
   },
   {
     id: "agent-teams",
