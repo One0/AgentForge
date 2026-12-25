@@ -40,7 +40,7 @@ describe("AppShell", () => {
     expect(screen.getByText("AgentForge")).toBeInTheDocument();
     expect(screen.getByText("DEMO MODE")).toBeInTheDocument();
     expect(screen.getByText("Workspace Content")).toBeInTheDocument();
-    expect(screen.getByText(/Level 10 • 1525 XP/i)).toBeInTheDocument();
+    expect(screen.getByText(/Level 11 • 1950 XP/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Command Center/i })).toHaveAttribute(
       "aria-current",
       "page",
