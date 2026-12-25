@@ -156,6 +156,7 @@ export async function fetchAgents(
 ): Promise<AgentListResponse> {
   const response = await fetch(`${apiBaseUrl}/api/v1/agents`, {
     method: "GET",
+    credentials: "include",
     headers: { Accept: "application/json" },
     cache: "no-store",
     signal,
@@ -166,6 +167,7 @@ export async function fetchAgents(
 export async function createAgent(apiBaseUrl: string, payload: AgentCreateInput): Promise<Agent> {
   const response = await fetch(`${apiBaseUrl}/api/v1/agents`, {
     method: "POST",
+    credentials: "include",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
@@ -179,6 +181,7 @@ export async function updateAgent(
 ): Promise<Agent> {
   const response = await fetch(`${apiBaseUrl}/api/v1/agents/${encodeURIComponent(slug)}`, {
     method: "PATCH",
+    credentials: "include",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
@@ -188,6 +191,7 @@ export async function updateAgent(
 export async function deleteAgent(apiBaseUrl: string, slug: string): Promise<void> {
   const response = await fetch(`${apiBaseUrl}/api/v1/agents/${encodeURIComponent(slug)}`, {
     method: "DELETE",
+    credentials: "include",
     headers: { Accept: "application/json" },
   });
   await parseJsonOrThrow(response, AgentDeleteResponseSchema);
@@ -202,6 +206,7 @@ export async function fetchAgentRuns(
     `${apiBaseUrl}/api/v1/agents/${encodeURIComponent(slug)}/runs?limit=15`,
     {
       method: "GET",
+      credentials: "include",
       headers: { Accept: "application/json" },
       cache: "no-store",
       signal,
@@ -223,6 +228,7 @@ export async function dryRunAgent(
   }
   const response = await fetch(`${apiBaseUrl}/api/v1/agents/${encodeURIComponent(slug)}/dry-run`, {
     method: "POST",
+    credentials: "include",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });

@@ -6,7 +6,7 @@ import time
 from collections.abc import Awaitable, Callable
 from uuid import uuid4
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import Response
 
@@ -16,6 +16,7 @@ from agentforge_api.core.errors import register_exception_handlers
 from agentforge_api.core.logging import configure_logging, correlation_id_var
 from agentforge_api.modules.agents.router import agents_router
 from agentforge_api.modules.audit.router import audit_router
+from agentforge_api.modules.auth.router import auth_router, enforce_api_access
 from agentforge_api.modules.health.router import health_router, system_router
 from agentforge_api.modules.providers.router import models_router, providers_router
 from agentforge_api.modules.workflows.router import workflows_router
@@ -50,7 +51,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=resolved_settings.cors_origins,
-        allow_credentials=False,
+        allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization", "X-Correlation-ID"],
     )
@@ -88,12 +89,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     register_exception_handlers(app)
     app.include_router(health_router)
-    app.include_router(system_router, prefix="/api/v1")
-    app.include_router(agents_router, prefix="/api/v1")
-    app.include_router(audit_router, prefix="/api/v1")
-    app.include_router(providers_router, prefix="/api/v1")
-    app.include_router(models_router, prefix="/api/v1")
-    app.include_router(workflows_router, prefix="/api/v1")
+    api_deps = [Depends(enforce_api_access)]
+    app.include_router(auth_router, prefix="/api/v1")
+    app.include_router(system_router, prefix="/api/v1", dependencies=api_deps)
+    app.include_router(agents_router, prefix="/api/v1", dependencies=api_deps)
+    app.include_router(audit_router, prefix="/api/v1", dependencies=api_deps)
+    app.include_router(providers_router, prefix="/api/v1", dependencies=api_deps)
+    app.include_router(models_router, prefix="/api/v1", dependencies=api_deps)
+    app.include_router(workflows_router, prefix="/api/v1", dependencies=api_deps)
     return app
 
 

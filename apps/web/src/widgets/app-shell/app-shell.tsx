@@ -27,6 +27,7 @@ import {
 } from "@/shared/lib/preferences-store";
 import { Badge } from "@/shared/ui/badge";
 import { ApiHealthBadge } from "@/widgets/app-shell/api-health-badge";
+import { SessionStatusBadge } from "@/widgets/app-shell/session-status-badge";
 
 interface AppShellProps {
   children: ReactNode;
@@ -243,13 +244,14 @@ export function AppShell({ children }: AppShellProps) {
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-mono">v0.2.0-dev</span>
           <ApiHealthBadge />
+          <SessionStatusBadge />
           <span className="hidden items-center gap-1.5 sm:inline-flex">
             <Sparkles className="h-3.5 w-3.5 text-[var(--af-cyan-text)]" aria-hidden="true" />
             Cloud Egress: <strong className="font-mono text-[var(--af-text)]">OFF by default</strong>
           </span>
         </div>
         <div className="font-mono text-xs">
-          AgentForge Progress: <span className="text-[var(--af-text)]">Level 13 • 2625 XP</span>
+          AgentForge Progress: <span className="text-[var(--af-text)]">Level 14 • 2875 XP</span>
         </div>
       </footer>
 
