@@ -154,5 +154,5 @@ sequenceDiagram
 
 * [Database Design & ERD](ERD.md)
 * [ADR-0006: Provider Adapter Contract](adr/ADR-0006-provider-adapter-contract.md)
-* [suspicious link removed]
-* [suspicious link removed]
+* [STRIDE Threat Model](../security/THREAT_MODEL.md)
+* [DESIGN V2 Summary](../design/DESIGN_V2_SUMMARY.md)

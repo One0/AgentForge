@@ -1,14 +1,14 @@
 # Mission Progress — AgentForge
 
-- **Developer Level:** Level 9 (Agent Architect)
-- **Verified XP:** `1325 XP`
-- **Current Version:** `v0.1.0-dev`
-- **Active Branch:** `chore/v010-hardening` (base `main` @ `565ae4b`)
-- **Active Pull Request:** None (PR #10 planned for Mission 011)
-- **Current Quality Gate:** Mission 011 (`NOT RUN` — pre-flight audit pending)
-- **Next Objective:** Harden CI workflows (SHA pinning & Node 24 actions), verify dependency/link audits and live Agent Studio CRUD/`dry-run` smoke, update UI progress to Level 9, and prepare signed `v0.1.0` release.
+- **Developer Level:** Level 10 (Genesis Release Master)
+- **Verified XP:** `1525 XP`
+- **Current Version:** `v0.1.0` (Genesis — ready for signed tag)
+- **Active Branch:** `docs/release-v010-record` (base `main` @ `6e0b4ff`)
+- **Active Pull Request:** None (PR #11 final docs sync)
+- **Current Quality Gate:** Release `v0.1.0` (`PASS` on PR #10 & `SMOKE 01–12`; tag pending approval)
+- **Next Objective:** Merge PR #11, create and push signed tag `v0.1.0`, publish GitHub Release `v0.1.0` (`Genesis`), then plan `v0.2.0`.
 
-## Mission Tracker (Active Window)
+## Mission Tracker (v0.1.0 Genesis Window)
 | ID | Mission | Reward | Status | Verified XP |
 | :--- | :--- | ---: | :---: | ---: |
 | 001 | The Developer Awakens | 50 XP | PASS | 50 XP |
@@ -22,7 +22,7 @@
 | 009 | The Model Gateway (Adapters, SSRF & Egress Gate) | 200 XP | PASS | 200 XP |
 | 009.1 | Hotfix: Dev Loopback CORS & `nvidia/nemotron-3-nano-4b` | — | PASS | 0 XP |
 | 010 | Agent Studio (Persistent Agents & Dry-Run Preview) | 200 XP | PASS | 200 XP |
-| 011 | `v0.1.0` Hardening & Release Readiness | 200 XP | IN PROGRESS | 0 XP |
+| 011 | `v0.1.0` Hardening & Release Readiness | 200 XP | PASS | 200 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -34,3 +34,4 @@
 - *Command Center Forger* (Mission 008 `PASS`, `34870d4`, Demo pipeline + `⌘K` + live diagnostics).
 - *Gateway Guardian* (Mission 009 `PASS`, `06155db`, Model Gateway + SSRF/egress + `/models` UI; live `audit_persisted: true` confirmed in `009.1`).
 - *Agent Architect* (Mission 010 `PASS`, `565ae4b`, Alembic `0002` + least-privilege CRUD + `dry-run` + `/agents` UI).
+- *Genesis Release Master* (Mission 011 `PASS`, `6e0b4ff`, SHA-pinned CI + `SMOKE 01–12` PASS).
