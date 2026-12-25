@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`3fac2bc` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`457f58b` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -175,15 +175,27 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | :--- | :--- | :---: |
 | Local `make api-check` (`3fac2bc`) | `Ruff` clean (`69 files already formatted`), strict `mypy` (`65 source files`), `98 passed, 3 deselected, 1 warning in 1.19s`, total `93.56%` (`anthropic_cloud.py` `97%`, `gemini_cloud.py` `90%`, `outbound_guard.py` `100%`, `providers/service.py` `96%`, `agents/service.py` `99%`) | PASS |
 | Post-commit `make secret-check` & ED25519 | `46 commits scanned`, `~1.37 MB` in `548ms`, `no leaks found`; `02adedb`, `9b69bfa`, `7b4ccbe`, `3fac2bc` signed | PASS |
-| GitHub Actions CI (`PR #17`, `3fac2bc`) | Run `51858592457` (`Backend` `15s`, `MySQL 8.4` `39s`, `Frontend` `39s`) | PASS |
+| GitHub Actions CI (`PR #17`, `3fac2bc` & `main` `5b7fa7c`) | Run `51858592457` (`Backend` `15s`, `MySQL 8.4` `39s`, `Frontend` `39s`); `main` push run `51859084217` (`48s`) | PASS |
 | PR #17 merged into `main` | Merge commit `5b7fa7c` (`14 files changed, 1088 insertions(+), 38 deletions(-)`) | PASS |
-| `main` push CI (`5b7fa7c`) | Pending check in Mission 017 Step 2 | NOT RUN |
 | Full local `make release-check` stdout | Not pasted in PR #17 log (no manifests or dependencies changed; API & Frontend verified by `api-check` and CI) | NOT RUN |
 
 ## Mission 017 — Cloud Spend/Token Budgets & Model Routing (ADR-0007, Phase 2) (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`agents/models.py`, `repository.py`, routers, UI, DB revision) | Pending Step 2 | NOT RUN |
-| Cost estimator, daily/per-run budget guard & fallback routing | Pending implementation | NOT RUN |
-| Unit (`MockTransport`) + `mysql_integration` tests (if DB/repo touched) | Pending implementation | NOT RUN |
-| `make release-check`, `secret-check`, ED25519 & CI (`PR #18`) | Pending PR creation | NOT RUN |
+| `make api-test-mysql` (MySQL `8.4`, same production code) | `4 passed, 103 deselected, 1 warning in 0.97s`; `agents/repository.py` `79%`, `audit/repository.py` `89%`, `providers/usage_repository.py` `80%`, `workflows/repository.py` `78%`, total `80.18%` (threshold `75%`) | PASS |
+| Live `GET /api/v1/models/budget-status` | `persistent: true`, `source: "mysql_audit_logs"`, `daily_token_limit: 200000`, `daily_budget_usd: 2.0`, `cloud_fallback_providers: []` | PASS |
+| Pre-fix static checks | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock --check` (`42`), `pnpm peers`, `pnpm audit --prod`, `Ruff` (`74`) | PASS |
+| Post-commit `make secret-check` & ED25519 | `48 commits scanned`, `~1.42 MB` in `525ms`, `no leaks found`; `7715cb3`, `457f58b` signed | PASS |
+| GitHub Actions CI (`PR #18`, `457f58b`) | `Backend` `17s`, `Frontend` `37s`, `MySQL 8.4` `43s` | PASS |
+| PR #18 merged into `main` | Merge commit `f469cac` (`21 files changed, 1175 insertions(+), 92 deletions(-)`) | PASS |
+| `main` push CI (`f469cac`) | Pending check in Mission 018 Step 2 | NOT RUN |
+| Post-fix local `make release-check` stdout | Not pasted in PR #18 log (automated checks covered by CI) | NOT RUN |
+
+## Mission 018 — Auth/RBAC & Hardened Sessions (T-02) (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`pyproject.toml`, `main.py`, routers, `apps/web/` clients) | Pending Step 2 | NOT RUN |
+| Alembic `0004` (`users`, `auth_sessions`) + `modules/auth/` | Pending implementation | NOT RUN |
+| RBAC matrix, CSRF origin check, login rate limit & `local` vs `cloud` | Pending implementation | NOT RUN |
+| Frontend `/login`, `credentials: "include"` & session status in `AppShell` | Pending implementation | NOT RUN |
+| `make api-test-mysql`, `make release-check`, live smoke & CI (`PR #19`) | Pending PR creation | NOT RUN |

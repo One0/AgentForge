@@ -185,6 +185,7 @@ async function requestJson<T>(
 ): Promise<T> {
   const response = await fetch(url, {
     ...init,
+    credentials: "include",
     headers: {
       Accept: "application/json",
       ...(init?.body ? { "Content-Type": "application/json" } : {}),

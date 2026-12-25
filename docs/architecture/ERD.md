@@ -142,3 +142,9 @@ erDiagram
 * Every schema change goes through a new reversible Alembic revision under `apps/api/alembic/versions/`.
 * CI validates `alembic upgrade head` -> `alembic downgrade base` -> `alembic upgrade head` against a real `mysql:8.4` container on every PR.
 * Destructive migrations on populated environments require an explicit Human Approval Gate and a verified backup plan.
+
+## Auth & RBAC Tables (`0004_auth_users_and_sessions`)
+
+- **`users`**: `id` (PK), `username` (UNIQUE), `display_name`, `password_hash` (scrypt), `role` (`CHECK IN ('admin','operator','viewer')`), `is_active`, `failed_login_count` (`CHECK >= 0`), `locked_until`, `last_login_at`, timestamps.
+- **`auth_sessions`**: `id` (PK), `user_id` (FK `users.id` `ON DELETE CASCADE`), `token_hash` (SHA-256, UNIQUE), `ip_address`, `user_agent`, `created_at`, `last_seen_at`, `expires_at`, `revoked_at`.
+- **`auth_login_attempts`**: `id` (PK), `ip_address`, `username_norm`, `succeeded`, `attempted_at` (indexed on `(ip_address, attempted_at)` and `(username_norm, attempted_at)`).

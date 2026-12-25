@@ -96,6 +96,7 @@ export async function fetchSystemStatus(
   try {
     const response = await fetch(`${apiBaseUrl}/api/v1/system/status`, {
       method: "GET",
+      credentials: "include",
       headers: { Accept: "application/json" },
       cache: "no-store",
       signal,

@@ -95,6 +95,7 @@ export async function fetchAuditLogs(
   const url = buildAuditLogsUrl(apiBaseUrl, params);
   const response = await fetch(url, {
     method: "GET",
+    credentials: "include",
     headers: { Accept: "application/json" },
     cache: "no-store",
     signal,

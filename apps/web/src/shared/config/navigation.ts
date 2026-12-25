@@ -4,6 +4,7 @@ import {
   Cpu,
   GitBranch,
   LayoutDashboard,
+  Lock,
   ScrollText,
   Settings,
   ShieldCheck,
@@ -108,6 +109,14 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     versionTag: "v0.5",
     status: "planned",
     icon: Trophy,
+  },
+  {
+    id: "auth-access",
+    label: "Access & Session",
+    href: "/login",
+    section: "Growth",
+    status: "active",
+    icon: Lock,
   },
   {
     id: "settings",

@@ -124,6 +124,7 @@ export async function fetchProviders(
 ): Promise<ProviderListResponse> {
   const response = await fetch(`${apiBaseUrl}/api/v1/providers`, {
     method: "GET",
+    credentials: "include",
     headers: { Accept: "application/json" },
     cache: "no-store",
     signal,
@@ -137,6 +138,7 @@ export async function testProviderConnection(
 ): Promise<ProviderTestResponse> {
   const response = await fetch(`${apiBaseUrl}/api/v1/providers/${encodeURIComponent(slug)}/test`, {
     method: "POST",
+    credentials: "include",
     headers: { Accept: "application/json" },
   });
   return parseJsonOrThrow(response, ProviderTestResponseSchema);
@@ -148,6 +150,7 @@ export async function fetchProviderModels(
 ): Promise<ModelListResponse> {
   const response = await fetch(`${apiBaseUrl}/api/v1/providers/${encodeURIComponent(slug)}/models`, {
     method: "GET",
+    credentials: "include",
     headers: { Accept: "application/json" },
     cache: "no-store",
   });
@@ -169,6 +172,7 @@ export async function generateCompletion(
 ): Promise<GenerateResponse> {
   const response = await fetch(`${apiBaseUrl}/api/v1/models/generate`, {
     method: "POST",
+    credentials: "include",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",

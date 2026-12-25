@@ -12,6 +12,8 @@ Environment = Literal["development", "test", "production"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 DeploymentProfile = Literal["local", "cloud"]
 _PROVIDER_SLUG_PATTERN = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
+CookieSameSite = Literal["lax", "strict"]
+_COOKIE_NAME_PATTERN = re.compile(r"^[A-Za-z0-9._\-]{3,64}$")
 
 
 def _is_secret_configured(secret: SecretStr) -> bool:
@@ -37,6 +39,17 @@ class Settings(BaseSettings):
     agentforge_cloud_daily_token_limit: int = Field(default=200_000, ge=1, le=50_000_000)
     agentforge_cloud_daily_budget_usd: float = Field(default=2.0, gt=0.0, le=10_000.0)
     agentforge_cloud_fallback_chain: str = ""
+    agentforge_auth_required_in_local: bool = False
+    agentforge_auth_cookie_name: str = "agentforge_session"
+    agentforge_auth_session_ttl_hours: int = Field(default=12, ge=1, le=720)
+    agentforge_auth_cookie_secure: bool | None = None
+    agentforge_auth_cookie_samesite: CookieSameSite = "lax"
+    agentforge_auth_max_failed_attempts: int = Field(default=5, ge=3, le=50)
+    agentforge_auth_lockout_minutes: int = Field(default=15, ge=1, le=1440)
+    agentforge_auth_ip_window_minutes: int = Field(default=15, ge=1, le=120)
+    agentforge_auth_ip_max_attempts: int = Field(default=20, ge=5, le=500)
+    agentforge_bootstrap_admin_username: str = ""
+    agentforge_bootstrap_admin_password: SecretStr = Field(default_factory=lambda: SecretStr(""))
     agentforge_log_level: LogLevel = "INFO"
 
     agentforge_api_host: str = "127.0.0.1"
@@ -109,6 +122,25 @@ class Settings(BaseSettings):
     def cloud_fallback_providers(self) -> list[str]:
         return [p for p in self.agentforge_cloud_fallback_chain.split(",") if p]
 
+    @field_validator("agentforge_auth_cookie_name")
+    @classmethod
+    def validate_cookie_name(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not _COOKIE_NAME_PATTERN.fullmatch(cleaned):
+            raise ValueError("Invalid AGENTFORGE_AUTH_COOKIE_NAME format.")
+        return cleaned
+
+    @field_validator("agentforge_auth_cookie_samesite", mode="before")
+    @classmethod
+    def normalize_cookie_samesite(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+    @property
+    def effective_cookie_secure(self) -> bool:
+        if self.agentforge_auth_cookie_secure is not None:
+            return self.agentforge_auth_cookie_secure
+        return self.agentforge_deployment_profile == "cloud" and self.agentforge_env == "production"
+
     @model_validator(mode="after")
     def validate_cloud_production_origin(self) -> Self:
         if self.agentforge_deployment_profile == "cloud" and self.agentforge_env == "production":
@@ -117,6 +149,8 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "Cloud production profile requires an https:// AGENTFORGE_WEB_ORIGIN."
                 )
+            if self.agentforge_auth_cookie_secure is False:
+                raise ValueError("Cloud production profile requires Secure session cookies.")
         return self
 
     @property
@@ -133,6 +167,11 @@ class Settings(BaseSettings):
         """Return non-secret configuration flags safe for diagnostics and status endpoints."""
         return {
             "environment": self.agentforge_env,
+            "deployment_profile": self.agentforge_deployment_profile,
+            "auth_required": (
+                self.agentforge_deployment_profile == "cloud"
+                or self.agentforge_auth_required_in_local
+            ),
             "demo_mode": self.agentforge_demo_mode,
             "cloud_egress_allowed": self.agentforge_allow_cloud_egress,
             "providers_configured": {
