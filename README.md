@@ -27,6 +27,29 @@ Built as a modular monolith with fail-closed egress policies, least-privilege ag
 
 ---
 
+## Preview
+
+### Command Center (`/`) — Adaptive Dark & Light (`DESIGN V2`)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/command-center-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/command-center-light.png" />
+  <img alt="AgentForge Command Center showing 5-node Demo pipeline, Approval Gate Inspector, and live diagnostics" src="docs/assets/command-center-dark.png" width="100%" />
+</picture>
+
+| Model Gateway (`/models`) | Agent Studio (`/agents`) |
+| :---: | :---: |
+| ![Model Gateway (`/models`)](docs/assets/model-gateway-dark.png) | ![Agent Studio (`/agents`)](docs/assets/agent-studio-dark.png) |
+
+<details>
+<summary><strong>Command Palette (<code>⌘K</code>)</strong></summary>
+
+![AgentForge Command Palette](docs/assets/command-palette-dark.png)
+
+</details>
+
+---
+
 ## Why AgentForge
 
 Most AI agent demos default to unrestricted shell access, silent cloud calls, and raw prompt logging. **AgentForge** takes the opposite engineering stance:
