@@ -11,13 +11,13 @@ from agentforge_api.core.database import get_db_session
 from agentforge_api.core.errors import AppError
 from agentforge_api.core.logging import correlation_id_var
 from agentforge_api.modules.audit.models import AuditLogRecord, build_audit_log
-from agentforge_api.modules.providers.adapters.base import (
-    ModelRequest,
-    ProviderAdapter,
-)
 from agentforge_api.modules.providers.adapters.anthropic_cloud import (
     ANTHROPIC_ENV_VAR,
     AnthropicCloudAdapter,
+)
+from agentforge_api.modules.providers.adapters.base import (
+    ModelRequest,
+    ProviderAdapter,
 )
 from agentforge_api.modules.providers.adapters.demo import DemoAdapter
 from agentforge_api.modules.providers.adapters.gemini_cloud import (
@@ -29,6 +29,7 @@ from agentforge_api.modules.providers.adapters.openai_cloud import (
     OPENAI_ENV_VAR,
     OpenAICloudAdapter,
 )
+from agentforge_api.modules.providers.outbound_guard import enforce_outbound_secret_guard
 from agentforge_api.modules.providers.schemas import (
     GenerateRequest,
     GenerateResponse,
@@ -39,7 +40,6 @@ from agentforge_api.modules.providers.schemas import (
     ProviderTestResponse,
     TokenUsageResponse,
 )
-from agentforge_api.modules.providers.outbound_guard import enforce_outbound_secret_guard
 from agentforge_api.modules.providers.security import resolve_allowed_api_key
 
 logger = logging.getLogger("agentforge_api.model_gateway")
