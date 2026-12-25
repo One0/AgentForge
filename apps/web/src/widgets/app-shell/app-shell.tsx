@@ -251,7 +251,7 @@ export function AppShell({ children }: AppShellProps) {
           </span>
         </div>
         <div className="font-mono text-xs">
-          AgentForge Progress: <span className="text-[var(--af-text)]">Level 14 • 2875 XP</span>
+          AgentForge Progress: <span className="text-[var(--af-text)]">Level 15 • 3175 XP</span>
         </div>
       </footer>
 
