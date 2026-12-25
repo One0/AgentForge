@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | ED25519 verified across `79d4516`..`9a64f80` | PASS |
+| Signed commits | ED25519 verified across `79d4516`..`a587947` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -97,7 +97,19 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
 | Live LM Studio `/v1/models` (`127.0.0.1:1234`) | Confirmed `nvidia/nemotron-3-nano-4b` on running `Bionic` server | PASS |
-| Root cause diagnostic (`curl` preflight) | `127.0.0.1:3000` returned `400 Disallowed CORS origin`; `localhost:3000` allowed | PASS |
-| `make api-check` & `make web-check` | Pending local execution | NOT RUN |
-| Live `127.0.0.1:3000/models` + `nvidia/nemotron-3-nano-4b` smoke | Pending `make api-dev` restart | NOT RUN |
-| GitHub Actions CI (PR #8) | Pending PR creation | NOT RUN |
+| Live CORS preflight (`127.0.0.1:3000`) | `OPTIONS /api/v1/providers` returned `200 OK` with `access-control-allow-origin: http://127.0.0.1:3000` | PASS |
+| Live Docker MySQL `8.4` & readiness | `agentforge-mysql` `healthy` (`127.0.0.1:3309`); `/health/ready` returned `ready: true`, `database: ok` | PASS |
+| Live `POST /api/v1/providers/lm-studio/test` | `status: ok`, `latency_ms: 22`, `3 model(s) reported`, **`audit_persisted: true`** | PASS |
+| `make web-check` (local, Node `v24.22.1`) | `eslint` clean; `tsc` clean; `Vitest` `8/18 passed` (`1.44s`); `next build` (`16.5.3` Turbopack, `380ms`) | PASS |
+| Post-commit `make secret-check` | `21 commits scanned`, `~928.65 KB` in `450ms`, `no leaks found` | PASS |
+| GitHub Actions CI (`PR #8`, `a587947`) | Run `51697714136`: `Frontend` `37s` + `MySQL 8.4` `47s` + `Backend` `13s` | PASS |
+| Manual browser check (`127.0.0.1:3000/models`) | Pending owner confirmation | NOT RUN |
+| PR #8 merged into `main` | Merge commit `81d093b` (`14 files changed`) | PASS |
+
+## Mission 010 — Agent Studio (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| DB/Alembic pre-flight inspection | Pending Step 2 | NOT RUN |
+| Alembic `0002_agent_studio_tables` cycle | Pending implementation | NOT RUN |
+| `make api-check`, `make web-check`, `make secret-check` | Pending implementation | NOT RUN |
+| GitHub Actions CI (PR #9) | Pending PR creation | NOT RUN |

@@ -6,6 +6,7 @@ from alembic import context
 
 from agentforge_api.core.config import get_settings
 from agentforge_api.core.database import Base, build_mysql_url, create_db_engine
+from agentforge_api.modules.agents import models as agent_models  # noqa: F401
 from agentforge_api.modules.audit import models as audit_models  # noqa: F401
 from agentforge_api.modules.providers import models as provider_models  # noqa: F401
 
