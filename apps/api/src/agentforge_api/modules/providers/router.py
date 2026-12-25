@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends
 
 from agentforge_api.core.config import Settings, get_settings
 from agentforge_api.modules.providers.schemas import (
+    BudgetStatusResponse,
     GenerateRequest,
     GenerateResponse,
     ModelListResponse,
@@ -58,3 +59,11 @@ async def generate_completion(
 ) -> GenerateResponse:
     """Execute a bounded completion request through the Model Gateway policy gate."""
     return await gateway.generate(payload)
+
+
+@models_router.get("/budget-status", response_model=BudgetStatusResponse)
+def get_budget_status(
+    gateway: Annotated[ModelGatewayService, Depends(get_model_gateway)],
+) -> BudgetStatusResponse:
+    """Return current UTC daily cloud token and estimated cost usage vs configured limits."""
+    return gateway.get_budget_status()

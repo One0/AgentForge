@@ -151,5 +151,6 @@ export const ROADMAP_SNAPSHOT: ReadonlyArray<MilestoneItem> = [
   { id: "013", label: "Workflows & Approvals", status: "done" },
   { id: "014", label: "Audit Logs Explorer", status: "done" },
   { id: "015", label: "Cloud-First (ADR-0007)", status: "done" },
-  { id: "016", label: "Cloud Gateway Trio", status: "active" },
+  { id: "016", label: "Cloud Gateway Trio", status: "done" },
+  { id: "017", label: "Cloud Budgets & Routing", status: "active" },
 ];
