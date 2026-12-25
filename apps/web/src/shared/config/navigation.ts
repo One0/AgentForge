@@ -44,7 +44,6 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Model Gateway",
     href: "/models",
     section: "Core",
-    versionTag: "M009",
     status: "active",
     icon: Cpu,
   },

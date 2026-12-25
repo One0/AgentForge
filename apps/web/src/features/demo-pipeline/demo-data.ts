@@ -143,6 +143,7 @@ export const ROADMAP_SNAPSHOT: ReadonlyArray<MilestoneItem> = [
   { id: "005", label: "MySQL 8.4 & Alembic", status: "done" },
   { id: "006", label: "C4, ERD & STRIDE", status: "done" },
   { id: "007", label: "Web Shell & CI", status: "done" },
-  { id: "008", label: "Command Center", status: "active" },
-  { id: "009", label: "Model Gateway", status: "next" },
+  { id: "008", label: "Command Center", status: "done" },
+  { id: "009", label: "Model Gateway", status: "active" },
+  { id: "010", label: "Agent Studio", status: "next" },
 ];
