@@ -317,3 +317,13 @@ def test_sqlalchemy_repository_handles_unconfigured_and_errors() -> None:
     )
     assert repo_ok.delete("missing") is False
     ok_session.close.assert_called_once()
+
+
+def test_agent_foreign_keys_resolve_in_metadata() -> None:
+    resolved = 0
+    for table in (AgentRecord.__table__, AgentRunRecord.__table__):
+        assert isinstance(table, Table)
+        for fk in table.foreign_keys:
+            assert fk.column.table.name in {"providers", "agents"}
+            resolved += 1
+    assert resolved == 3
