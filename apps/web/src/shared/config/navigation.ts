@@ -52,7 +52,6 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Agent Studio",
     href: "/agents",
     section: "Core",
-    versionTag: "M010",
     status: "active",
     icon: Bot,
   },
