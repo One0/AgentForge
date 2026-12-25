@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`708430c` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`e86c842` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -137,13 +137,23 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Post-commit `make secret-check` & ED25519 | `35 commits scanned`, `~1.09 MB` in `476ms`, `no leaks found`; `08a39e4`, `708430c` signed | PASS |
 | `StarletteDeprecationWarning` review | `starlette/testclient.py:26–42` asks for `httpx2`; runtime adapters use `httpx>=0.29.0`; kept unchanged and unsuppressed pending dedicated review | PASS |
 | GitHub Actions CI (`PR #13`, `708430c`) | `Backend` `18s`, `Frontend` `28s`, `MySQL 8.4` `49s` (incl. `mysql_integration` tests) | PASS |
-| PR #13 merged into `main` | Merge commit `4e62e3b` (`14 files changed, 375 insertions(+), 58 deletions(-)`) | PASS |
+| PR #13 merged into `main` | Merge commit `4e62e3b` (`14 files changed, 375 insertions(+), 58 deletions(-)`); `main` push run `51808964612` (`44s`) | PASS |
 
 ## Mission 013 — Workflows & Persistent Approval Gates (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`ERD.md`, `THREAT_MODEL.md`, `0002`, UI) | Pending Step 2 | NOT RUN |
-| Alembic `0003` (`workflows`, `workflow_steps`, `approvals`) | Pending implementation | NOT RUN |
-| Backend `modules/workflows/` + unit & `mysql_integration` tests | Pending implementation | NOT RUN |
-| Frontend Command Center (`/`) live workflows & approvals | Pending implementation | NOT RUN |
-| `make release-check`, live smoke & CI (`PR #14`) | Pending PR creation | NOT RUN |
+| Alembic `0003` (`upgrade` -> `downgrade` -> `upgrade`) | `0002_agent_studio_tables` -> `0003_workflows_and_approvals` -> `0002` -> `0003 (head)` | PASS |
+| `make api-test-mysql` (MySQL `8.4`, post-3819 fix) | `2 passed, 65 deselected in 0.80s`; `agents/repository.py` `79%`, `workflows/repository.py` `78%`, total **`78.47%`** (threshold `75%`) | PASS |
+| Live smoke `WF_SMOKE 01–07` | `ALL_WF_SMOKE_CHECKS: PASS` (policy block `400`, create `201`, paused run `201`, replay `200`, approve + `audit_persisted=True`, double decision `409`, `DELETE` cascade) | PASS |
+| Post-commit `make secret-check` & ED25519 | `38 commits scanned`, `~1.24 MB` in `470ms`, `no leaks found`; `8886136`, `abbfc8b`, `e86c842` signed | PASS |
+| GitHub Actions CI (`PR #14`, `e86c842` & `main` `4168895`) | Run `51822637243` (`MySQL 8.4` `44s`, `Backend` `15s`, `Frontend` `32s`); `main` push run `51823263845` (`55s`) | PASS |
+| Manual browser check (`http://localhost:3000`) | Owner verified `Start Live Run (MySQL)` -> `Approve (MySQL)` on `/` | PASS |
+| PR #14 merged into `main` | Merge commit `4168895` (`27 files changed, 3787 insertions(+), 30 deletions(-)`) | PASS |
+
+## Mission 014 — Audit Logs Explorer & Live Observability (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (audit producers, DB facets, web shell & tests) | Pending Step 2 | NOT RUN |
+| Backend `GET /api/v1/audit-logs` + unit & `mysql_integration` tests | Pending implementation | NOT RUN |
+| Frontend `/audit` explorer + nav & UI XP sync (`Level 11 • 1950 XP`) | Pending implementation | NOT RUN |
+| `make api-test-mysql`, `make release-check`, live smoke & CI (`PR #15`) | Pending PR creation | NOT RUN |

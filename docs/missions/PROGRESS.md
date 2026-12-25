@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
-- **Developer Level:** Level 10 (Genesis Release Master)
-- **Verified XP:** `1700 XP`
+- **Developer Level:** Level 11 (Workflow Orchestrator)
+- **Verified XP:** `1950 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
 - **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `feature/workflows-approvals` (base `main` @ `4e62e3b`)
-- **Active Pull Request:** None (PR #14 planned for Mission 013)
-- **Current Quality Gate:** Mission 013 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Add Alembic `0003` (`workflows`, `workflow_steps`, `approvals`), server-enforced approval gate state machine with redacted audit events, MySQL integration tests, and live `/` Command Center integration.
+- **Active Branch:** `feature/audit-logs-explorer` (base `main` @ `4168895`)
+- **Active Pull Request:** None (PR #15 planned for Mission 014)
+- **Current Quality Gate:** Mission 014 (`NOT RUN` — pre-flight pending)
+- **Next Objective:** Ship read-only `GET /api/v1/audit-logs` (pagination + filters + read-time redaction) and live `/audit` explorer UI covering Model Gateway, Agent Studio, and Workflows.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -17,7 +17,8 @@
 | 010 | Agent Studio (Persistent Agents & Dry-Run Preview) | 200 XP | PASS | 200 XP |
 | 011 | `v0.1.0` Hardening & Release Genesis (`PR #10`, `#11`, tag `v0.1.0`, `PR #12`) | 200 XP | PASS | 200 XP |
 | 012 | `v0.2.0` Foundation & Test Debt (`PR #13`, `4e62e3b`) | 175 XP | PASS | 175 XP |
-| 013 | Workflows & Persistent Approval Gates (Alembic `0003` + live `/`) | 250 XP | IN PROGRESS | 0 XP |
+| 013 | Workflows & Persistent Approval Gates (`PR #14`, `4168895`) | 250 XP | PASS | 250 XP |
+| 014 | Audit Logs Explorer & Live Observability (`GET /api/v1/audit-logs` + `/audit`) | 200 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -31,3 +32,4 @@
 - *Agent Architect* (Mission 010 `PASS`, `565ae4b`).
 - *Genesis Release Master* (Mission 011 `PASS`, `c28ffe8`, signed tag `v0.1.0`).
 - *Debt Clearer* (Mission 012 `PASS`, `4e62e3b`, MySQL `8.4` integration tests + `make release-check`).
+- *Gatekeeper of Persistence* (Mission 013 `PASS`, `4168895`, Alembic `0003` + atomic `approvals`).

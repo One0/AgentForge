@@ -3,7 +3,7 @@
 Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Gemini, Codex, Copilot, or local models).
 
 ## Verified Facts (as of 2026-12-25)
-- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `4e62e3b`, `apache-2.0`).
+- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `4168895`, `apache-2.0`).
 - Latest signed release: `v0.1.0 — Genesis` (`c28ffe8`, ED25519 SSH-signed tag, GitHub Release live).
 - Merged PRs:
   - `#1` (`cf473d7`): Author metadata (`Internet Terminal Advanced Technologies Sp. z o.o.`) & docs links fix.
@@ -18,8 +18,9 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
   - `#10` (`6e0b4ff`): `v0.1.0` Hardening — SHA-pinned GitHub Actions, `CHANGELOG.md` `[0.1.0]`, `SECURITY.md`, `ERD.md`, runtime FK fix (`NoReferencedTableError`), `ADR-0006` link restored.
   - `#11` (`c28ffe8`): Final `v0.1.0` docs sync, restored `THREAT_MODEL.md` & `DESIGN_V2_SUMMARY.md` links (`f7256db`); tagged `v0.1.0`.
   - `#12` (`318f571`): Upgraded `README.md` with adaptive dark/light SVG hero banners, Mermaid diagram, security table, Quickstart, and 5 Retina screenshots (`docs/assets/`).
-  - `#13` (`4e62e3b`): `v0.2.0` Foundation — MySQL `8.4` integration tests (`repository.py` `79.34%`), `scripts/verify_release.py` + `make release-check`/`docs-check`/`api-test-mysql`, UI synced to `Level 10 • 1525 XP` & `v0.2.0-dev`, `service.py` `99%`, total unit coverage `91.12%`, `StarletteDeprecationWarning` reviewed and kept explicit.
-- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; `agents/repository.py` maps all `IntegrityError` to `409 agent_slug_conflict` (differentiate cleanly in new `workflows` repository).
+  - `#13` (`4e62e3b`): `v0.2.0` Foundation — MySQL `8.4` integration tests (`repository.py` `79.34%`), `scripts/verify_release.py` + `make release-check`/`docs-check`/`api-test-mysql`, UI synced to `Level 10 • 1525 XP` & `v0.2.0-dev`.
+  - `#14` (`4168895`): Workflows & Persistent Approval Gates — Alembic `0003_workflows_and_approvals` (`workflows`, `workflow_runs`, `approvals`), Kahn DAG validator, action allowlist, `SELECT ... FOR UPDATE` atomic decisions, PyMySQL `3819` handling, `LiveWorkflowsPanel` on `/` (`Start Live Run` -> `Approve` verified in browser), CI run `51822637243` & `main` push run `51823263845` PASS.
+- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; UI XP readout still shows `Level 10 • 1525 XP` (sync to `Level 11 • 1950 XP` during Mission 014).
 
 ## Decisions Locked
 - Architecture: Modular Monolith (`ADR-0001`).
@@ -34,4 +35,4 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
 ## Working Style & Next Action
 - Communicate with owner in **Polish**; write all code, docs, UI, commits, tags, release notes, and detailed PR bodies (via `--body-file`) in **English**.
 - Do not include standalone `#` comments inside interactive `zsh` snippets.
-- Active milestone: **Mission 013 — Workflows & Persistent Approval Gates** (`feature/workflows-approvals`, PR #14 planned).
+- Active milestone: **Mission 014 — Audit Logs Explorer & Live Observability** (`feature/audit-logs-explorer`, PR #15 planned).
