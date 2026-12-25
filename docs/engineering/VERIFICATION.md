@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | ED25519 verified across `79d4516`..`a587947` | PASS |
+| Signed commits | ED25519 verified across `79d4516`..`8524d93` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -103,13 +103,25 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `make web-check` (local, Node `v24.22.1`) | `eslint` clean; `tsc` clean; `Vitest` `8/18 passed` (`1.44s`); `next build` (`16.5.3` Turbopack, `380ms`) | PASS |
 | Post-commit `make secret-check` | `21 commits scanned`, `~928.65 KB` in `450ms`, `no leaks found` | PASS |
 | GitHub Actions CI (`PR #8`, `a587947`) | Run `51697714136`: `Frontend` `37s` + `MySQL 8.4` `47s` + `Backend` `13s` | PASS |
-| Manual browser check (`127.0.0.1:3000/models`) | Pending owner confirmation | NOT RUN |
 | PR #8 merged into `main` | Merge commit `81d093b` (`14 files changed`) | PASS |
 
 ## Mission 010 — Agent Studio (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| DB/Alembic pre-flight inspection | Pending Step 2 | NOT RUN |
-| Alembic `0002_agent_studio_tables` cycle | Pending implementation | NOT RUN |
+| Local Alembic `0002` state & indexes | `0002_agent_studio_tables (head)`; all indexes verified on `agents` and `agent_runs` (`providers: 0`, `audit_logs: 3`, `agents: 0`, `agent_runs: 0`) | PASS |
+| `make web-check` (local, Node `v24.22.1`) | `eslint` clean; `tsc` clean; `Vitest` `10/23 passed` (`1.47s`); `next build` (`16.5.3` Turbopack, `441ms`) | PASS |
+| Post-commit `make secret-check` | `25 commits scanned`, `~1.02 MB` in `442ms`, `no leaks found` | PASS |
+| ED25519 SSH signatures (`4b4d462`, `0d83d56`, `8524d93`) | `Good "git" signature`, `noreply` author email | PASS |
+| GitHub Actions CI (`PR #9`, `8524d93`) | Run `51768358666` (`48s`): `Frontend` `38s` + `MySQL 8.4` `33s` + `Backend` `18s` | PASS |
+| Local post-fix `make api-check` output (`8524d93`) | Covered by CI `Backend` PASS; local summary not pasted separately | NOT RUN |
+| Manual browser smoke (`/agents`, `/models`) | Pending owner confirmation in Mission 011 | NOT RUN |
+| PR #9 merged into `main` | Merge commit `565ae4b` (`23 files changed`) | PASS |
+
+## Mission 011 — v0.1.0 Hardening & Release Readiness (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| CI & release pre-flight audit | Pending Step 2 | NOT RUN |
+| CI SHA pinning & Node 24 action versions | Pending implementation | NOT RUN |
+| End-to-end live smoke (`Agent Studio` CRUD + `dry-run`) | Pending implementation | NOT RUN |
 | `make api-check`, `make web-check`, `make secret-check` | Pending implementation | NOT RUN |
-| GitHub Actions CI (PR #9) | Pending PR creation | NOT RUN |
+| GitHub Actions CI (PR #10) | Pending PR creation | NOT RUN |

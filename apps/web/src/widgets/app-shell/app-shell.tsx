@@ -241,7 +241,7 @@ export function AppShell({ children }: AppShellProps) {
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--af-border)] bg-[var(--af-surface)] px-4 py-2 text-xs text-[var(--af-text-muted)]">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="font-mono">v0.1.0-dev</span>
+          <span className="font-mono">v0.1.0</span>
           <ApiHealthBadge />
           <span className="hidden items-center gap-1.5 sm:inline-flex">
             <Sparkles className="h-3.5 w-3.5 text-[var(--af-cyan-text)]" aria-hidden="true" />
@@ -249,7 +249,7 @@ export function AppShell({ children }: AppShellProps) {
           </span>
         </div>
         <div className="font-mono text-xs">
-          AgentForge Progress: <span className="text-[var(--af-text)]">Level 8 • 1125 XP</span>
+          AgentForge Progress: <span className="text-[var(--af-text)]">Level 9 • 1325 XP</span>
         </div>
       </footer>
 

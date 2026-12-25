@@ -19,6 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from agentforge_api.core.database import Base
+from agentforge_api.modules.providers import models as provider_models  # noqa: F401
 
 _MYSQL_TABLE_OPTS: dict[str, str] = {
     "mysql_engine": "InnoDB",

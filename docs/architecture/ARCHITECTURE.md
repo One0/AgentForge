@@ -153,6 +153,6 @@ sequenceDiagram
 ## 7. Related Documents
 
 * [Database Design & ERD](ERD.md)
-* [ADR-0006: Provider Adapter Contract](https://www.google.com/search?q=adr/ADR-0006-provider-adapter-contract.md)
+* [ADR-0006: Provider Adapter Contract](adr/ADR-0006-provider-adapter-contract.md)
 * [suspicious link removed]
 * [suspicious link removed]

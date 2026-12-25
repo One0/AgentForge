@@ -3,13 +3,13 @@
 
 ## Supported Versions
 
-AgentForge is currently pre-`v0.1.0` (active development on `main`). Security fixes target the latest commit on `main`.
+AgentForge `v0.1.0` (`Genesis`) is supported on the latest commit of `main` and the latest tagged `v0.1.x` release.
 
 ## Reporting a Vulnerability
 
 Please **do not** open a public issue for security vulnerabilities.
 
-Instead, once the public GitHub repository is published, use **GitHub Private Vulnerability Reporting** under the repository's **Security -> Advisories** tab. Include:
+Instead, use **GitHub Private Vulnerability Reporting** under the repository's **Security -> Advisories** tab. Include:
 
 * Affected module, file, or endpoint
 * Steps to reproduce or proof of concept

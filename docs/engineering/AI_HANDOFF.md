@@ -3,7 +3,7 @@
 Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Gemini, Codex, Copilot, or local models).
 
 ## Verified Facts (as of 2026-12-25)
-- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `81d093b`, `apache-2.0`).
+- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `565ae4b`, `apache-2.0`).
 - Merged PRs:
   - `#1` (`cf473d7`): Author metadata (`Internet Terminal Advanced Technologies Sp. z o.o.`) & docs links fix.
   - `#2` (`ab65a30`): `apps/api` FastAPI core, redaction, JSON logging, error envelopes, `97.60%` coverage, green CI (`51513394026`).
@@ -13,8 +13,9 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
   - `#6` (`34870d4`): Command Center (`/`) with 5-node Demo pipeline, Approval Gate Inspector, `⌘K` Command Palette, `@tanstack/react-query` diagnostics, manual browser check PASS, 3-job CI (`51565869292`).
   - `#7` (`06155db`): Model Gateway (`DemoAdapter`, `LMStudioAdapter`, opt-in `OpenAICloudAdapter`, SSRF validator, env-var allowlist, `403 cloud_egress_denied`, redacted audit events, `/models` UI, 3-job CI `51571784836`).
   - `#8` (`81d093b`): Hotfix `009.1` — dev loopback CORS pairing (`localhost:3000` + `127.0.0.1:3000` outside production), `nvidia/nemotron-3-nano-4b` default model sync, 3-job CI (`51697714136`).
-- End-to-end live verification on maintainer workstation (2026-12-25): Docker `agentforge-mysql` (`mysql:8.4`) `healthy` on `127.0.0.1:3309`; `/health/ready` returned `ready: true`, `database: ok`; `POST /api/v1/providers/lm-studio/test` returned `status: ok`, `latency_ms: 22`, `3 model(s) reported` (including `nvidia/nemotron-3-nano-4b`), **`audit_persisted: true`**.
-- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`), `eslint@9.39.5` deprecated (intentional for `eslint-config-next@16.5.3` peer compatibility), GitHub Actions Node.js 20 deprecation notices (`checkout@v4`, `setup-uv@v6`, `setup-node@v4`, `pnpm/action-setup@v4`).
+  - `#9` (`565ae4b`): Agent Studio — Alembic `0002_agent_studio_tables` (`agents`, `agent_runs`), least-privilege permission policy (`shell:exec` locked), CRUD + bounded `dry-run` via `ModelGatewayService`, `/agents` UI, `T-03` updated, 3-job CI (`51768358666`).
+- End-to-end live verification on maintainer workstation (2026-12-25): Docker `agentforge-mysql` (`mysql:8.4`) `healthy` on `127.0.0.1:3309`; `/health/ready` `ready: true`; LM Studio (`Bionic`, `nvidia/nemotron-3-nano-4b`) `status: ok`, `latency_ms: 22`, `audit_persisted: true`; Alembic `0002_agent_studio_tables (head)` indexes verified.
+- Known non-blocking notes: GitHub Actions Node.js 20 deprecation notices (`checkout@v4`, `setup-uv@v6`, `setup-node@v4`, `pnpm/action-setup@v4` — targeted in Mission 011), `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`), `eslint@9.39.5` deprecated (intentional for `eslint-config-next@16.5.3` peer compatibility).
 
 ## Decisions Locked
 - Architecture: Modular Monolith (`ADR-0001`).
@@ -29,4 +30,4 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
 ## Working Style & Next Action
 - Communicate with owner in **Polish**; write all code, docs, UI, commits, and detailed PR bodies (via `--body-file`) in **English**.
 - Do not include standalone `#` comments inside interactive `zsh` snippets.
-- Active milestone: **Mission 010 — Agent Studio** (`agents` + `agent_runs` migration `0002`, CRUD + budgets + least-privilege permissions with `shell:exec` blocked, dry-run preview via `ModelGatewayService`, and `/agents` UI).
+- Active milestone: **Mission 011 — `v0.1.0` Hardening & Release Readiness** (CI SHA pinning + Node 24 actions, dependency/link/security checks, live Agent Studio smoke, release docs prep).
