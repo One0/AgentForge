@@ -141,11 +141,16 @@ def test_agent_studio_crud_and_dry_run_lifecycle() -> None:
         ),
     }
     gateway = ModelGatewayService(settings, adapters=adapters, audit_writer=lambda _rec: True)
+
+    def capture_audit(rec: AuditLogRecord) -> bool:
+        audits.append(rec)
+        return True
+
     service = AgentService(
         settings,
         repository=repo,
         gateway=gateway,
-        audit_writer=lambda rec: (audits.append(rec), True)[1],
+        audit_writer=capture_audit,
     )
     app = create_app(settings)
     app.dependency_overrides[get_agent_service] = lambda: service
