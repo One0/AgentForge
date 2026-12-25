@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits | ED25519 verified across `79d4516`..`f90c993` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`247f1a9` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -115,18 +115,25 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | GitHub Actions CI (`PR #9`, `8524d93`) | Run `51768358666` (`48s`): `Frontend` `38s` + `MySQL 8.4` `33s` + `Backend` `18s` | PASS |
 | PR #9 merged into `main` | Merge commit `565ae4b` (`23 files changed`) | PASS |
 
-## Mission 011 — v0.1.0 Hardening & Release Readiness (2026-12-25)
+## Mission 011 — v0.1.0 Hardening & Release Genesis (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
 | Version alignment & lock/vuln audits | `0.1.0` across 4 manifests; `pnpm peers check` clean; `pnpm audit --prod` (`No known vulnerabilities found`); `uv lock --check` (`42 packages`) | PASS |
 | CI SHA pinning (`f7c88f2`) | `actions/checkout` (`v7.0.1`), `astral-sh/setup-uv` (`v10.4.2`), `actions/setup-node` (`v7.2.0`), `pnpm/action-setup` (`v6.1.1`) pinned to 40-char SHAs; Node.js 20 warnings cleared | PASS |
-| Runtime FK fix & ADR link fix (`f90c993`) | Imported `providers.models` in `agents/models.py` (fixing `NoReferencedTableError` on `POST /api/v1/agents`) + FK test; restored `adr/ADR-0006-provider-adapter-contract.md` in `ARCHITECTURE.md` | PASS |
+| Runtime FK fix & ADR link fix (`f90c993`) | Imported `providers.models` in `agents/models.py` (fixing `NoReferencedTableError`) + FK test; restored `adr/ADR-0006-provider-adapter-contract.md` | PASS |
 | `make api-check` (local on `f7c88f2`) | `Ruff` clean (`44 files`), `mypy --strict` clean (`41 source files`), `55 passed, 1 warning in 0.87s`, `89.89%` coverage (post-fix verified in CI `f90c993`) | PASS |
 | `make web-check` (local on `f7c88f2`) | `eslint` clean; `tsc` clean; `Vitest` `10/23 passed` (`1.92s`); `next build` (`16.5.3` Turbopack, `390ms`) | PASS |
-| Post-commit `make secret-check` | `28 commits scanned`, `~1.03 MB` in `456ms`, `no leaks found` | PASS |
-| ED25519 SSH signatures (`f7c88f2`, `f90c993`) | `Good "git" signature`, `noreply` author email | PASS |
-| GitHub Actions CI (`PR #10`, `f90c993`) | Run `51770439028`: `MySQL 8.4` `39s` + `Frontend` `36s` + `Backend` `12s` (zero deprecation warnings) | PASS |
-| Live E2E Smoke `SMOKE 01–07` | `/health`, `/health/ready`, `nvidia/nemotron-3-nano-4b`, CORS loopback pair, `403 cloud_egress_denied`, LM Studio (`27ms`, `audit_persisted=True`), `400` on `shell:exec` | PASS |
-| Live E2E Smoke `SMOKE 08–12` | Agent create (`201`), `dry-run` (`demo`, cap `128`, persisted), runs & prompt redaction, update (`version=2`), cleanup `DELETE` & `404` | PASS |
-| PR #10 merged into `main` | Merge commit `6e0b4ff` (`15 files changed`) | PASS |
-| Signed tag & GitHub Release `v0.1.0` | Pending Human Approval Gate after PR #11 | NOT RUN |
+| GitHub Actions CI (`PR #10`, `f90c993` & `main` `6e0b4ff`) | Run `51770439028` (`MySQL 8.4` `39s`, `Frontend` `36s`, `Backend` `12s`); `main` push run `51770754705` (`50s`) | PASS |
+| Live E2E Smoke `SMOKE 01–12` | All 12 steps PASS (LM Studio `27ms` `audit_persisted=True`, `403`, `400`, Agent CRUD + `dry-run` + prompt redaction + `DELETE`/`404`) | PASS |
+| PR #11 (`c28ffe8`) & `ARCHITECTURE.md` link cleanup (`f7256db`) | Restored `THREAT_MODEL.md` and `DESIGN_V2_SUMMARY.md` links (`DOCS_AUDIT`: `23` files, `0` markers, `0` broken); `gitleaks` `30 commits` clean; CI run `51771802157` PASS | PASS |
+| Signed tag & GitHub Release `v0.1.0` | `git tag -v v0.1.0` (`Good "git" signature` on `c28ffe8`); published `AgentForge v0.1.0 — Genesis` | PASS |
+| PR #12 (`318f571`) — README, SVG banners & 5 Retina PNGs | `ASSET_CHECK`: `7` assets (`missing=[]`); `gitleaks` `33 commits` clean; ED25519 verified; CI PASS (`Backend` `18s`, `Frontend` `28s`, `MySQL 8.4` `41s`) | PASS |
+
+## Mission 012 — v0.2.0 Foundation & Test Debt (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`Makefile`, `pyproject.toml`, `starlette`, UI, CI) | Pending Step 2 | NOT RUN |
+| MySQL `8.4` integration tests (`agents/repository.py`) | Pending implementation | NOT RUN |
+| UI XP sync (`Level 10 • 1525 XP`) & `make release-check` | Pending implementation | NOT RUN |
+| `StarletteDeprecationWarning` review & decision | Pending pre-flight inspection | NOT RUN |
+| GitHub Actions CI (`PR #13`: 3 jobs incl. MySQL integration) | Pending PR creation | NOT RUN |

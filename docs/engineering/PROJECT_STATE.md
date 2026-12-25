@@ -3,8 +3,9 @@
 - **Last Updated:** 2026-12-25
 - **Target Repository:** `https://github.com/One0/AgentForge` (`PUBLIC`, default branch `main`, `apache-2.0`)
 - **Local Directory:** `/Users/przemek/Developer/AgentForge`
-- **Active Branch:** `docs/release-v010-record` (base `main` @ `6e0b4ff`)
-- **Current Target Version:** `v0.1.0` (`Genesis` — ready to tag after PR #11)
+- **Active Branch:** `chore/v020-foundation` (base `main` @ `318f571`)
+- **Latest Published Release:** `v0.1.0 — Genesis` (`c28ffe8`, ED25519-signed tag)
+- **Current Target Version:** `v0.2.0-dev`
 - **License:** Apache-2.0 (`ADR-0002`)
 - **Author / Copyright Holder:** Internet Terminal Advanced Technologies Sp. z o.o.
 - **Accepted Design:** `DESIGN V2`
@@ -13,5 +14,5 @@
 - **Local AI Model:** `nvidia/nemotron-3-nano-4b` via LM Studio / Bionic (`127.0.0.1:1234/v1`)
 - **Database:** `compose.yaml` Docker `mysql:8.4` on `127.0.0.1:3309` (preserves `/opt/homebrew/var/mysql` `261000` / `acore_*`); Alembic revision `0002_agent_studio_tables` (`providers`, `audit_logs`, `agents`, `agent_runs`)
 - **Completed Missions:** `001`–`011` + hotfix `009.1` (`1525 XP`, Level 10 — Genesis Release Master)
-- **Release Gate:** Signed ED25519 tag `v0.1.0` and GitHub Release `v0.1.0` (`Genesis`) pending owner approval
-- **Next Horizon:** `v0.2.0` (MySQL integration tests for `agents/repository.py`, UI XP readout sync, and workflow/approval persistence)
+- **Active Mission:** `012 — v0.2.0 Foundation & Test Debt` (`175 XP`)
+- **Next Horizon:** `v0.2.0` (`workflows`, `workflow_steps`, `approvals` persistence & read-only `audit_logs` explorer UI)
