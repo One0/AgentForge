@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`e86c842` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`61064d3` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -132,7 +132,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 012 — v0.2.0 Foundation & Test Debt (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| `make api-test-mysql` (MySQL `8.4`, post-fix) | `1 passed, 56 deselected, 1 warning in 0.51s`; `modules/agents/repository.py` branch coverage **`79.34%`** (threshold `75%`) | PASS |
+| `make api-test-mysql` (MySQL `8.4`, post-fix) | `1 passed, 56 deselected, 1 warning in 0.51s`; `modules/agents/repository.py` branch coverage `79.34%` (threshold `75%`) | PASS |
 | `make release-check` (`scripts/verify_release.py` + checks) | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`23` `.md`, `7` assets, `0` issues), `uv lock --check` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `45`, `mypy` `42`, `56 passed`, `91.12%`, `service.py` `99%`); `web-check` (`Vitest` `10/23`, Turbopack `423ms`); pre-commit `secret-check` (`34 commits` clean) | PASS |
 | Post-commit `make secret-check` & ED25519 | `35 commits scanned`, `~1.09 MB` in `476ms`, `no leaks found`; `08a39e4`, `708430c` signed | PASS |
 | `StarletteDeprecationWarning` review | `starlette/testclient.py:26–42` asks for `httpx2`; runtime adapters use `httpx>=0.29.0`; kept unchanged and unsuppressed pending dedicated review | PASS |
@@ -143,7 +143,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
 | Alembic `0003` (`upgrade` -> `downgrade` -> `upgrade`) | `0002_agent_studio_tables` -> `0003_workflows_and_approvals` -> `0002` -> `0003 (head)` | PASS |
-| `make api-test-mysql` (MySQL `8.4`, post-3819 fix) | `2 passed, 65 deselected in 0.80s`; `agents/repository.py` `79%`, `workflows/repository.py` `78%`, total **`78.47%`** (threshold `75%`) | PASS |
+| `make api-test-mysql` (MySQL `8.4`, post-3819 fix) | `2 passed, 65 deselected in 0.80s`; `agents/repository.py` `79%`, `workflows/repository.py` `78%`, total `78.47%` (threshold `75%`) | PASS |
 | Live smoke `WF_SMOKE 01–07` | `ALL_WF_SMOKE_CHECKS: PASS` (policy block `400`, create `201`, paused run `201`, replay `200`, approve + `audit_persisted=True`, double decision `409`, `DELETE` cascade) | PASS |
 | Post-commit `make secret-check` & ED25519 | `38 commits scanned`, `~1.24 MB` in `470ms`, `no leaks found`; `8886136`, `abbfc8b`, `e86c842` signed | PASS |
 | GitHub Actions CI (`PR #14`, `e86c842` & `main` `4168895`) | Run `51822637243` (`MySQL 8.4` `44s`, `Backend` `15s`, `Frontend` `32s`); `main` push run `51823263845` (`55s`) | PASS |
@@ -153,7 +153,18 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 014 — Audit Logs Explorer & Live Observability (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (audit producers, DB facets, web shell & tests) | Pending Step 2 | NOT RUN |
-| Backend `GET /api/v1/audit-logs` + unit & `mysql_integration` tests | Pending implementation | NOT RUN |
-| Frontend `/audit` explorer + nav & UI XP sync (`Level 11 • 1950 XP`) | Pending implementation | NOT RUN |
-| `make api-test-mysql`, `make release-check`, live smoke & CI (`PR #15`) | Pending PR creation | NOT RUN |
+| `make api-test-mysql` (backend commit pass) | `3 passed, 82 deselected in 0.89s`; `audit/repository.py` `89%`, `agents` `79%`, `workflows` `78%`, total `80.16%` (threshold `75%`) | PASS |
+| `make api-check` (backend commit pass) | `Ruff` clean (`63` files), strict `mypy` (`59` files), `82 passed, 3 deselected in 1.13s`, total `93.02%` (`audit` repo/service/schemas `100%`) | PASS |
+| Post-commit `make secret-check` & ED25519 | `40 commits scanned`, `~1.30 MB` in `492ms`, `no leaks found`; `49bee40`, `61064d3` signed | PASS |
+| GitHub Actions CI (`PR #15`, `61064d3`) | `Backend` `15s`, `Frontend` `42s`, `MySQL 8.4` `44s` | PASS |
+| PR #15 merged into `main` | Merge commit `4a905fb` (`25 files changed, 1623 insertions(+), 31 deletions(-)`) | PASS |
+| `main` push CI (`4a905fb`) | Pending check in Mission 015 Step 2 | NOT RUN |
+| Local `release-check` stdout & `AUDIT_SMOKE 01–05` | Not pasted in PR #15 log (automated checks covered by CI) | NOT RUN |
+
+## Mission 015 — Cloud-First Strategy (ADR-0007) & Architecture Alignment (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`ADR-0005`, `ADR-0006`, `config.py`, `providers/`, `README.md`) | Pending Step 2 | NOT RUN |
+| `ADR-0007` + docs (`THREAT_MODEL.md`, `ARCHITECTURE.md`, `README.md`) | Pending implementation | NOT RUN |
+| Outbound secret guard / deployment profile foundation (if scoped) | Pending pre-flight review | NOT RUN |
+| `make release-check` & CI (`PR #16`) | Pending PR creation | NOT RUN |
