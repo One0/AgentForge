@@ -1,14 +1,15 @@
 """Typed application settings aligned with the root .env.example contract."""
 
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, Self
 from urllib.parse import urlparse
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environment = Literal["development", "test", "production"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+DeploymentProfile = Literal["local", "cloud"]
 
 
 def _is_secret_configured(secret: SecretStr) -> bool:
@@ -27,8 +28,10 @@ class Settings(BaseSettings):
     )
 
     agentforge_env: Environment = "development"
+    agentforge_deployment_profile: DeploymentProfile = "local"
     agentforge_demo_mode: bool = True
     agentforge_allow_cloud_egress: bool = False
+    agentforge_outbound_secret_guard: bool = True
     agentforge_log_level: LogLevel = "INFO"
 
     agentforge_api_host: str = "127.0.0.1"
@@ -52,6 +55,11 @@ class Settings(BaseSettings):
     @field_validator("agentforge_env", mode="before")
     @classmethod
     def normalize_env(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+    @field_validator("agentforge_deployment_profile", mode="before")
+    @classmethod
+    def normalize_deployment_profile(cls, value: object) -> object:
         return value.strip().lower() if isinstance(value, str) else value
 
     @field_validator("agentforge_log_level", mode="before")
@@ -78,6 +86,16 @@ class Settings(BaseSettings):
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise ValueError("LM_STUDIO_BASE_URL must be a valid http(s) URL.")
         return cleaned
+
+    @model_validator(mode="after")
+    def validate_cloud_production_origin(self) -> Self:
+        if self.agentforge_deployment_profile == "cloud" and self.agentforge_env == "production":
+            parsed = urlparse(self.agentforge_web_origin)
+            if parsed.scheme != "https":
+                raise ValueError(
+                    "Cloud production profile requires an https:// AGENTFORGE_WEB_ORIGIN."
+                )
+        return self
 
     @property
     def cors_origins(self) -> list[str]:

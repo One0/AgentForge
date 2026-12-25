@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (design contract for Mission `009`)
 - **Date:** 2026-12-24
-- **Related ADRs:** [ADR-0001](ADR-0001-modular-monolith.md), [ADR-0005](ADR-0005-local-first-model-gateway.md)
+- **Related ADRs:** [ADR-0001](ADR-0001-modular-monolith.md), [ADR-0005](ADR-0005-local-first-model-gateway.md) (superseded), [ADR-0007](ADR-0007-cloud-first-strategy-and-vps-hosting.md)
 
 ## Context
 
@@ -44,6 +44,8 @@ Define a typed `ProviderAdapter` protocol inside `apps/api/src/agentforge_api/mo
 
 - **Direct vendor SDK calls inside routers/agents:** Rejected — breaks portability, complicates mocking in CI, and scatters egress checks.
 - **Heavy third-party gateway/proxy dependency (e.g., separate microservice):** Rejected for `v0.1.0` — conflicts with `ADR-0001` (Modular Monolith) and adds operational weight.
+
+> **2026-12-25 Amendment (`ADR-0007`):** The `ProviderAdapter` contract now targets a **Cloud-First** provider trio (**OpenAI**, **Anthropic**, **Google Gemini**) while keeping `DemoAdapter` (offline CI/testing) and `LMStudioAdapter` (optional local fallback) behind the same interface. Runtime defaults remain gated by `AGENTFORGE_ALLOW_CLOUD_EGRESS` until outbound secret scrubbing and auth/TLS gates land.
 
 ## Consequences
 

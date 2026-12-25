@@ -1,8 +1,9 @@
 # AgentForge Architecture Overview
 
-- **Version Target:** `v0.1.0 — Genesis` (with `v0.2+` planned context clearly marked)
-- **Last Updated:** 2026-12-24
-- **Baseline Commit:** `main` @ `4ea9c3d`
+- **Version Target:** `v0.2.0-dev` (released baseline: `v0.1.0 — Genesis` @ `c28ffe8`)
+- **Last Updated:** 2026-12-25
+- **Baseline Commit:** `main` @ `4a905fb` (Alembic `0003_workflows_and_approvals`)
+- **Target Direction:** Cloud-First AI & VPS/Dedicated Server Hosting with Local Parity ([ADR-0007](adr/ADR-0007-cloud-first-strategy-and-vps-hosting.md))
 - **Style:** Modular Monolith ([ADR-0001](adr/ADR-0001-modular-monolith.md))
 
 ## 1. Status Key
@@ -17,9 +18,9 @@
 ```mermaid
 flowchart TB
     dev["Developer / Owner\nLocal workstation user"]
-    af["AgentForge Platform\nLocal-first AI engineering command center"]
-    lms["LM Studio Server\n127.0.0.1:1234/v1\nLocal models e.g. Bionic Flint 24B"]
-    cloud["Optional Cloud LLM APIs\nOpenAI / Anthropic / Gemini\nDisabled unless explicit opt-in"]
+    af["AgentForge Platform\nCloud-First target (ADR-0007)\nVPS/Dedicated or Local Parity"]
+    cloud["Primary Cloud LLM Trio (Target)\nOpenAI / Anthropic / Google Gemini\nGated by outbound DLP & budgets"]
+    lms["LM Studio Server (Fallback)\n127.0.0.1:1234/v1\nOptional local/private inference"]
     gh["GitHub API & CLI\nRead-only by default\nPlanned v0.3.0"]
 
     dev -->|"Uses UI, CLI, and Approval Gates\nlocalhost"| af
@@ -29,7 +30,7 @@ flowchart TB
 
 ```
 
-### Trust Assumptions (`v0.1.0`)
+### Trust Assumptions (Current `local` Profile vs Target VPS `cloud` Profile — `ADR-0007`)
 
 * AgentForge assumes a **single-user local workstation** binding API and database ports strictly to `127.0.0.1`.
 * Exposing the API beyond loopback requires introducing authentication, authorization, and TLS first (out of scope for `v0.1.0`).
@@ -64,7 +65,7 @@ flowchart TB
 | --- | --- | --- |
 | `apps/api` | Implemented (core & DB) | Runtime settings, secret redaction, structured JSON logging, health/readiness probes, SQLAlchemy 2 + Alembic persistence, upcoming Model Gateway & Agent Studio APIs. |
 | `MySQL 8.4 LTS` | Implemented | Durable storage (`InnoDB`, `utf8mb4_unicode_ci`). Managed exclusively via Alembic migrations. |
-| `apps/web` | Planned (`Mission 007–008`) | DESIGN V2 shell (Command Center, Model Gateway, Agent Studio, Demo Mode banner, Context Inspector, `⌘K` palette). |
+| `apps/web` | Implemented (`/`, `/models`, `/agents`, `/audit`) | DESIGN V2 shell (Command Center + Live Workflows, Model Gateway, Agent Studio, read-only Audit Logs Explorer, `⌘K` palette). |
 | `apps/cli` | Planned (`v0.5.0`) | Scriptable terminal interface targeting the same typed REST API contracts. |
 
 ---

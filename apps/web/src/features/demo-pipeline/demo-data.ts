@@ -149,5 +149,6 @@ export const ROADMAP_SNAPSHOT: ReadonlyArray<MilestoneItem> = [
   { id: "011", label: "v0.1.0 Genesis", status: "done" },
   { id: "012", label: "v0.2.0 Foundation", status: "done" },
   { id: "013", label: "Workflows & Approvals", status: "done" },
-  { id: "014", label: "Audit Logs Explorer", status: "active" },
+  { id: "014", label: "Audit Logs Explorer", status: "done" },
+  { id: "015", label: "Cloud-First (ADR-0007)", status: "active" },
 ];
