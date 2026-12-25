@@ -1,6 +1,12 @@
 <div align="center">
 
-# AgentForge
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agentforge-banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/agentforge-banner-light.svg" />
+  <img alt="AgentForge — Local-first AI agent orchestration, security command center, and SDLC workspace" src="docs/assets/agentforge-banner-dark.svg" width="100%" />
+</picture>
+
+<br />
 
 **Local-first AI agent orchestration, security command center, and SDLC workspace.**
 

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="af-title-l af-desc-l">
+  <title id="af-title-l">AgentForge</title>
+  <desc id="af-desc-l">Local-first AI agent orchestration, security command center, and SDLC workspace with egress locked by default and ED25519-signed releases.</desc>
+  <defs>
+    <linearGradient id="af-bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e0f2fe" />
+    </linearGradient>
+    <radialGradient id="af-glow-blue-l" cx="18%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="af-glow-cyan-l" cx="84%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="af-emblem-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#0891b2" />
+    </linearGradient>
+    <pattern id="af-grid-l" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0f172a" stroke-width="1" stroke-opacity="0.045" />
+    </pattern>
+    <marker id="af-arrow-l" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0284c7" />
+    </marker>
+    <clipPath id="af-clip-l">
+      <rect x="1" y="1" width="1198" height="318" rx="20" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#af-clip-l)">
+    <rect x="0" y="0" width="1200" height="320" fill="url(#af-bg-l)" />
+    <rect x="0" y="0" width="1200" height="320" fill="url(#af-grid-l)" />
+    <rect x="0" y="0" width="1200" height="320" fill="url(#af-glow-blue-l)" />
+    <rect x="0" y="0" width="1200" height="320" fill="url(#af-glow-cyan-l)" />
+  </g>
+  <rect x="1" y="1" width="1198" height="318" rx="20" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <rect x="64" y="48" width="412" height="30" rx="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <circle cx="84" cy="63" r="4" fill="#059669" />
+    <text x="98" y="67" font-size="11.5" letter-spacing="1.1" fill="#475569">v0.1.0 GENESIS  ·  LOCAL-FIRST  ·  APACHE-2.0</text>
+  </g>
+
+  <g transform="translate(64, 102)">
+    <path d="M32 3 L57 17 L57 47 L32 61 L7 47 L7 17 Z" fill="url(#af-emblem-l)" />
+    <path d="M32 7.5 L53 19.5 L53 44.5 L32 56.5 L11 44.5 L11 19.5 Z" fill="none" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="1" />
+    <path d="M20 45 L32 18 L44 45" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M24.5 36 L39.5 36" fill="none" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="32" cy="18" r="3.4" fill="#ffffff" />
+    <circle cx="20" cy="45" r="3" fill="#e0f2fe" />
+    <circle cx="44" cy="45" r="3" fill="#e0f2fe" />
+  </g>
+
+  <text x="146" y="153" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2" fill="#0f172a">Agent<tspan fill="#0284c7">Forge</tspan></text>
+
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#475569">
+    <text x="64" y="200">AI agent orchestration, security command center,</text>
+    <text x="64" y="226">and local-first SDLC workspace.</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+    <rect x="64" y="254" width="136" height="30" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-opacity="0.6" stroke-width="1" />
+    <circle cx="80" cy="269" r="3.5" fill="#059669" />
+    <text x="92" y="273" fill="#047857">Egress: OFF</text>
+
+    <rect x="212" y="254" width="186" height="30" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-opacity="0.6" stroke-width="1" />
+    <circle cx="228" cy="269" r="3.5" fill="#e11d48" />
+    <text x="240" y="273" fill="#be123c">shell:exec: LOCKED</text>
+
+    <rect x="410" y="254" width="160" height="30" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-opacity="0.5" stroke-width="1" />
+    <circle cx="426" cy="269" r="3.5" fill="#0284c7" />
+    <text x="438" y="273" fill="#0369a1">ED25519 Signed</text>
+  </g>
+
+  <g>
+    <rect x="764" y="44" width="372" height="232" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <line x1="764" y1="74" x2="1136" y2="74" stroke="#e2e8f0" stroke-width="1" />
+    <circle cx="784" cy="59" r="4" fill="#f43f5e" fill-opacity="0.9" />
+    <circle cx="799" cy="59" r="4" fill="#f59e0b" fill-opacity="0.9" />
+    <circle cx="814" cy="59" r="4" fill="#10b981" fill-opacity="0.9" />
+    <text x="830" y="63" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">control-plane :: v0.1.0</text>
+
+    <line x1="934" y1="118" x2="961" y2="118" stroke="#0284c7" stroke-width="1.5" marker-end="url(#af-arrow-l)" />
+    <line x1="863" y1="140" x2="863" y2="158" stroke="#94a3b8" stroke-width="1.2" />
+    <line x1="1037" y1="140" x2="1037" y2="158" stroke="#94a3b8" stroke-width="1.2" />
+    <line x1="863" y1="188" x2="863" y2="206" stroke="#94a3b8" stroke-width="1.2" />
+    <line x1="1037" y1="188" x2="1037" y2="206" stroke="#94a3b8" stroke-width="1.2" />
+
+    <rect x="792" y="96" width="142" height="44" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-opacity="0.55" stroke-width="1" />
+    <text x="863" y="115" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Agent Studio</text>
+    <text x="863" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b">bounded dry-run</text>
+
+    <rect x="966" y="96" width="142" height="44" rx="10" fill="#f8fafc" stroke="#0891b2" stroke-opacity="0.55" stroke-width="1" />
+    <text x="1037" y="115" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Model Gateway</text>
+    <text x="1037" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b">SSRF &amp; egress</text>
+
+    <rect x="792" y="158" width="316" height="30" rx="8" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="4 3" />
+    <text x="950" y="177" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#047857">POLICY GATE · 403 default-deny · redacted</text>
+
+    <rect x="792" y="206" width="142" height="44" rx="10" fill="#f8fafc" stroke="#0284c7" stroke-opacity="0.5" stroke-width="1" />
+    <text x="863" y="225" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">LM Studio</text>
+    <text x="863" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b">nemotron-3-nano</text>
+
+    <rect x="966" y="206" width="142" height="44" rx="10" fill="#f8fafc" stroke="#059669" stroke-opacity="0.5" stroke-width="1" />
+    <text x="1037" y="225" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">MySQL 8.4</text>
+    <text x="1037" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b">agents + audit</text>
+  </g>
+</svg>
