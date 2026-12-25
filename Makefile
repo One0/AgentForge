@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help check-env db-status db-start db-stop compose-validate secret-check secret-check-dir api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status web-install web-dev web-lint web-typecheck web-test web-build web-check
+.PHONY: help check-env db-status db-start db-stop compose-validate secret-check secret-check-dir api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status web-install web-dev web-lint web-typecheck web-test web-build web-check api-test-mysql docs-check release-check
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -100,3 +100,19 @@ web-build: ## Run production Next.js build for apps/web
 	@NEXT_TELEMETRY_DISABLED=1 pnpm --filter @agentforge/web build
 
 web-check: web-lint web-typecheck web-test web-build ## Run full local frontend quality gate
+
+api-test-mysql: ## Run MySQL 8.4 repository integration tests against live DB
+	@cd apps/api && uv run pytest -m mysql_integration -o addopts="-q --strict-markers" --cov=agentforge_api.modules.agents.repository --cov-branch --cov-report=term-missing --cov-fail-under=75
+
+docs-check: ## Validate Markdown links, README assets, and placeholder markers
+	@python3 scripts/verify_release.py --docs-only
+
+release-check: ## Run release readiness checks (excludes live MySQL integration)
+	@python3 scripts/verify_release.py
+	@cd apps/api && uv lock --check
+	@pnpm peers check
+	@pnpm audit --prod
+	@$(MAKE) api-check
+	@$(MAKE) web-check
+	@$(MAKE) secret-check
+	@echo "PASS: release-check complete (run 'make api-test-mysql' against live MySQL 8.4)"
