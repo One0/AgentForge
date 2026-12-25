@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`247f1a9` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`708430c` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -132,8 +132,18 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 012 — v0.2.0 Foundation & Test Debt (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`Makefile`, `pyproject.toml`, `starlette`, UI, CI) | Pending Step 2 | NOT RUN |
-| MySQL `8.4` integration tests (`agents/repository.py`) | Pending implementation | NOT RUN |
-| UI XP sync (`Level 10 • 1525 XP`) & `make release-check` | Pending implementation | NOT RUN |
-| `StarletteDeprecationWarning` review & decision | Pending pre-flight inspection | NOT RUN |
-| GitHub Actions CI (`PR #13`: 3 jobs incl. MySQL integration) | Pending PR creation | NOT RUN |
+| `make api-test-mysql` (MySQL `8.4`, post-fix) | `1 passed, 56 deselected, 1 warning in 0.51s`; `modules/agents/repository.py` branch coverage **`79.34%`** (threshold `75%`) | PASS |
+| `make release-check` (`scripts/verify_release.py` + checks) | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`23` `.md`, `7` assets, `0` issues), `uv lock --check` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `45`, `mypy` `42`, `56 passed`, `91.12%`, `service.py` `99%`); `web-check` (`Vitest` `10/23`, Turbopack `423ms`); pre-commit `secret-check` (`34 commits` clean) | PASS |
+| Post-commit `make secret-check` & ED25519 | `35 commits scanned`, `~1.09 MB` in `476ms`, `no leaks found`; `08a39e4`, `708430c` signed | PASS |
+| `StarletteDeprecationWarning` review | `starlette/testclient.py:26–42` asks for `httpx2`; runtime adapters use `httpx>=0.29.0`; kept unchanged and unsuppressed pending dedicated review | PASS |
+| GitHub Actions CI (`PR #13`, `708430c`) | `Backend` `18s`, `Frontend` `28s`, `MySQL 8.4` `49s` (incl. `mysql_integration` tests) | PASS |
+| PR #13 merged into `main` | Merge commit `4e62e3b` (`14 files changed, 375 insertions(+), 58 deletions(-)`) | PASS |
+
+## Mission 013 — Workflows & Persistent Approval Gates (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`ERD.md`, `THREAT_MODEL.md`, `0002`, UI) | Pending Step 2 | NOT RUN |
+| Alembic `0003` (`workflows`, `workflow_steps`, `approvals`) | Pending implementation | NOT RUN |
+| Backend `modules/workflows/` + unit & `mysql_integration` tests | Pending implementation | NOT RUN |
+| Frontend Command Center (`/`) live workflows & approvals | Pending implementation | NOT RUN |
+| `make release-check`, live smoke & CI (`PR #14`) | Pending PR creation | NOT RUN |

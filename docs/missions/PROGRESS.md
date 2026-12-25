@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
 - **Developer Level:** Level 10 (Genesis Release Master)
-- **Verified XP:** `1525 XP`
+- **Verified XP:** `1700 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
 - **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `chore/v020-foundation` (base `main` @ `318f571`)
-- **Active Pull Request:** None (PR #13 planned for Mission 012)
-- **Current Quality Gate:** Mission 012 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Add MySQL `8.4` integration tests for `modules/agents/repository.py`, sync UI XP readout to `Level 10 • 1525 XP`, add `make release-check`, and review `StarletteDeprecationWarning`.
+- **Active Branch:** `feature/workflows-approvals` (base `main` @ `4e62e3b`)
+- **Active Pull Request:** None (PR #14 planned for Mission 013)
+- **Current Quality Gate:** Mission 013 (`NOT RUN` — pre-flight pending)
+- **Next Objective:** Add Alembic `0003` (`workflows`, `workflow_steps`, `approvals`), server-enforced approval gate state machine with redacted audit events, MySQL integration tests, and live `/` Command Center integration.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -16,7 +16,8 @@
 | 009.1 | Hotfix: Dev Loopback CORS & `nvidia/nemotron-3-nano-4b` | — | PASS | 0 XP |
 | 010 | Agent Studio (Persistent Agents & Dry-Run Preview) | 200 XP | PASS | 200 XP |
 | 011 | `v0.1.0` Hardening & Release Genesis (`PR #10`, `#11`, tag `v0.1.0`, `PR #12`) | 200 XP | PASS | 200 XP |
-| 012 | `v0.2.0` Foundation & Test Debt | 175 XP | IN PROGRESS | 0 XP |
+| 012 | `v0.2.0` Foundation & Test Debt (`PR #13`, `4e62e3b`) | 175 XP | PASS | 175 XP |
+| 013 | Workflows & Persistent Approval Gates (Alembic `0003` + live `/`) | 250 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -29,3 +30,4 @@
 - *Gateway Guardian* (Mission 009 `PASS`, `06155db`; live `audit_persisted: true` confirmed in `009.1`).
 - *Agent Architect* (Mission 010 `PASS`, `565ae4b`).
 - *Genesis Release Master* (Mission 011 `PASS`, `c28ffe8`, signed tag `v0.1.0`).
+- *Debt Clearer* (Mission 012 `PASS`, `4e62e3b`, MySQL `8.4` integration tests + `make release-check`).

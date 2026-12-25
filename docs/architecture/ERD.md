@@ -12,11 +12,11 @@
 | --- | --- | --- | --- |
 | `providers` | **Implemented** | `005` (`v0.1.0`) | AI provider adapter configs; stores `api_key_env_var`, never raw keys. |
 | `audit_logs` | **Implemented** | `005` (`v0.1.0`) | Redacted security, policy, and orchestration event log. |
-| `agents` | **Planned** | `010` (`v0.1.0`) | Agent definitions, prompts, hard limits, and permission scopes. |
-| `agent_runs` | **Planned** | `009`–`010` (`v0.1.0`) | Individual execution records (latency, token metrics, demo flag, outcome). |
-| `workflows` | **Planned** | `014` (`v0.2.0`) | Versioned graph definitions for Workflow Studio. |
-| `workflow_runs` | **Planned** | `014` (`v0.2.0`) | Durable execution state machine with idempotency key and checkpoints. |
-| `approvals` | **Planned** | `014` (`v0.2.0`) | Human-in-the-loop Approval Gates linked to paused runs. |
+| `agents` | **Implemented** | `010` (`v0.1.0`) | Agent definitions, prompts, hard limits, and permission scopes. |
+| `agent_runs` | **Implemented** | `010` (`v0.1.0`) | Individual execution records (latency, token metrics, demo flag, outcome). |
+| `workflows` | **Implemented** | `013` (`v0.2.0-dev`) | Versioned graph definitions for Workflow Studio. |
+| `workflow_runs` | **Implemented** | `013` (`v0.2.0-dev`) | Durable execution state machine with idempotency key and checkpoints. |
+| `approvals` | **Implemented** | `013` (`v0.2.0-dev`) | Human-in-the-loop Approval Gates linked to paused runs. |
 
 ---
 
@@ -113,6 +113,7 @@ erDiagram
         string risk_level "low/medium/high/critical"
         string status "pending/approved/rejected/expired"
         string decided_by "VARCHAR(128) nullable"
+        string decision_note "VARCHAR(500) nullable, redacted"
         datetime created_at "UTC"
         datetime decided_at "UTC nullable"
     }
