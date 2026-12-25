@@ -1,6 +1,6 @@
 """Unit tests for SqlAlchemyWorkflowRepository error mapping and transitions."""
 
-from collections.abc import Generator
+from collections.abc import Callable, Generator
 from datetime import UTC, datetime
 from typing import Any
 
@@ -344,7 +344,7 @@ def test_workflow_repository_error_mapping(monkeypatch: pytest.MonkeyPatch) -> N
     db_exc = SQLAlchemyError("db unavailable")
 
     _patch_session(monkeypatch, _FakeSession(raise_on_query=db_exc))
-    calls = [
+    calls: list[Callable[[], object]] = [
         lambda: repo.list_workflows(),
         lambda: repo.get_workflow_by_slug("s"),
         lambda: repo.get_workflow_by_id("id"),
