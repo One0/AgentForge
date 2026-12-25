@@ -30,6 +30,7 @@ import {
 } from "@/shared/lib/preferences-store";
 import { fetchApiReadiness, fetchSystemStatus } from "@/shared/lib/system-client";
 import { Badge, type BadgeVariant } from "@/shared/ui/badge";
+import { LiveWorkflowsPanel } from "./live-workflows-panel";
 
 interface CommandCenterProps {
   stepDelayMs?: number;
@@ -477,6 +478,8 @@ export function CommandCenter({ stepDelayMs }: CommandCenterProps) {
           </p>
         </section>
       </div>
+
+      <LiveWorkflowsPanel />
 
       <section
         aria-label="Mission progress overview"

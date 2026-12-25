@@ -17,6 +17,7 @@ from agentforge_api.core.logging import configure_logging, correlation_id_var
 from agentforge_api.modules.agents.router import agents_router
 from agentforge_api.modules.health.router import health_router, system_router
 from agentforge_api.modules.providers.router import models_router, providers_router
+from agentforge_api.modules.workflows.router import workflows_router
 
 _CORRELATION_ID_PATTERN = re.compile(r"^[A-Za-z0-9._\-]{1,64}$")
 logger = logging.getLogger("agentforge_api.http")
@@ -90,6 +91,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(agents_router, prefix="/api/v1")
     app.include_router(providers_router, prefix="/api/v1")
     app.include_router(models_router, prefix="/api/v1")
+    app.include_router(workflows_router, prefix="/api/v1")
     return app
 
 
