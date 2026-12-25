@@ -489,7 +489,7 @@ export function CommandCenter({ stepDelayMs }: CommandCenterProps) {
           <h2 className="text-xs font-semibold tracking-wider text-[var(--af-text-muted)] uppercase">
             Roadmap Snapshot — v0.1.0 → v0.2.0-dev
           </h2>
-          <span className="font-mono text-xs text-[var(--af-text)]">Level 14 • 2875 XP</span>
+          <span className="font-mono text-xs text-[var(--af-text)]">Level 15 • 3175 XP</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {ROADMAP_SNAPSHOT.map((item) => (

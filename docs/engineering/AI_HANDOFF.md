@@ -3,7 +3,7 @@
 Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Gemini, Codex, Copilot, or local models).
 
 ## Verified Facts (as of 2026-12-26)
-- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `f469cac`, `apache-2.0`).
+- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `8e05adc`, `apache-2.0`).
 - Latest signed release: `v0.1.0 — Genesis` (`c28ffe8`, ED25519 SSH-signed tag, GitHub Release live).
 - Merged PRs:
   - `#1` (`cf473d7`): Author metadata (`Internet Terminal Advanced Technologies Sp. z o.o.`) & docs links fix.
@@ -23,8 +23,9 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
   - `#15` (`4a905fb`): Audit Logs Explorer — strictly read-only `GET /api/v1/audit-logs` with filters, pagination, facets, read-time redaction, `/audit` UI (XSS regression covered), `Level 11 • 1950 XP`, CI PASS & `main` push run `51827471456` (`49s`).
   - `#16` (`62d4f3b`): Cloud-First Architecture — `ADR-0007` (superseding `ADR-0005`, amending `ADR-0006`), `ARCHITECTURE.md`, `THREAT_MODEL.md` (`T-02`, `T-08`, `T-11`, `T-14`), `README.md`, `AGENTFORGE_DEPLOYMENT_PROFILE` / `AGENTFORGE_OUTBOUND_SECRET_GUARD`, standalone `outbound_guard.py` + tests, UI synced to `Level 12 • 2150 XP`, CI PASS & `main` push run `51855279452` (`48s`).
   - `#17` (`5b7fa7c`): Cloud-First Gateway Execution — `AnthropicCloudAdapter` (`x-api-key`, `97%`), `GeminiCloudAdapter` (`x-goog-api-key`, regex model ID check, `90%`), `outbound_guard.py` wired into `generate()` and `dry-run` (`400 outbound_secret_detected`), `make api-check` (`98 passed`, `93.56%`), CI run `51858592457` & `main` push run `51859084217` (`48s`) PASS.
-  - `#18` (`f469cac`): Cloud Spend/Token Budgets & Model Routing (`T-11`) — `budgets.py` (`200000` tok / `$2.00` UTC daily defaults, reference pricing), `usage_repository.py` (`audit_logs` aggregation), `routing.py` (transient-only fallback, disabled by default), `GET /api/v1/models/budget-status` verified live (`persistent: true`), `make api-test-mysql` (`80.18%`), CI PASS (`Backend` `17s`, `Frontend` `37s`, `MySQL 8.4` `43s`).
-- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; UI XP readout currently shows `Level 13 • 2625 XP` (sync to `Level 14 • 2875 XP` in Mission 018).
+  - `#18` (`f469cac`): Cloud Spend/Token Budgets & Model Routing (`T-11`) — `budgets.py` (`200000` tok / `$2.00` UTC daily defaults, reference pricing), `usage_repository.py` (`audit_logs` aggregation), `routing.py` (transient-only fallback, disabled by default), `GET /api/v1/models/budget-status` verified live, `make api-test-mysql` (`80.18%`), CI PASS & `main` push run `51861618552` (`48s`).
+  - `#19` (`8e05adc`): Auth/RBAC & Hardened Sessions (`T-02`) — Alembic `0004_auth_users_and_sessions` (`users`, `auth_sessions`, `auth_login_attempts`), stdlib `scrypt`, SHA-256 `HttpOnly` cookie sessions (`Secure` in `cloud`+`prod`), Origin/Referer CSRF check, persistent IP rate limit/lockout (`429`), centralized RBAC (`viewer` < `operator` < `admin`), `bootstrap-admin` CLI, `/login` UI, `SessionStatusBadge`, `credentials: "include"` on `/api/v1/*`, `AUTH_SMOKE 01–07` PASS, full `make release-check` PASS (`108` API tests `91.76%`, `36/36` web tests), CI PASS (`Backend` `17s`, `Frontend` `48s`, `MySQL 8.4` `40s`).
+- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `auth/cli.py` at `0%` unit coverage; `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; UI XP readout currently shows `Level 14 • 2875 XP` (sync to `Level 15 • 3175 XP` in Mission 019).
 
 ## Decisions Locked
 - Architecture: Modular Monolith (`ADR-0001`).
@@ -32,11 +33,11 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
 - Author / Copyright Holder: Internet Terminal Advanced Technologies Sp. z o.o. (GitHub slug: `One0/AgentForge`).
 - Runtime: Python `3.14` via `uv` (`ADR-0003`, `3.13` fallback); Node.js `24` + `pnpm`.
 - Database: MySQL `8.4 LTS`, Alembic-managed (`ADR-0004`).
-- Cloud-First AI & Hosting (`ADR-0007`, supersedes `ADR-0005`): Primary cloud trio **OpenAI**, **Anthropic**, **Google Gemini**; self-managed **VPS / Dedicated Server** target hosting with full local parity; preserve `DemoAdapter` (zero-key CI) and `LMStudioAdapter` (optional local fallback). Current runtime defaults remain `AGENTFORGE_DEPLOYMENT_PROFILE=local` and `AGENTFORGE_ALLOW_CLOUD_EGRESS=false` until `T-02` auth/RBAC/sessions land.
+- Cloud-First AI & Hosting (`ADR-0007`, supersedes `ADR-0005`): Primary cloud trio **OpenAI**, **Anthropic**, **Google Gemini**; self-managed **VPS / Dedicated Server** target hosting with full local parity; preserve `DemoAdapter` (zero-key CI) and `LMStudioAdapter` (optional local fallback). Current runtime defaults remain `AGENTFORGE_DEPLOYMENT_PROFILE=local`, `AGENTFORGE_ALLOW_CLOUD_EGRESS=false`, and `AGENTFORGE_AUTH_REQUIRED_IN_LOCAL=false`.
 - Model Gateway contract & SSRF/egress policy: `ADR-0006` (amended 2026-12-25).
 - Visual design: `DESIGN V2` accepted.
 
 ## Working Style & Next Action
 - Communicate with owner in **Polish**; write all code, docs, UI, commits, tags, release notes, and detailed PR bodies (via `--body-file`) in **English**.
 - Do not include standalone `#` comments inside interactive `zsh` snippets.
-- Active milestone: **Mission 018 — Auth/RBAC & Hardened Sessions (`T-02`)** (`feature/auth-rbac-sessions`, PR #19 planned).
+- Active milestone: **Mission 019 — Model Gateway Budget & Routing UI (`/models`)** (`feature/models-budget-routing-ui`, PR #20 planned).

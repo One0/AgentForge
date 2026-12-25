@@ -64,11 +64,38 @@ export const GenerateResponseSchema = z.object({
   }),
   latency_ms: z.number(),
   finish_reason: z.string(),
+  estimated_cost_usd: z.number().nonnegative().default(0),
+  pricing_source: z.string().default("local_zero_cost"),
+  routing_attempt: z.number().int().positive().default(1),
+  routed_from: z.string().nullable().default(null),
+  fallback_reason: z.string().nullable().default(null),
   audit_persisted: z.boolean(),
   correlation_id: z.string(),
 });
 
 export type GenerateResponse = z.infer<typeof GenerateResponseSchema>;
+
+export const BudgetStatusResponseSchema = z.object({
+  date_utc: z.string(),
+  tokens_used: z.number().int().nonnegative(),
+  daily_token_limit: z.number().int().positive(),
+  tokens_remaining: z.number().int().nonnegative(),
+  estimated_cost_usd: z.number().nonnegative(),
+  daily_budget_usd: z.number().positive(),
+  budget_remaining_usd: z.number().nonnegative(),
+  request_count: z.number().int().nonnegative(),
+  persistent: z.boolean(),
+  source: z.enum([
+    "mysql_audit_logs",
+    "unavailable_db_unconfigured",
+    "unavailable_db_error",
+  ]),
+  cloud_fallback_providers: z.array(z.string()),
+  pricing_note: z.string(),
+  correlation_id: z.string(),
+});
+
+export type BudgetStatusResponse = z.infer<typeof BudgetStatusResponseSchema>;
 
 const ApiErrorEnvelopeSchema = z.object({
   error: z.object({
@@ -132,6 +159,20 @@ export async function fetchProviders(
   return parseJsonOrThrow(response, ProviderListResponseSchema);
 }
 
+export async function fetchBudgetStatus(
+  apiBaseUrl: string,
+  signal?: AbortSignal,
+): Promise<BudgetStatusResponse> {
+  const response = await fetch(`${apiBaseUrl}/api/v1/models/budget-status`, {
+    method: "GET",
+    credentials: "include",
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+    signal,
+  });
+  return parseJsonOrThrow(response, BudgetStatusResponseSchema);
+}
+
 export async function testProviderConnection(
   apiBaseUrl: string,
   slug: string,
@@ -164,6 +205,8 @@ export interface GeneratePayload {
   system_prompt?: string;
   max_tokens: number;
   temperature: number;
+  fallback_providers?: string[];
+  max_estimated_cost_usd?: number;
 }
 
 export async function generateCompletion(
