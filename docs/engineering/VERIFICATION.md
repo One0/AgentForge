@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`61064d3` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`015bca6` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -156,15 +156,25 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `make api-test-mysql` (backend commit pass) | `3 passed, 82 deselected in 0.89s`; `audit/repository.py` `89%`, `agents` `79%`, `workflows` `78%`, total `80.16%` (threshold `75%`) | PASS |
 | `make api-check` (backend commit pass) | `Ruff` clean (`63` files), strict `mypy` (`59` files), `82 passed, 3 deselected in 1.13s`, total `93.02%` (`audit` repo/service/schemas `100%`) | PASS |
 | Post-commit `make secret-check` & ED25519 | `40 commits scanned`, `~1.30 MB` in `492ms`, `no leaks found`; `49bee40`, `61064d3` signed | PASS |
-| GitHub Actions CI (`PR #15`, `61064d3`) | `Backend` `15s`, `Frontend` `42s`, `MySQL 8.4` `44s` | PASS |
+| GitHub Actions CI (`PR #15`, `61064d3` & `main` `4a905fb`) | PR: `Backend` `15s`, `Frontend` `42s`, `MySQL 8.4` `44s`; `main` push run `51827471456` (`49s`) | PASS |
 | PR #15 merged into `main` | Merge commit `4a905fb` (`25 files changed, 1623 insertions(+), 31 deletions(-)`) | PASS |
-| `main` push CI (`4a905fb`) | Pending check in Mission 015 Step 2 | NOT RUN |
 | Local `release-check` stdout & `AUDIT_SMOKE 01–05` | Not pasted in PR #15 log (automated checks covered by CI) | NOT RUN |
 
 ## Mission 015 — Cloud-First Strategy (ADR-0007) & Architecture Alignment (2026-12-25)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`ADR-0005`, `ADR-0006`, `config.py`, `providers/`, `README.md`) | Pending Step 2 | NOT RUN |
-| `ADR-0007` + docs (`THREAT_MODEL.md`, `ARCHITECTURE.md`, `README.md`) | Pending implementation | NOT RUN |
-| Outbound secret guard / deployment profile foundation (if scoped) | Pending pre-flight review | NOT RUN |
-| `make release-check` & CI (`PR #16`) | Pending PR creation | NOT RUN |
+| Pre-fix static checks | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock --check` (`42`), `pnpm peers`, `pnpm audit --prod`, `Ruff` (`66`), `mypy` (`62`) | PASS |
+| `env_secret_assignment` inline regex fix (`outbound_guard.py`) | Switched `(?im)^\s*` to `(?i)\b`; verified in CI on `015bca6` | PASS |
+| Post-commit `make secret-check` & ED25519 | `42 commits scanned`, `~1.32 MB` in `509ms`, `no leaks found`; `cb8eaa1`, `015bca6` signed | PASS |
+| GitHub Actions CI (`PR #16`, `015bca6`) | `Backend` `17s`, `Frontend` `42s`, `MySQL 8.4` `44s` | PASS |
+| PR #16 merged into `main` | Merge commit `62d4f3b` (`18 files changed, 316 insertions(+), 47 deletions(-)`) | PASS |
+| `main` push CI (`62d4f3b`) | Pending check in Mission 016 Step 2 | NOT RUN |
+| Post-fix local `make release-check` stdout | Not pasted in PR #16 log (automated checks covered by CI) | NOT RUN |
+
+## Mission 016 — Cloud-First Gateway Execution (ADR-0007, Phase 1) (2026-12-25)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`base.py`, `openai_cloud.py`, `providers/service.py`, `agents/service.py`, web) | Pending Step 2 | NOT RUN |
+| Wire `outbound_guard.py` into `generate()` & agent `dry-run` (+ audit denial) | Pending implementation | NOT RUN |
+| `AnthropicCloudAdapter` & `GeminiCloudAdapter` + `httpx.MockTransport` tests | Pending implementation | NOT RUN |
+| `make release-check`, `secret-check`, ED25519 & CI (`PR #17`) | Pending PR creation | NOT RUN |

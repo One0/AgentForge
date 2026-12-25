@@ -11,16 +11,25 @@ from agentforge_api.core.database import get_db_session
 from agentforge_api.core.errors import AppError
 from agentforge_api.core.logging import correlation_id_var
 from agentforge_api.modules.audit.models import AuditLogRecord, build_audit_log
+from agentforge_api.modules.providers.adapters.anthropic_cloud import (
+    ANTHROPIC_ENV_VAR,
+    AnthropicCloudAdapter,
+)
 from agentforge_api.modules.providers.adapters.base import (
     ModelRequest,
     ProviderAdapter,
 )
 from agentforge_api.modules.providers.adapters.demo import DemoAdapter
+from agentforge_api.modules.providers.adapters.gemini_cloud import (
+    GEMINI_ENV_VAR,
+    GeminiCloudAdapter,
+)
 from agentforge_api.modules.providers.adapters.lm_studio import LMStudioAdapter
 from agentforge_api.modules.providers.adapters.openai_cloud import (
     OPENAI_ENV_VAR,
     OpenAICloudAdapter,
 )
+from agentforge_api.modules.providers.outbound_guard import enforce_outbound_secret_guard
 from agentforge_api.modules.providers.schemas import (
     GenerateRequest,
     GenerateResponse,
@@ -60,7 +69,7 @@ def persist_audit_log(settings: Settings, record: AuditLogRecord) -> bool:
 
 
 def build_default_adapters(settings: Settings) -> dict[str, ProviderAdapter]:
-    """Instantiate the default v0.1.0 adapters per ADR-0006."""
+    """Instantiate default adapters per ADR-0006 and ADR-0007."""
     demo = DemoAdapter()
     lm_studio = LMStudioAdapter(
         base_url=settings.lm_studio_base_url,
@@ -69,10 +78,18 @@ def build_default_adapters(settings: Settings) -> dict[str, ProviderAdapter]:
     openai_cloud = OpenAICloudAdapter(
         api_key_loader=lambda: resolve_allowed_api_key(OPENAI_ENV_VAR, settings),
     )
+    anthropic_cloud = AnthropicCloudAdapter(
+        api_key_loader=lambda: resolve_allowed_api_key(ANTHROPIC_ENV_VAR, settings),
+    )
+    gemini_cloud = GeminiCloudAdapter(
+        api_key_loader=lambda: resolve_allowed_api_key(GEMINI_ENV_VAR, settings),
+    )
     return {
         demo.slug: demo,
         lm_studio.slug: lm_studio,
         openai_cloud.slug: openai_cloud,
+        anthropic_cloud.slug: anthropic_cloud,
+        gemini_cloud.slug: gemini_cloud,
     }
 
 
@@ -235,9 +252,33 @@ class ModelGatewayService:
         self._enforce_egress_policy(adapter, event_type="model_gateway.generate")
 
         model_name = payload.model or adapter.default_model
+        prompt_text = payload.prompt.strip()
+        if not adapter.is_local:
+            try:
+                enforce_outbound_secret_guard(
+                    prompt_text,
+                    payload.system_prompt or "",
+                    enabled=self._settings.agentforge_outbound_secret_guard,
+                )
+            except AppError as exc:
+                raw_rules = exc.details.get("matched_rules") if exc.details else None
+                matched_rules = list(raw_rules) if isinstance(raw_rules, list) else []
+                self._record_audit(
+                    event_type="model_gateway.generate",
+                    resource_id=adapter.slug,
+                    outcome="denied",
+                    details={
+                        "provider_type": adapter.provider_type,
+                        "model": model_name,
+                        "reason": exc.code,
+                        "matched_rules": matched_rules,
+                    },
+                )
+                raise
+
         request = ModelRequest(
             model=model_name,
-            prompt=payload.prompt.strip(),
+            prompt=prompt_text,
             system_prompt=payload.system_prompt,
             max_tokens=payload.max_tokens,
             temperature=payload.temperature,

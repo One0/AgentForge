@@ -283,7 +283,20 @@ class AgentService:
         try:
             result = await self._gateway.generate(gen_request)
         except AppError as exc:
-            status_label = "denied" if exc.code == "cloud_egress_denied" else "failed"
+            status_label = (
+                "denied"
+                if exc.code in {"cloud_egress_denied", "outbound_secret_detected"}
+                else "failed"
+            )
+            raw_rules = exc.details.get("matched_rules") if exc.details else None
+            summary_payload: dict[str, Any] = {"error_code": exc.code}
+            audit_details: dict[str, Any] = {
+                "provider_slug": agent.provider_slug,
+                "error_code": exc.code,
+            }
+            if isinstance(raw_rules, list) and raw_rules:
+                summary_payload["matched_rules"] = list(raw_rules)
+                audit_details["matched_rules"] = list(raw_rules)
             failed_run = AgentRunRecord(
                 agent_id=agent.id,
                 provider_slug=agent.provider_slug,
@@ -294,17 +307,14 @@ class AgentService:
                 completion_tokens=None,
                 latency_ms=None,
                 correlation_id=corr_id,
-                result_summary_json=redact_mapping({"error_code": exc.code}),
+                result_summary_json=redact_mapping(summary_payload),
             )
             self._repository.create_run(failed_run)
             self._record_audit(
                 event_type="agent.dry_run",
                 resource_id=agent.slug,
                 outcome=status_label,
-                details={
-                    "provider_slug": agent.provider_slug,
-                    "error_code": exc.code,
-                },
+                details=audit_details,
             )
             raise
 
