@@ -1,12 +1,12 @@
 # Mission Progress — AgentForge
 
-- **Developer Level:** Level 8 (Gateway Guardian)
-- **Verified XP:** `1125 XP`
+- **Developer Level:** Level 9 (Agent Architect)
+- **Verified XP:** `1325 XP`
 - **Current Version:** `v0.1.0-dev`
-- **Active Branch:** `feature/agent-studio` (base `main` @ `81d093b`)
-- **Active Pull Request:** None (PR #9 planned for Mission 010)
-- **Current Quality Gate:** Mission 010 (`NOT RUN` — DB/Alembic pre-flight pending)
-- **Next Objective:** Implement Agent Studio (`0002_agent_studio_tables`, `/api/v1/agents*`, dry-run preview, and `/agents` UI), verify all 3 CI jobs on PR #9, and prepare `v0.1.0` hardening.
+- **Active Branch:** `chore/v010-hardening` (base `main` @ `565ae4b`)
+- **Active Pull Request:** None (PR #10 planned for Mission 011)
+- **Current Quality Gate:** Mission 011 (`NOT RUN` — pre-flight audit pending)
+- **Next Objective:** Harden CI workflows (SHA pinning & Node 24 actions), verify dependency/link audits and live Agent Studio CRUD/`dry-run` smoke, update UI progress to Level 9, and prepare signed `v0.1.0` release.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -21,7 +21,8 @@
 | 008 | The Command Center (Demo Pipeline, `⌘K`, Diagnostics) | 175 XP | PASS | 175 XP |
 | 009 | The Model Gateway (Adapters, SSRF & Egress Gate) | 200 XP | PASS | 200 XP |
 | 009.1 | Hotfix: Dev Loopback CORS & `nvidia/nemotron-3-nano-4b` | — | PASS | 0 XP |
-| 010 | Agent Studio (Persistent Agents & Dry-Run Preview) | 200 XP | IN PROGRESS | 0 XP |
+| 010 | Agent Studio (Persistent Agents & Dry-Run Preview) | 200 XP | PASS | 200 XP |
+| 011 | `v0.1.0` Hardening & Release Readiness | 200 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -32,3 +33,4 @@
 - *Forge Builder* (Mission 007 `PASS`, `24960d1`, `apps/web` + 3-job CI `51561574297`).
 - *Command Center Forger* (Mission 008 `PASS`, `34870d4`, Demo pipeline + `⌘K` + live diagnostics).
 - *Gateway Guardian* (Mission 009 `PASS`, `06155db`, Model Gateway + SSRF/egress + `/models` UI; live `audit_persisted: true` confirmed in `009.1`).
+- *Agent Architect* (Mission 010 `PASS`, `565ae4b`, Alembic `0002` + least-privilege CRUD + `dry-run` + `/agents` UI).
