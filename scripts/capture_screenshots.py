@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture Retina (2x) screenshots of AgentForge v0.2.0 and update README.md Preview."""
+"""Capture Retina (2x) screenshots of AgentForge v0.3.0 and update README.md Preview."""
 
 from __future__ import annotations
 
@@ -75,6 +75,30 @@ SHOTS: tuple[ShotSpec, ...] = (
         theme="dark",
         wait_text="Agent Studio",
         label="Agent Studio (/agents)",
+    ),
+    ShotSpec(
+        filename="agent-teams-dark.png",
+        route="/teams",
+        theme="dark",
+        wait_text="Recent Team Run Metadata",
+        action="add_member_preview",
+        label="Agent Teams (/teams) — Dark",
+    ),
+    ShotSpec(
+        filename="agent-teams-light.png",
+        route="/teams",
+        theme="light",
+        wait_text="Recent Team Run Metadata",
+        action="add_member_preview",
+        label="Agent Teams (/teams) — Light",
+    ),
+    ShotSpec(
+        filename="agent-teams-run-dark.png",
+        route="/teams",
+        theme="dark",
+        wait_text="Recent Team Run Metadata",
+        action="run_team",
+        label="Agent Teams (/teams) — Sequential Run",
     ),
     ShotSpec(
         filename="workflow-studio-dark.png",
@@ -174,8 +198,7 @@ def ensure_theme(page: Any, target_theme: str) -> None:
         'button[aria-label*="polarity" i]'
     )
 
-    candidates = [aria_toggle, toggle_locator]
-    for locator in candidates:
+    for locator in (aria_toggle, toggle_locator):
         count = locator.count()
         for idx in range(count):
             btn = locator.nth(idx)
@@ -224,8 +247,7 @@ def run_shot_action(page: Any, action: str | None) -> None:
 
     if action == "generate_demo":
         try:
-            demo_card = page.get_by_text("Demo Mode (Offline)")
-            demo_card.first.wait_for(state="visible", timeout=6000)
+            page.get_by_text("Demo Mode (Offline)").first.wait_for(state="visible", timeout=6000)
         except Exception:
             print("WARNING: Demo Mode card not visible yet on /models", file=sys.stderr)
 
@@ -237,6 +259,35 @@ def run_shot_action(page: Any, action: str | None) -> None:
             except Exception:
                 print("WARNING: DEMO OUTPUT did not appear after clicking Generate", file=sys.stderr)
         page.wait_for_timeout(350)
+        return
+
+    if action == "add_member_preview":
+        add_btn = page.get_by_role("button", name=re.compile(r"Add Member", re.IGNORECASE))
+        try:
+            add_btn.first.wait_for(state="visible", timeout=4000)
+            if add_btn.first.is_enabled():
+                add_btn.first.click(timeout=2000)
+                page.wait_for_timeout(250)
+        except Exception:
+            print("WARNING: Add Member button not ready for /teams preview", file=sys.stderr)
+        return
+
+    if action == "run_team":
+        prompt_box = page.get_by_placeholder(re.compile(r"Review the proposed session cookie", re.IGNORECASE))
+        run_btn = page.get_by_role("button", name=re.compile(r"^Run Team$", re.IGNORECASE))
+        try:
+            prompt_box.first.wait_for(state="visible", timeout=5000)
+            prompt_box.first.fill(
+                "Review the proposed session cookie hardening changes and return a sequential release verdict."
+            )
+            run_btn.first.click(timeout=4000)
+            page.get_by_text("DEMO OUTPUT").first.wait_for(state="visible", timeout=15000)
+            page.locator('section[aria-label="Run selected team"]').first.evaluate(
+                "(el) => el.scrollIntoView({ behavior: 'instant', block: 'start' })"
+            )
+            page.wait_for_timeout(350)
+        except Exception as exc:
+            print(f"WARNING: sequential team run preview did not complete ({exc})", file=sys.stderr)
 
 
 def wait_for_page_settle(page: Any, wait_text: str) -> None:
@@ -343,7 +394,7 @@ def build_preview_markdown(out_dir: Path) -> str:
         "",
         "| Active Routes | Alembic Migrations | Backend Tests (Branch Cov.) | Frontend Tests | Supply Chain |",
         "| :---: | :---: | :---: | :---: | :---: |",
-        "| **`6`** (`/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login`) | **`4`** (`0001`–`0004`, MySQL `8.4`) | **`112` unit (`93.07%`) + `5` MySQL (`78.58%`)** | **`43` (`17` Vitest suites)** | **ED25519 + `gitleaks` + SHA-pinned CI** |",
+        "| **`7`** (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/audit`, `/login`) | **`5`** (`0001`–`0005`, MySQL `8.4`) | **`117` unit (`90.00%`) + `6` MySQL (`78.18%`)** | **`47` (`19` Vitest suites)** | **ED25519 + `@sha256:` + `gitleaks` + SHA-pinned CI** |",
         "",
         "### Command Center (`/`) — Adaptive Dark & Light (`DESIGN V2`)",
         "",
@@ -361,9 +412,23 @@ def build_preview_markdown(out_dir: Path) -> str:
             ]
         )
 
+    if has_asset("agent-teams-dark.png") and has_asset("agent-teams-light.png"):
+        lines.extend(
+            [
+                "### Agent Teams (`/teams`) — New in `v0.3.0` (`sequential` & `supervisor`)",
+                "",
+                "<picture>",
+                '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-teams-dark.png" />',
+                '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/agent-teams-light.png" />',
+                '  <img alt="Agent Teams workspace with saved sequential squad, theme-aware team builder, and inherited least-privilege policy" src="docs/assets/agent-teams-dark.png" width="100%" />',
+                "</picture>",
+                "",
+            ]
+        )
+
     lines.extend(
         [
-            "### Core `v0.2.0` Workspaces",
+            "### Core Workspaces",
             "",
             "| Model Gateway (`/models`) — Budgets & Routing | Workflow Studio (`/workflows`) — DAG & Approvals |",
             "| :---: | :---: |",
@@ -377,6 +442,11 @@ def build_preview_markdown(out_dir: Path) -> str:
     )
 
     extras: list[str] = []
+    if has_asset("agent-teams-run-dark.png"):
+        extras.append(
+            "#### Agent Teams Sequential Run (`/teams`)\n\n"
+            "![Agent Teams sequential run output showing DEMO OUTPUT badge and per-turn metadata](docs/assets/agent-teams-run-dark.png)"
+        )
     if has_asset("login-session-dark.png"):
         extras.append(
             "#### Access & RBAC Session (`/login`)\n\n"
@@ -385,13 +455,13 @@ def build_preview_markdown(out_dir: Path) -> str:
     if has_asset("command-palette-dark.png"):
         extras.append(
             "#### Command Palette (`⌘K`)\n\n"
-            "![AgentForge Command Palette indexing all 6 active routes](docs/assets/command-palette-dark.png)"
+            "![AgentForge Command Palette indexing all 7 active routes](docs/assets/command-palette-dark.png)"
         )
     if extras:
         lines.extend(
             [
                 "<details>",
-                "<summary><strong>More views: <code>/login</code> RBAC Session &amp; Command Palette (<code>⌘K</code>)</strong></summary>",
+                "<summary><strong>More views: <code>/teams</code> Sequential Run Output, <code>/login</code> RBAC Session &amp; Command Palette (<code>⌘K</code>)</strong></summary>",
                 "",
                 "\n\n".join(extras),
                 "",
@@ -400,10 +470,8 @@ def build_preview_markdown(out_dir: Path) -> str:
             ]
         )
 
-    lines.extend(
-        [
-            "> **Try the local-first stack in ~2 minutes:** follow the [Quickstart](#quickstart) below — zero paid API keys required (`DemoAdapter` + Docker MySQL `8.4`). Fresh screenshots are generated reproducibly with `scripts/capture_screenshots.py`.",
-        ]
+    lines.append(
+        "> **Try the local-first stack in ~2 minutes:** follow the [Quickstart](#quickstart) below — zero paid API keys required (`DemoAdapter` + Docker MySQL `8.4`). Fresh screenshots are generated reproducibly with `scripts/capture_screenshots.py`."
     )
     return "\n".join(lines) + "\n"
 
@@ -412,6 +480,8 @@ def update_readme_file(readme_path: Path, out_dir: Path) -> None:
     required = [
         "command-center-dark.png",
         "command-center-light.png",
+        "agent-teams-dark.png",
+        "agent-teams-light.png",
         "model-gateway-dark.png",
         "agent-studio-dark.png",
         "workflow-studio-dark.png",
@@ -438,10 +508,9 @@ def update_readme_file(readme_path: Path, out_dir: Path) -> None:
         banner_path = out_dir / banner_name
         if banner_path.is_file():
             svg_text = banner_path.read_text(encoding="utf-8", errors="ignore")
-            if "Local-first" in svg_text or "v0.1.0" in svg_text:
+            if "Local-first" in svg_text or "v0.1.0" in svg_text or "v0.2.0" in svg_text:
                 print(
-                    f"NOTE: {banner_path.relative_to(ROOT)} contains legacy text ('Local-first' or 'v0.1.0'); "
-                    "review manually if you want to refresh the hero SVG too."
+                    f"NOTE: {banner_path.relative_to(ROOT)} contains legacy version text; review manually."
                 )
 
 

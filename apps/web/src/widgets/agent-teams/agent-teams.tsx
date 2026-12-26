@@ -397,7 +397,7 @@ export function AgentTeams() {
                   <select
                     value={mode}
                     onChange={(event) => setMode(event.target.value as OrchestrationMode)}
-                    className="w-full rounded-lg border border-slate-500/25 bg-slate-900 px-2.5 py-2 text-sm text-white"
+                    className="w-full rounded-lg border border-slate-500/25 bg-[var(--af-surface)] text-[var(--af-text)] px-2.5 py-2 text-sm"
                   >
                     <option value="sequential">sequential</option>
                     <option value="supervisor">supervisor</option>
@@ -470,7 +470,7 @@ export function AgentTeams() {
                       onChange={(event) =>
                         handleUpdateMember(index, { agent_slug: event.target.value })
                       }
-                      className="rounded-lg border border-slate-500/25 bg-slate-900 px-2.5 py-1.5 font-mono text-xs text-white"
+                      className="rounded-lg border border-slate-500/25 bg-[var(--af-surface)] text-[var(--af-text)] px-2.5 py-1.5 font-mono text-xs"
                     >
                       {agents.map((agent) => (
                         <option key={agent.slug} value={agent.slug}>
@@ -485,7 +485,7 @@ export function AgentTeams() {
                       onChange={(event) =>
                         handleUpdateMember(index, { team_role: event.target.value as TeamRole })
                       }
-                      className="rounded-lg border border-slate-500/25 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                      className="rounded-lg border border-slate-500/25 bg-[var(--af-surface)] text-[var(--af-text)] px-2.5 py-1.5 text-xs"
                     >
                       {ROLE_OPTIONS.map((roleOption) => (
                         <option key={roleOption} value={roleOption}>
