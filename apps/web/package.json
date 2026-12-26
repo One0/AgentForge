@@ -1,6 +1,6 @@
 {
   "name": "@agentforge/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "AgentForge Web Command Center (DESIGN V2, Next.js App Router)",
   "author": "Internet Terminal Advanced Technologies Sp. z o.o.",

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentforge-api"
-version = "0.1.0"
+version = "0.2.0"
 description = "AgentForge modular monolith backend API (local-first AI orchestration platform)"
 requires-python = ">=3.14"
 license = "Apache-2.0"

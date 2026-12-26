@@ -7,7 +7,7 @@ describe("fetchApiHealth", () => {
     const validPayload = {
       status: "ok",
       service: "agentforge-api",
-      version: "0.1.0",
+      version: "0.2.0",
       environment: "development",
       demo_mode: true,
       cloud_egress_allowed: false,
@@ -27,7 +27,7 @@ describe("fetchApiHealth", () => {
     const result = await fetchApiHealth("http://127.0.0.1:8000");
     expect(result.state).toBe("online");
     if (result.state === "online") {
-      expect(result.payload.version).toBe("0.1.0");
+      expect(result.payload.version).toBe("0.2.0");
       expect(result.payload.cloud_egress_allowed).toBe(false);
     }
     vi.unstubAllGlobals();
