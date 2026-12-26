@@ -48,3 +48,4 @@ tmp/
 apps/web/next-env.d.ts
 .pnpm-store/
 *.tsbuildinfo
+!deploy/vps/.env.prod.example

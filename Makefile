@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help check-env db-status db-start db-stop compose-validate secret-check secret-check-dir api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status web-install web-dev web-lint web-typecheck web-test web-build web-check api-test-mysql docs-check release-check
+.PHONY: help check-env db-status db-start db-stop compose-validate secret-check secret-check-dir api-sync api-dev api-lint api-format api-typecheck api-test api-check db-current db-migrate db-downgrade db-revision compose-up compose-down compose-status web-install web-dev web-lint web-typecheck web-test web-build web-check api-test-mysql docs-check release-check auth-bootstrap compose-prod-validate
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -116,3 +116,11 @@ release-check: ## Run release readiness checks (excludes live MySQL integration)
 	@$(MAKE) web-check
 	@$(MAKE) secret-check
 	@echo "PASS: release-check complete (run 'make api-test-mysql' against live MySQL 8.4)"
+
+auth-bootstrap: ## Bootstrap initial admin account interactively (no argv secrets)
+	@cd apps/api && uv run python -m agentforge_api.modules.auth.cli bootstrap-admin
+
+compose-prod-validate: ## Validate compose.prod.yaml, port isolation, and backup script syntax
+	@docker compose --env-file deploy/vps/.env.prod.example -f compose.prod.yaml config --quiet
+	@docker compose --env-file deploy/vps/.env.prod.example -f compose.prod.yaml config --format json | python3 -c 'import json, sys; cfg = json.load(sys.stdin); svcs = cfg.get("services", {}); bad = {k: v.get("ports") for k, v in svcs.items() if k != "caddy" and v.get("ports")}; assert not bad, f"Exposed non-proxy ports: {bad}"; cp = sorted((int(p["published"]), p.get("protocol", "tcp")) for p in svcs.get("caddy", {}).get("ports", [])); assert cp == [(80, "tcp"), (443, "tcp"), (443, "udp")], f"Unexpected caddy ports: {cp}"; print("PASS: compose.prod.yaml valid and port-isolated (caddy only: 80/tcp, 443/tcp, 443/udp)")'
+	@bash -n scripts/backup_mysql.sh scripts/restore_mysql.sh && echo "PASS: backup/restore scripts syntax valid"

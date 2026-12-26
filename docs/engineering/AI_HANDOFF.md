@@ -3,7 +3,7 @@
 Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Gemini, Codex, Copilot, or local models).
 
 ## Verified Facts (as of 2026-12-26)
-- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `ef58231`, `apache-2.0`).
+- Public GitHub repository live: `https://github.com/One0/AgentForge` (`PUBLIC`, `main` @ `35649fb`, `apache-2.0`).
 - Latest signed release: `v0.1.0 — Genesis` (`c28ffe8`, ED25519 SSH-signed tag, GitHub Release live).
 - Merged PRs:
   - `#1` (`cf473d7`): Author metadata (`Internet Terminal Advanced Technologies Sp. z o.o.`) & docs links fix.
@@ -25,8 +25,9 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
   - `#17` (`5b7fa7c`): Cloud-First Gateway Execution — `AnthropicCloudAdapter` (`x-api-key`, `97%`), `GeminiCloudAdapter` (`x-goog-api-key`, regex model ID check, `90%`), `outbound_guard.py` wired into `generate()` and `dry-run` (`400 outbound_secret_detected`), `make api-check` (`98 passed`, `93.56%`), CI run `51858592457` & `main` push run `51859084217` (`48s`) PASS.
   - `#18` (`f469cac`): Cloud Spend/Token Budgets & Model Routing (`T-11`) — `budgets.py` (`200000` tok / `$2.00` UTC daily defaults, reference pricing), `usage_repository.py` (`audit_logs` aggregation), `routing.py` (transient-only fallback, disabled by default), `GET /api/v1/models/budget-status` verified live, `make api-test-mysql` (`80.18%`), CI PASS & `main` push run `51861618552` (`48s`).
   - `#19` (`8e05adc`): Auth/RBAC & Hardened Sessions (`T-02`) — Alembic `0004_auth_users_and_sessions` (`users`, `auth_sessions`, `auth_login_attempts`), stdlib `scrypt`, SHA-256 `HttpOnly` cookie sessions (`Secure` in `cloud`+`prod`), Origin/Referer CSRF check, persistent IP rate limit/lockout (`429`), centralized RBAC (`viewer` < `operator` < `admin`), `bootstrap-admin` CLI, `/login` UI, `SessionStatusBadge`, `credentials: "include"` on `/api/v1/*`, `AUTH_SMOKE 01–07` PASS, full `make release-check` PASS (`108` API tests `91.76%`, `36/36` web tests), CI PASS & `main` push run `51865322811` (`51s`).
-  - `#20` (`ef58231`): Model Gateway Budget & Routing UI (`/models`) — live Daily Cloud Budget (UTC) card (`GET /api/v1/models/budget-status`), ordered cloud fallback chain checkboxes, optional per-request USD cap, cost/routing telemetry in generation results, `make release-check` PASS (`39/39` web tests, Turbopack `475ms`), `gitleaks` `52 commits` clean, CI run `51866469980` PASS (`Backend` `18s`, `MySQL 8.4` `1m6s`, `Frontend` `44s`).
-- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `auth/cli.py` at `0%` unit coverage; `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; UI XP readout currently shows `Level 15 • 3175 XP` (sync to `Level 15 • 3375 XP` in Mission 020).
+  - `#20` (`ef58231`): Model Gateway Budget & Routing UI (`/models`) — live Daily Cloud Budget (UTC) card (`GET /api/v1/models/budget-status`), ordered cloud fallback chain checkboxes, optional per-request USD cap, cost/routing telemetry in generation results, `make release-check` PASS (`39/39` web tests, Turbopack `475ms`), `gitleaks` `52 commits` clean, CI run `51866469980` & `main` push run `51867259235` (`48s`) PASS.
+  - `#21` (`35649fb`): Workflow Studio (`/workflows`) — activated `workflow-studio` in `navigation.ts`, added `deleteWorkflow()` and `fetchApprovals()` to `workflows-client.ts`, built sequential DAG template CRUD, run start/cancel, checkpoint/audit `<pre>` trace, and full `approvals` history with status/limit filters and RBAC hints, `make release-check` PASS (`17/17` / `43/43` web tests, Turbopack `169ms`, `8/8` static routes), `gitleaks` `54 commits` clean, CI run `51869702906` PASS (`Backend` `19s`, `MySQL 8.4` `50s`, `Frontend` `30s`).
+- Known non-blocking notes: `StarletteDeprecationWarning` (`httpx` in `starlette.testclient`, kept intentionally without `httpx2`); `auth/cli.py` at `0%` unit coverage (targeted in Mission 021); `eslint@9.39.5` pinned for `eslint-config-next@16.5.3` peer compatibility; UI XP readout currently shows `Level 15 • 3375 XP` (sync to `Level 16 • 3600 XP` in Mission 021).
 
 ## Decisions Locked
 - Architecture: Modular Monolith (`ADR-0001`).
@@ -41,4 +42,4 @@ Use this file to resume work seamlessly in any AI assistant (ChatGPT, Claude, Ge
 ## Working Style & Next Action
 - Communicate with owner in **Polish**; write all code, docs, UI, commits, tags, release notes, and detailed PR bodies (via `--body-file`) in **English**.
 - Do not include standalone `#` comments inside interactive `zsh` snippets.
-- Active milestone: **Mission 020 — Workflow Studio (`/workflows`)** (`feature/workflow-studio`, PR #21 planned).
+- Active milestone: **Mission 021 — VPS Production Blueprint & Hardening (`T-14`) + `auth/cli.py` Tests** (`feature/vps-hardening-cli-tests`, PR #22 planned).

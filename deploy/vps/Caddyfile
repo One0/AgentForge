@@ -1,0 +1,32 @@
+{
+    email {$ACME_EMAIL}
+}
+
+{$AGENTFORGE_DOMAIN} {
+    encode zstd gzip
+
+    header {
+        -Server
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        ?X-Content-Type-Options "nosniff"
+        ?X-Frame-Options "DENY"
+        ?Referrer-Policy "no-referrer"
+        ?Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    @api_paths path /api/* /health /health/ready
+    handle @api_paths {
+        reverse_proxy api:8000 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+
+    handle {
+        reverse_proxy web:3000
+    }
+
+    log {
+        output stdout
+        format json
+    }
+}

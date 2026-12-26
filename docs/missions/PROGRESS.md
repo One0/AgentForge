@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
-- **Developer Level:** Level 15 (Access Control Guardian)
-- **Verified XP:** `3375 XP`
+- **Developer Level:** Level 16 (Workflow Orchestrator)
+- **Verified XP:** `3600 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
 - **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `feature/workflow-studio` (base `main` @ `ef58231`)
-- **Active Pull Request:** None (PR #21 planned for Mission 020)
-- **Current Quality Gate:** Mission 020 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Activate `/workflows` in `navigation.ts` and build the full Workflow Studio page for creating, viewing, and deleting DAG templates, running/cancelling workflow runs, and filtering/deciding the full `approvals` history.
+- **Active Branch:** `feature/vps-hardening-cli-tests` (base `main` @ `35649fb`)
+- **Active Pull Request:** None (PR #22 planned for Mission 021)
+- **Current Quality Gate:** Mission 021 (`NOT RUN` — pre-flight pending)
+- **Next Objective:** Deliver production `compose.prod.yaml` (private network, no exposed DB/API ports), TLS reverse proxy blueprint, encrypted MySQL `8.4` backup/restore scripts, VPS hardening checklist (`T-14`), and unit tests for `modules/auth/cli.py`.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -24,7 +24,8 @@
 | 017 | Cloud Spend/Token Budgets & Model Routing (`PR #18`, `f469cac`) | 250 XP | PASS | 250 XP |
 | 018 | Auth/RBAC & Hardened Sessions (`PR #19`, `8e05adc`) | 300 XP | PASS | 300 XP |
 | 019 | Model Gateway Budget & Routing UI (`PR #20`, `ef58231`) | 200 XP | PASS | 200 XP |
-| 020 | Workflow Studio (`/workflows`) | 225 XP | IN PROGRESS | 0 XP |
+| 020 | Workflow Studio (`/workflows`, `PR #21`, `35649fb`) | 225 XP | PASS | 225 XP |
+| 021 | VPS Production Blueprint & Hardening (`T-14`) + `auth/cli.py` Tests | 250 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -45,3 +46,4 @@
 - *Budget & Routing Strategist* (Mission 017 `PASS`, `f469cac`, fail-closed daily budgets + fallback routing).
 - *Access Control Guardian* (Mission 018 `PASS`, `8e05adc`, Alembic `0004` + RBAC cookie sessions + rate limiting).
 - *Telemetry Operator* (Mission 019 `PASS`, `ef58231`, live `/models` budget card + fallback chain UI).
+- *Workflow Orchestrator* (Mission 020 `PASS`, `35649fb`, `/workflows` DAG CRUD + approvals history).
