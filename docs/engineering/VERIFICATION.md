@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`919683e` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`9ecf776` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -207,13 +207,23 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Full local `make release-check` | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `86`, `mypy` `81`, `108 passed`, `91.76%`); `web-check` (`Vitest` `16/16` / `39/39`, `next build` `16.5.3` Turbopack `475ms`); pre-commit `secret-check` `51 commits` clean | PASS |
 | Live `GET /api/v1/models/budget-status` | `persistent: true`, `source: "mysql_audit_logs"`, `date_utc: "2026-12-25"`, `tokens_used: 0 / 200000`, `estimated_cost_usd: 0.0 / 2.0`, `cloud_fallback_providers: []` | PASS |
 | Post-commit `make secret-check` & ED25519 | `52 commits scanned`, `~1.58 MB` in `501ms`, `no leaks found`; `6034a61`, `919683e` signed | PASS |
-| GitHub Actions CI (`PR #20`, `919683e`) | Run `51866469980` (`Backend` `18s`, `MySQL 8.4` `1m6s`, `Frontend` `44s`) | PASS |
+| GitHub Actions CI (`PR #20`, `919683e` & `main` `ef58231`) | Run `51866469980` (`Backend` `18s`, `MySQL 8.4` `1m6s`, `Frontend` `44s`); `main` push run `51867259235` (`48s`) | PASS |
 | PR #20 merged into `main` | Merge commit `ef58231` (`12 files changed, 784 insertions(+), 94 deletions(-)`) | PASS |
-| `main` push CI (`ef58231`) | Pending check in Mission 020 Step 2 | NOT RUN |
 
 ## Mission 020 — Workflow Studio (`/workflows`) (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`workflows/schemas.py`, `policy.py`, `workflows-client.ts`, widgets) | Pending Step 2 | NOT RUN |
-| `/workflows` route, `navigation.ts`, DAG CRUD, runs & approvals history UI | Pending implementation | NOT RUN |
-| `make release-check`, `secret-check`, ED25519 & CI (`PR #21`) | Pending PR creation | NOT RUN |
+| Full local `make release-check` (`9ecf776`) | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `86`, `mypy` `81`, `108 passed, 5 deselected, 1 warning in 2.08s`, `91.76%`); `web-check` (`Vitest` `17/17` / `43/43`, `next build` `16.5.3` Turbopack `169ms`, `8/8` static routes incl. `/workflows`); pre-commit `secret-check` `53 commits` clean | PASS |
+| Live read-only `/workflows` & `/approvals` | `GET /api/v1/workflows` (`command-center-default`, 4 allowed / 5 blocked) and `GET /api/v1/approvals?limit=5` (2 persisted decisions) | PASS |
+| Post-commit `make secret-check` & ED25519 | `54 commits scanned`, `~1.65 MB` in `504ms`, `no leaks found`; `8b6964d`, `9ecf776` signed | PASS |
+| GitHub Actions CI (`PR #21`, `9ecf776`) | Run `51869702906` (`Backend` `19s`, `MySQL 8.4` `50s`, `Frontend` `30s`) | PASS |
+| PR #21 merged into `main` | Merge commit `35649fb` (`9ecf776`: `11 files changed, 1797 insertions(+), 22 deletions(-)` + `8b6964d`; reported already merged) | PASS |
+| `main` push CI (`35649fb`) | Pending check in Mission 021 Step 2 | NOT RUN |
+
+## Mission 021 — VPS Production Blueprint & Hardening (`T-14`) + `auth/cli.py` Tests (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`compose.yaml`, `next.config.ts`, `auth/cli.py`, `THREAT_MODEL.md`, `scripts/`) | Pending Step 2 | NOT RUN |
+| `compose.prod.yaml`, Dockerfiles, TLS proxy config, backup/restore scripts & VPS checklist | Pending implementation | NOT RUN |
+| Unit tests for `modules/auth/cli.py` | Pending implementation | NOT RUN |
+| `docker compose` validation, `bash -n`, `make release-check`, `secret-check`, ED25519 & CI (`PR #22`) | Pending PR creation | NOT RUN |
