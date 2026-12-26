@@ -70,8 +70,7 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Agent Teams",
     href: "/teams",
     section: "Orchestration",
-    versionTag: "v0.2",
-    status: "planned",
+    status: "active",
     icon: Users,
   },
   {

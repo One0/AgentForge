@@ -102,7 +102,7 @@ web-build: ## Run production Next.js build for apps/web
 web-check: web-lint web-typecheck web-test web-build ## Run full local frontend quality gate
 
 api-test-mysql: ## Run MySQL 8.4 repository integration tests against live DB
-	@cd apps/api && uv run pytest -m mysql_integration -o addopts="-q --strict-markers" --cov=agentforge_api.modules.agents.repository --cov=agentforge_api.modules.workflows.repository --cov=agentforge_api.modules.audit.repository --cov=agentforge_api.modules.providers.usage_repository --cov=agentforge_api.modules.auth.repository --cov-branch --cov-report=term-missing --cov-fail-under=75
+	@cd apps/api && uv run pytest -m mysql_integration -o addopts="-q --strict-markers" --cov=agentforge_api.modules.agents.repository --cov=agentforge_api.modules.workflows.repository --cov=agentforge_api.modules.audit.repository --cov=agentforge_api.modules.providers.usage_repository --cov=agentforge_api.modules.auth.repository --cov=agentforge_api.modules.teams.repository --cov-branch --cov-report=term-missing --cov-fail-under=75
 
 docs-check: ## Validate Markdown links, README assets, and placeholder markers
 	@python3 scripts/verify_release.py --docs-only
