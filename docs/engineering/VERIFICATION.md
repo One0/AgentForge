@@ -229,11 +229,17 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Post-commit `make secret-check` & ED25519 | `57 commits scanned`, `~1.69 MB` in `537ms`, `no leaks found`; `951995f`, `f483555`, `21bd939` signed | PASS |
 | GitHub Actions CI (`PR #22`, `21bd939`) | Run `51936480853` (`Backend` `20s`, `Frontend` `44s`, `MySQL 8.4` `49s`) | PASS |
 | PR #22 merged into `main` | Merge commit `b8d47cc` (`22 files changed, 995 insertions(+), 28 deletions(-)`) | PASS |
-| `main` push CI (`b8d47cc`) | Pending check in Mission 022 Step 2 | NOT RUN |
+| `main` push CI (`b8d47cc`) | Run `51936895594` (`58s`) | PASS |
 
 ## Mission 022 — Local Docker Build & Encrypted Backup (`age`) Verification (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Local `docker build` (`apps/api/Dockerfile`, `apps/web/Dockerfile`) & `read_only` UID `10001` smoke | Pending Step 2 | NOT RUN |
-| `age` install + `backup_mysql.sh` / `restore_mysql.sh` fail-closed, round-trip & tamper tests | Pending Step 2 | NOT RUN |
-| Fixes (if any), `make release-check`, `secret-check`, ED25519 & CI (`PR #23`) | Pending Step 2 results | NOT RUN |
+| `age` installed (`Homebrew`) | `age v1.4.0` (`/opt/homebrew/Cellar/age/1.4.0`) | PASS |
+| `docker build` & smoke: `apps/api/Dockerfile` | `11.0s`, `arm64/linux`, `303,962,299 bytes` (~290 MiB); `--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`, `uid=10001`, imported `agentforge_api.main`, no `.env` | PASS |
+| `docker build` & smoke: `apps/web/Dockerfile` | `22.9s`, `arm64/linux`, `400,817,989 bytes` (~382 MiB); `--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`, `uid=10001`, `/app/apps/web/server.js` present, no `.env` | PASS |
+| `backup_mysql.sh` fail-closed tests (`--dry-run`) | Rejected placeholder key from `.env.prod.example`, `AGE-SECRET-KEY-*`, and invalid key format; valid `age1...` passed `DRY_RUN: PASS` | PASS |
+| Live encrypted backup (`agentforge-mysql`, `compose.yaml`) | `9064 B` `.sql.gz.age` (`0600`) + `111 B` `.sha256` (`0600`) in `0700` dir; no plaintext `CREATE TABLE` marker | PASS |
+| `restore_mysql.sh --verify-only` & tamper check | Valid archive verified (`.sha256 OK`, decrypted + `gzip -t`); appended byte rejected | PASS |
+| Temp artifacts cleanup | Removed `/tmp/agentforge-age-test.*` and `agentforge-{api,web}:prod-test` tags | PASS |
+| Full container HTTP startup, scratch DB restore & `amd64` / `@sha256:` pinning | Deferred to pre-rollout VPS gate | NOT RUN |
+| `make release-check`, `secret-check`, ED25519 & CI (`PR #23`) | Pending PR creation | NOT RUN |
