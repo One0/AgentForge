@@ -29,24 +29,42 @@ Built as a modular monolith with fail-closed egress policies, outbound secret sc
 
 ## Preview
 
+| Active Routes | Alembic Migrations | Backend Tests (Branch Cov.) | Frontend Tests | Supply Chain |
+| :---: | :---: | :---: | :---: | :---: |
+| **`6`** (`/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login`) | **`4`** (`0001`–`0004`, MySQL `8.4`) | **`112` unit (`93.07%`) + `5` MySQL (`78.58%`)** | **`43` (`17` Vitest suites)** | **ED25519 + `gitleaks` + SHA-pinned CI** |
+
 ### Command Center (`/`) — Adaptive Dark & Light (`DESIGN V2`)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/command-center-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/command-center-light.png" />
-  <img alt="AgentForge Command Center showing 5-node Demo pipeline, Approval Gate Inspector, and live diagnostics" src="docs/assets/command-center-dark.png" width="100%" />
+  <img alt="AgentForge Command Center showing 5-node Demo pipeline, LiveWorkflowsPanel, Approval Gate Inspector, and live diagnostics" src="docs/assets/command-center-dark.png" width="100%" />
 </picture>
 
-| Model Gateway (`/models`) | Agent Studio (`/agents`) |
+### Core `v0.2.0` Workspaces
+
+| Model Gateway (`/models`) — Budgets & Routing | Workflow Studio (`/workflows`) — DAG & Approvals |
 | :---: | :---: |
-| ![Model Gateway (`/models`)](docs/assets/model-gateway-dark.png) | ![Agent Studio (`/agents`)](docs/assets/agent-studio-dark.png) |
+| ![Model Gateway showing live Daily Cloud Budget card, provider list, and DEMO OUTPUT telemetry](docs/assets/model-gateway-dark.png) | ![Workflow Studio showing DAG templates, run controls, and Approvals History](docs/assets/workflow-studio-dark.png) |
+
+| Agent Studio (`/agents`) — Least-Privilege Scopes | Audit Explorer (`/audit`) — Redacted Observability |
+| :---: | :---: |
+| ![Agent Studio showing persistent agents, budgets, and locked shell:exec policy](docs/assets/agent-studio-dark.png) | ![Audit Logs Explorer showing read-only filtered events and redacted payloads](docs/assets/audit-explorer-dark.png) |
 
 <details>
-<summary><strong>Command Palette (<code>⌘K</code>)</strong></summary>
+<summary><strong>More views: <code>/login</code> RBAC Session &amp; Command Palette (<code>⌘K</code>)</strong></summary>
 
-![AgentForge Command Palette](docs/assets/command-palette-dark.png)
+#### Access & RBAC Session (`/login`)
+
+![AgentForge Sign In and RBAC session status page](docs/assets/login-session-dark.png)
+
+#### Command Palette (`⌘K`)
+
+![AgentForge Command Palette indexing all 6 active routes](docs/assets/command-palette-dark.png)
 
 </details>
+
+> **Try the local-first stack in ~2 minutes:** follow the [Quickstart](#quickstart) below — zero paid API keys required (`DemoAdapter` + Docker MySQL `8.4`). Fresh screenshots are generated reproducibly with `scripts/capture_screenshots.py`.
 
 ---
 

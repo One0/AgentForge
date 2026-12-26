@@ -245,13 +245,28 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | GitHub Actions CI (`PR #23`, `28bfeba`) | Run `51938687966` (`Backend` `20s`, `Frontend` `38s`, `MySQL 8.4` `48s`) | PASS |
 | PR #23 merged into `main` | Merge commit `5808284` (`9 files changed, 57 insertions(+), 36 deletions(-)`) | PASS |
 | Full container HTTP startup, scratch DB restore & `amd64` / `@sha256:` pinning | Deferred to pre-rollout VPS gate | NOT RUN |
-| `main` push CI (`5808284`) | Pending check in Mission 023 Step 2 | NOT RUN |
+| `main` push CI (`5808284`) | Run `51939374541` (`58s`) | PASS |
 
 ## Mission 023 — Release `v0.2.0` Prep, Browser Walkthrough & Signed Tag (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (manifests, `CHANGELOG.md`, `README.md`, `uv.lock`, version strings) | Pending Step 2 | NOT RUN |
-| Version bump `0.1.0` -> `0.2.0`, `CHANGELOG.md`, `README.md` & UI sync | Pending implementation | NOT RUN |
-| `make api-test-mysql`, `make compose-prod-validate` & `make release-check` | Pending implementation | NOT RUN |
-| Manual browser walkthrough (`/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login`) | Pending owner verification | NOT RUN |
-| PR #24 merge, ED25519-signed tag `v0.2.0` & GitHub Release | Pending PR #24 | NOT RUN |
+| Version bump `0.1.0` -> `0.2.0`, `uv.lock`, `CHANGELOG.md`, `README.md` & UI | `13 files changed, 165 insertions(+), 114 deletions(-)` (`64f03c4`); historical `v0.1.0` kept in `permissions.py` and `agent-studio.tsx` | PASS |
+| `make api-test-mysql` (MySQL `8.4`) | `5 passed, 112 deselected, 1 warning in 0.97s`; `78.58%` (`TOTAL: 79%`, threshold `75%`) | PASS |
+| `make compose-prod-validate` | `compose.prod.yaml` valid and port-isolated (`caddy` only: `80/tcp`, `443/tcp`, `443/udp`); `bash -n` OK | PASS |
+| Full local `make release-check` | `VERSION_CHECK: PASS (0.2.0 across 4 manifests)`, `DOCS_CHECK` (`25` `.md`, `7` assets, `0` issues), `uv lock` (`42`, `5ms`), `pnpm peers`, `audit --prod` clean; `api-check` (`Ruff` `87`, `mypy` `82`, `112 passed`, `93.07%`, `auth/cli.py` `92%`); `web-check` (`Vitest` `17/17` / `43/43`, `next build` `16.5.3` Turbopack `452ms`, `8/8` routes) | PASS |
+| Manual browser walkthrough (6 routes) | Owner-verified `/`, `/models`, `/agents`, `/workflows`, `/audit`, and `/login` (`v0.2.0`, `Level 17 • 4000 XP`) | PASS |
+| Post-commit `make secret-check` & ED25519 | `61 commits scanned`, `~1.73 MB` in `529ms`, `no leaks found`; `dc02d05`, `64f03c4` signed | PASS |
+| GitHub Actions CI (`PR #24`, `64f03c4` & `main` `4c8d4fb`) | PR run `51942150141` (`Backend` `23s`, `MySQL 8.4` `33s`, `Frontend` `51s`); `main` run `51942561296` (`Frontend` `35s`, `MySQL 8.4` `41s`, `Backend` `22s`) | PASS |
+| PR #24 merged into `main` | Merge commit `4c8d4fb` (`17 files changed, 204 insertions(+), 138 deletions(-)`) | PASS |
+| Signed tag `v0.2.0` & GitHub Release | `git tag -v v0.2.0` (`Good "git" signature` ED25519 on `4c8d4fbd0577a08d0cf398842b37071352b44847`); published `https://github.com/One0/AgentForge/releases/tag/v0.2.0` (`isDraft=false`, `isPrerelease=false`, `targetCommitish=main`) | PASS |
+| GitHub Description & Topics (`One0/AgentForge`) | Updated description and 20 topics | PASS |
+
+## Mission 024 — Agent Studio Showcase Seed, Retina Screenshots & README Refresh (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| `scripts/seed_showcase_agents.py` (`py_compile` & live seed) | `created=5, existing=0, dry_runs=5` (`pr-security-auditor`, `adr-architect`, `release-readiness-gate`, `incident-triage-analyst`, `qa-test-strategist`; `demo=True`, `52-56` tok., `persisted=True`) | PASS |
+| Hero SVG banners updated (`dark` & `light`) | `4` text replacements each (`v0.2.0`, `CLOUD-FIRST`); XML check executed in Mission 024 finalization | PASS |
+| `scripts/capture_screenshots.py --update-readme` | Captured 8 Retina PNGs (`2880x1800`, `322.4-480.4 KiB`) in `14.4s` across all 6 routes, Light mode & `Cmd+K`; updated `README.md` Preview | PASS |
+| `make docs-check` | `25 markdown files, 10 assets, 0 suspicious markers, 0 google-links, 0 broken links, 0 missing assets` | PASS |
+| Visual inspection of `docs/assets/*.png` | Pending owner confirmation before PR #25 merge | NOT RUN |
+| `make release-check`, `secret-check`, ED25519 & CI (`PR #25`) | Pending PR #25 creation | NOT RUN |
