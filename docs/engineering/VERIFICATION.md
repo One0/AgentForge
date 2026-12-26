@@ -265,8 +265,20 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
 | `scripts/seed_showcase_agents.py` (`py_compile` & live seed) | `created=5, existing=0, dry_runs=5` (`pr-security-auditor`, `adr-architect`, `release-readiness-gate`, `incident-triage-analyst`, `qa-test-strategist`; `demo=True`, `52-56` tok., `persisted=True`) | PASS |
-| Hero SVG banners updated (`dark` & `light`) | `4` text replacements each (`v0.2.0`, `CLOUD-FIRST`); XML check executed in Mission 024 finalization | PASS |
+| Hero SVG banners updated (`dark` & `light`) | `4` text replacements each (`v0.2.0`, `CLOUD-FIRST`); XML validated via `xml.etree.ElementTree` | PASS |
 | `scripts/capture_screenshots.py --update-readme` | Captured 8 Retina PNGs (`2880x1800`, `322.4-480.4 KiB`) in `14.4s` across all 6 routes, Light mode & `Cmd+K`; updated `README.md` Preview | PASS |
-| `make docs-check` | `25 markdown files, 10 assets, 0 suspicious markers, 0 google-links, 0 broken links, 0 missing assets` | PASS |
-| Visual inspection of `docs/assets/*.png` | Pending owner confirmation before PR #25 merge | NOT RUN |
-| `make release-check`, `secret-check`, ED25519 & CI (`PR #25`) | Pending PR #25 creation | NOT RUN |
+| Full local `make release-check` (`df3f233`) | `VERSION_CHECK: PASS (0.2.0 across 4 manifests)`, `DOCS_CHECK` (`25` `.md`, `10` assets, `0` issues), `uv lock` (`42`, `4ms`), `pnpm peers`, `audit --prod` clean; `api-check` (`Ruff` `87`, `mypy` `82`, `112 passed`, `93.07%`, `auth/cli.py` `92%`); `web-check` (`Vitest` `17/17` / `43/43`, `2.22s`, `next build` `16.5.3` Turbopack `220ms`, `8/8` routes) | PASS |
+| Post-commit `make secret-check` & ED25519 | `62 commits scanned`, `~1.77 MB` in `518ms`, `no leaks found`; `df3f233` signed | PASS |
+| GitHub Actions CI (`PR #25`, `df3f233` & `main` `f0e33f0`) | PR run `51946009068` (`MySQL 8.4` `36s`, `Backend` `20s`, `Frontend` `48s`); `main` run `51947156310` (`Backend` `16s`, `Frontend` `46s`, `MySQL 8.4` `36s`) | PASS |
+| PR #25 merged into `main` | Merge commit `f0e33f0` (`17 files changed, 772 insertions(+), 85 deletions(-)`); `v0.2.0` tag remains at `4c8d4fb` | PASS |
+| Explicit owner visual sign-off note for `docs/assets/*.png` | PR #25 merged without pasted visual sign-off note | NOT RUN |
+
+## Mission 025 — VPS Pre-Rollout Verification Gate (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`buildx`, live multi-arch `@sha256:` digests, `mysql` source status) | Pending Step 2 | NOT RUN |
+| Base-image `@sha256:` pinning (`Dockerfile`s & `compose.prod.yaml`) | Pending implementation | NOT RUN |
+| `linux/amd64` `docker buildx` build verification | Pending implementation | NOT RUN |
+| Full hardened HTTP container smoke (`api` & `web`) | Pending implementation | NOT RUN |
+| Scratch `age` restore drill into disposable MySQL `8.4` + row-count diff | Pending implementation | NOT RUN |
+| `make compose-prod-validate`, `make release-check`, `secret-check`, ED25519 & CI (`PR #26`) | Pending PR creation | NOT RUN |
