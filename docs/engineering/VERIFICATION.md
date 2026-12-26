@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`9ecf776` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`21bd939` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -216,14 +216,24 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Full local `make release-check` (`9ecf776`) | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `86`, `mypy` `81`, `108 passed, 5 deselected, 1 warning in 2.08s`, `91.76%`); `web-check` (`Vitest` `17/17` / `43/43`, `next build` `16.5.3` Turbopack `169ms`, `8/8` static routes incl. `/workflows`); pre-commit `secret-check` `53 commits` clean | PASS |
 | Live read-only `/workflows` & `/approvals` | `GET /api/v1/workflows` (`command-center-default`, 4 allowed / 5 blocked) and `GET /api/v1/approvals?limit=5` (2 persisted decisions) | PASS |
 | Post-commit `make secret-check` & ED25519 | `54 commits scanned`, `~1.65 MB` in `504ms`, `no leaks found`; `8b6964d`, `9ecf776` signed | PASS |
-| GitHub Actions CI (`PR #21`, `9ecf776`) | Run `51869702906` (`Backend` `19s`, `MySQL 8.4` `50s`, `Frontend` `30s`) | PASS |
-| PR #21 merged into `main` | Merge commit `35649fb` (`9ecf776`: `11 files changed, 1797 insertions(+), 22 deletions(-)` + `8b6964d`; reported already merged) | PASS |
-| `main` push CI (`35649fb`) | Pending check in Mission 021 Step 2 | NOT RUN |
+| GitHub Actions CI (`PR #21`, `9ecf776` & `main` `35649fb`) | Run `51869702906` (`Backend` `19s`, `MySQL 8.4` `50s`, `Frontend` `30s`); `main` push run `51871269558` (`51s`) | PASS |
+| PR #21 merged into `main` | Merge commit `35649fb` (`9ecf776`: `11 files changed, 1797 insertions(+), 22 deletions(-)` + `8b6964d`) | PASS |
 
 ## Mission 021 — VPS Production Blueprint & Hardening (`T-14`) + `auth/cli.py` Tests (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`compose.yaml`, `next.config.ts`, `auth/cli.py`, `THREAT_MODEL.md`, `scripts/`) | Pending Step 2 | NOT RUN |
-| `compose.prod.yaml`, Dockerfiles, TLS proxy config, backup/restore scripts & VPS checklist | Pending implementation | NOT RUN |
-| Unit tests for `modules/auth/cli.py` | Pending implementation | NOT RUN |
-| `docker compose` validation, `bash -n`, `make release-check`, `secret-check`, ED25519 & CI (`PR #22`) | Pending PR creation | NOT RUN |
+| Ignore rules & template tracking (`21bd939`) | `.gitignore` allows `!deploy/vps/.env.prod.example`; `deploy/vps/.env.prod` stays ignored (`.gitignore:3:.env.*`); placeholders verified | PASS |
+| `make compose-prod-validate` | `compose.prod.yaml` valid and port-isolated (`caddy` only: `80/tcp`, `443/tcp`, `443/udp`); `bash -n` OK on backup/restore scripts | PASS |
+| `backup_mysql.sh` / `restore_mysql.sh` `--help` | Both passed (`--dry-run` placeholder `AGE_RECIPIENT` check skipped pending `age` install in Mission 022) | PASS |
+| Full local `make release-check` | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`25` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `87`, `mypy` `82`, `112 passed, 5 deselected, 1 warning in 2.00s`, `93.07%`; `auth/cli.py` `92%`); `web-check` (`Vitest` `17/17` / `43/43`, `next build` `16.5.3` Turbopack `210ms`, `output: "standalone"`, `8/8` routes) | PASS |
+| Post-commit `make secret-check` & ED25519 | `57 commits scanned`, `~1.69 MB` in `537ms`, `no leaks found`; `951995f`, `f483555`, `21bd939` signed | PASS |
+| GitHub Actions CI (`PR #22`, `21bd939`) | Run `51936480853` (`Backend` `20s`, `Frontend` `44s`, `MySQL 8.4` `49s`) | PASS |
+| PR #22 merged into `main` | Merge commit `b8d47cc` (`22 files changed, 995 insertions(+), 28 deletions(-)`) | PASS |
+| `main` push CI (`b8d47cc`) | Pending check in Mission 022 Step 2 | NOT RUN |
+
+## Mission 022 — Local Docker Build & Encrypted Backup (`age`) Verification (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Local `docker build` (`apps/api/Dockerfile`, `apps/web/Dockerfile`) & `read_only` UID `10001` smoke | Pending Step 2 | NOT RUN |
+| `age` install + `backup_mysql.sh` / `restore_mysql.sh` fail-closed, round-trip & tamper tests | Pending Step 2 | NOT RUN |
+| Fixes (if any), `make release-check`, `secret-check`, ED25519 & CI (`PR #23`) | Pending Step 2 results | NOT RUN |

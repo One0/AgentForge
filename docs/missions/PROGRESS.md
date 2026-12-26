@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
 - **Developer Level:** Level 16 (Workflow Orchestrator)
-- **Verified XP:** `3600 XP`
+- **Verified XP:** `3850 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
 - **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `feature/vps-hardening-cli-tests` (base `main` @ `35649fb`)
-- **Active Pull Request:** None (PR #22 planned for Mission 021)
-- **Current Quality Gate:** Mission 021 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Deliver production `compose.prod.yaml` (private network, no exposed DB/API ports), TLS reverse proxy blueprint, encrypted MySQL `8.4` backup/restore scripts, VPS hardening checklist (`T-14`), and unit tests for `modules/auth/cli.py`.
+- **Active Branch:** `feature/docker-and-age-backup-verify` (base `main` @ `b8d47cc`)
+- **Active Pull Request:** None (PR #23 planned for Mission 022)
+- **Current Quality Gate:** Mission 022 (`NOT RUN` — local `docker build` & `age` test pending)
+- **Next Objective:** Verify both production Docker images locally (`docker build` + `read_only` non-root smoke checks) and test `scripts/backup_mysql.sh` / `scripts/restore_mysql.sh` with `age` installed (fail-closed validation, live round-trip backup, integrity verify, tamper detection).
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -25,7 +25,8 @@
 | 018 | Auth/RBAC & Hardened Sessions (`PR #19`, `8e05adc`) | 300 XP | PASS | 300 XP |
 | 019 | Model Gateway Budget & Routing UI (`PR #20`, `ef58231`) | 200 XP | PASS | 200 XP |
 | 020 | Workflow Studio (`/workflows`, `PR #21`, `35649fb`) | 225 XP | PASS | 225 XP |
-| 021 | VPS Production Blueprint & Hardening (`T-14`) + `auth/cli.py` Tests | 250 XP | IN PROGRESS | 0 XP |
+| 021 | VPS Production Blueprint & Hardening (`T-14`) + `auth/cli.py` Tests (`PR #22`, `b8d47cc`) | 250 XP | PASS | 250 XP |
+| 022 | Local Docker Build & Encrypted Backup (`age`) Verification | 150 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -47,3 +48,4 @@
 - *Access Control Guardian* (Mission 018 `PASS`, `8e05adc`, Alembic `0004` + RBAC cookie sessions + rate limiting).
 - *Telemetry Operator* (Mission 019 `PASS`, `ef58231`, live `/models` budget card + fallback chain UI).
 - *Workflow Orchestrator* (Mission 020 `PASS`, `35649fb`, `/workflows` DAG CRUD + approvals history).
+- *Fortress Blueprint Architect* (Mission 021 `PASS`, `b8d47cc`, `compose.prod.yaml`, Caddy, `age` scripts & `auth/cli.py` `92%`).
