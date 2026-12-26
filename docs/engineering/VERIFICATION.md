@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`a85ae64` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`919683e` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -198,13 +198,22 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `AUTH_SMOKE 01–07` & cleanup | `ALL_AUTH_SMOKE_CHECKS: PASS`; `CLEANED_SMOKE_AUDIT_ROWS: 1` | PASS |
 | Full post-fix `make release-check` | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `86`, `mypy` `81`, `108 passed`, `91.76%`; `auth/cli.py` `0%` noted); `web-check` (`Vitest` `16/16` / `36/36`, `next build` `16.5.3` Turbopack `654ms`); pre-commit `secret-check` `49 commits` clean | PASS |
 | Post-commit `make secret-check` & ED25519 | `50 commits scanned`, `~1.54 MB` in `492ms`, `no leaks found`; `dbbccc4`, `a85ae64` signed | PASS |
-| GitHub Actions CI (`PR #19`, `a85ae64`) | `Backend` `17s`, `Frontend` `48s`, `MySQL 8.4` `40s` | PASS |
+| GitHub Actions CI (`PR #19`, `a85ae64` & `main` `8e05adc`) | PR: `Backend` `17s`, `Frontend` `48s`, `MySQL 8.4` `40s`; `main` push run `51865322811` (`51s`) | PASS |
 | PR #19 merged into `main` | Merge commit `8e05adc` (`39 files changed, 3283 insertions(+), 43 deletions(-)`) | PASS |
-| `main` push CI (`8e05adc`) | Pending check in Mission 019 Step 2 | NOT RUN |
 
 ## Mission 019 — Model Gateway Budget & Routing UI (`/models`) (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`models-client.ts`, `model-gateway.tsx`, tests, `providers/schemas.py`) | Pending Step 2 | NOT RUN |
-| Live budget card, fallback selector & cost/routing telemetry UI | Pending implementation | NOT RUN |
-| `make release-check`, `secret-check`, ED25519 & CI (`PR #20`) | Pending PR creation | NOT RUN |
+| Full local `make release-check` | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`24` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `86`, `mypy` `81`, `108 passed`, `91.76%`); `web-check` (`Vitest` `16/16` / `39/39`, `next build` `16.5.3` Turbopack `475ms`); pre-commit `secret-check` `51 commits` clean | PASS |
+| Live `GET /api/v1/models/budget-status` | `persistent: true`, `source: "mysql_audit_logs"`, `date_utc: "2026-12-25"`, `tokens_used: 0 / 200000`, `estimated_cost_usd: 0.0 / 2.0`, `cloud_fallback_providers: []` | PASS |
+| Post-commit `make secret-check` & ED25519 | `52 commits scanned`, `~1.58 MB` in `501ms`, `no leaks found`; `6034a61`, `919683e` signed | PASS |
+| GitHub Actions CI (`PR #20`, `919683e`) | Run `51866469980` (`Backend` `18s`, `MySQL 8.4` `1m6s`, `Frontend` `44s`) | PASS |
+| PR #20 merged into `main` | Merge commit `ef58231` (`12 files changed, 784 insertions(+), 94 deletions(-)`) | PASS |
+| `main` push CI (`ef58231`) | Pending check in Mission 020 Step 2 | NOT RUN |
+
+## Mission 020 — Workflow Studio (`/workflows`) (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (`workflows/schemas.py`, `policy.py`, `workflows-client.ts`, widgets) | Pending Step 2 | NOT RUN |
+| `/workflows` route, `navigation.ts`, DAG CRUD, runs & approvals history UI | Pending implementation | NOT RUN |
+| `make release-check`, `secret-check`, ED25519 & CI (`PR #21`) | Pending PR creation | NOT RUN |

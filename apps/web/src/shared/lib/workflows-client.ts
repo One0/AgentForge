@@ -1,5 +1,16 @@
 import { z } from "zod";
 
+export const RiskLevelSchema = z.enum(["low", "medium", "high", "critical"]);
+export const ApprovalStatusSchema = z.enum(["pending", "approved", "rejected", "expired"]);
+export const WorkflowRunStatusSchema = z.enum([
+  "pending",
+  "running",
+  "paused",
+  "succeeded",
+  "failed",
+  "cancelled",
+]);
+
 export const WorkflowNodeSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -7,7 +18,7 @@ export const WorkflowNodeSchema = z.object({
   summary: z.string(),
   node_type: z.enum(["agent_step", "approval_gate"]),
   action_type: z.string().nullable().optional(),
-  risk_level: z.enum(["low", "medium", "high", "critical"]).nullable().optional(),
+  risk_level: RiskLevelSchema.nullable().optional(),
   simulated_model: z.string().optional(),
   guardrails: z.array(z.string()).optional(),
   artifact_preview: z.string().optional(),
@@ -34,16 +45,27 @@ export const WorkflowListResponseSchema = z.object({
   correlation_id: z.string(),
 });
 
+export const WorkflowDeleteResponseSchema = z.object({
+  deleted: z.boolean(),
+  slug: z.string(),
+  correlation_id: z.string(),
+});
+
 export const ApprovalSchema = z.object({
   id: z.string(),
   workflow_run_id: z.string(),
   action_type: z.string(),
-  risk_level: z.enum(["low", "medium", "high", "critical"]),
-  status: z.enum(["pending", "approved", "rejected", "expired"]),
+  risk_level: RiskLevelSchema,
+  status: ApprovalStatusSchema,
   decided_by: z.string().nullable(),
   decision_note: z.string().nullable(),
   created_at: z.string(),
   decided_at: z.string().nullable(),
+});
+
+export const ApprovalListResponseSchema = z.object({
+  approvals: z.array(ApprovalSchema),
+  correlation_id: z.string(),
 });
 
 export const AuditEventSummarySchema = z.object({
@@ -64,7 +86,7 @@ export const WorkflowRunSchema = z.object({
   workflow_id: z.string(),
   workflow_slug: z.string(),
   idempotency_key: z.string(),
-  status: z.enum(["pending", "running", "paused", "succeeded", "failed", "cancelled"]),
+  status: WorkflowRunStatusSchema,
   checkpoint_json: z.record(z.string(), z.unknown()),
   started_at: z.string(),
   finished_at: z.string().nullable(),
@@ -91,15 +113,45 @@ export const ApprovalDecisionResponseSchema = z.object({
   correlation_id: z.string(),
 });
 
+export type RiskLevel = z.infer<typeof RiskLevelSchema>;
+export type ApprovalStatus = z.infer<typeof ApprovalStatusSchema>;
+export type WorkflowRunStatus = z.infer<typeof WorkflowRunStatusSchema>;
 export type WorkflowItem = z.infer<typeof WorkflowSchema>;
 export type WorkflowRunItem = z.infer<typeof WorkflowRunSchema>;
 export type WorkflowRunDetail = z.infer<typeof WorkflowRunDetailSchema>;
 export type ApprovalItem = z.infer<typeof ApprovalSchema>;
 export type AuditEventSummary = z.infer<typeof AuditEventSummarySchema>;
 
+export interface WorkflowNodePayload {
+  id: string;
+  title: string;
+  role: string;
+  summary: string;
+  node_type: "agent_step" | "approval_gate";
+  action_type?: string | null;
+  risk_level?: RiskLevel | null;
+  simulated_model?: string;
+  guardrails?: string[];
+  artifact_preview?: string;
+}
+
+export interface WorkflowCreatePayload {
+  slug: string;
+  name: string;
+  graph: {
+    nodes: WorkflowNodePayload[];
+    edges: Array<{ source: string; target: string }>;
+  };
+}
+
+export interface ApprovalFilterParams {
+  status?: ApprovalStatus;
+  limit?: number;
+}
+
 export const DEFAULT_WORKFLOW_SLUG = "command-center-default";
 
-export const DEFAULT_WORKFLOW_PAYLOAD = {
+export const DEFAULT_WORKFLOW_PAYLOAD: WorkflowCreatePayload = {
   slug: DEFAULT_WORKFLOW_SLUG,
   name: "Command Center Review Pipeline",
   graph: {
@@ -109,7 +161,7 @@ export const DEFAULT_WORKFLOW_PAYLOAD = {
         title: "Planner",
         role: "Scope & Acceptance Criteria",
         summary: "Breaks down a request into scoped tasks with rollback criteria.",
-        node_type: "agent_step" as const,
+        node_type: "agent_step",
         simulated_model: "demo/deterministic-v1",
       },
       {
@@ -117,7 +169,7 @@ export const DEFAULT_WORKFLOW_PAYLOAD = {
         title: "Architect",
         role: "Boundaries & ADR Check",
         summary: "Validates modular monolith boundaries and egress rules.",
-        node_type: "agent_step" as const,
+        node_type: "agent_step",
         simulated_model: "demo/deterministic-v1",
       },
       {
@@ -125,7 +177,7 @@ export const DEFAULT_WORKFLOW_PAYLOAD = {
         title: "Coder",
         role: "Proposed Patch (Simulated)",
         summary: "Prepares a scoped draft summary without touching disk or Git.",
-        node_type: "agent_step" as const,
+        node_type: "agent_step",
         simulated_model: "demo/deterministic-v1",
       },
       {
@@ -133,7 +185,7 @@ export const DEFAULT_WORKFLOW_PAYLOAD = {
         title: "Security & QA",
         role: "Policy & Gate Check",
         summary: "Confirms least-privilege scopes before pausing for owner sign-off.",
-        node_type: "agent_step" as const,
+        node_type: "agent_step",
         simulated_model: "demo/deterministic-v1",
       },
       {
@@ -141,9 +193,9 @@ export const DEFAULT_WORKFLOW_PAYLOAD = {
         title: "Approval Gate",
         role: "Human-in-the-Loop Decision",
         summary: "Persists owner approval or rejection atomically in MySQL 8.4.",
-        node_type: "approval_gate" as const,
+        node_type: "approval_gate",
         action_type: "patch:draft_review",
-        risk_level: "low" as const,
+        risk_level: "low",
         simulated_model: "human/owner-gate",
       },
     ],
@@ -230,12 +282,20 @@ export async function fetchWorkflows(apiBaseUrl: string, signal?: AbortSignal) {
 
 export async function createWorkflow(
   apiBaseUrl: string,
-  payload: typeof DEFAULT_WORKFLOW_PAYLOAD,
+  payload: WorkflowCreatePayload,
 ) {
   return requestJson(`${apiBaseUrl}/api/v1/workflows`, WorkflowSchema, {
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+export async function deleteWorkflow(apiBaseUrl: string, slug: string) {
+  return requestJson(
+    `${apiBaseUrl}/api/v1/workflows/${encodeURIComponent(slug)}`,
+    WorkflowDeleteResponseSchema,
+    { method: "DELETE" },
+  );
 }
 
 export async function fetchWorkflowRuns(
@@ -286,11 +346,32 @@ export async function cancelWorkflowRun(apiBaseUrl: string, runId: string) {
   );
 }
 
+export async function fetchApprovals(
+  apiBaseUrl: string,
+  params: ApprovalFilterParams = {},
+  signal?: AbortSignal,
+) {
+  const search = new URLSearchParams();
+  if (params.status) {
+    search.set("status", params.status);
+  }
+  if (typeof params.limit === "number") {
+    search.set("limit", String(params.limit));
+  }
+  const query = search.toString();
+  return requestJson(
+    `${apiBaseUrl}/api/v1/approvals${query ? `?${query}` : ""}`,
+    ApprovalListResponseSchema,
+    { signal },
+  );
+}
+
 export async function decideApproval(
   apiBaseUrl: string,
   approvalId: string,
   decision: "approved" | "rejected",
   note?: string,
+  decidedBy = "owner",
 ) {
   return requestJson(
     `${apiBaseUrl}/api/v1/approvals/${encodeURIComponent(approvalId)}/decide`,
@@ -299,7 +380,7 @@ export async function decideApproval(
       method: "POST",
       body: JSON.stringify({
         decision,
-        decided_by: "owner",
+        decided_by: decidedBy,
         ...(note && note.trim() ? { note: note.trim() } : {}),
       }),
     },

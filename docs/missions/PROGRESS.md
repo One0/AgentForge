@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
 - **Developer Level:** Level 15 (Access Control Guardian)
-- **Verified XP:** `3175 XP`
+- **Verified XP:** `3375 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
 - **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `feature/models-budget-routing-ui` (base `main` @ `8e05adc`)
-- **Active Pull Request:** None (PR #20 planned for Mission 019)
-- **Current Quality Gate:** Mission 019 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Upgrade `/models` with a live daily cloud budget card (`GET /api/v1/models/budget-status`), explicit cloud fallback chain selection and per-request cost cap in generation form, and cost/routing telemetry display in generation results.
+- **Active Branch:** `feature/workflow-studio` (base `main` @ `ef58231`)
+- **Active Pull Request:** None (PR #21 planned for Mission 020)
+- **Current Quality Gate:** Mission 020 (`NOT RUN` — pre-flight pending)
+- **Next Objective:** Activate `/workflows` in `navigation.ts` and build the full Workflow Studio page for creating, viewing, and deleting DAG templates, running/cancelling workflow runs, and filtering/deciding the full `approvals` history.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -23,7 +23,8 @@
 | 016 | Cloud-First Gateway Execution (`PR #17`, `5b7fa7c`) | 250 XP | PASS | 250 XP |
 | 017 | Cloud Spend/Token Budgets & Model Routing (`PR #18`, `f469cac`) | 250 XP | PASS | 250 XP |
 | 018 | Auth/RBAC & Hardened Sessions (`PR #19`, `8e05adc`) | 300 XP | PASS | 300 XP |
-| 019 | Model Gateway Budget & Routing UI (`/models`) | 200 XP | IN PROGRESS | 0 XP |
+| 019 | Model Gateway Budget & Routing UI (`PR #20`, `ef58231`) | 200 XP | PASS | 200 XP |
+| 020 | Workflow Studio (`/workflows`) | 225 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -43,3 +44,4 @@
 - *Cloud Gateway Engineer* (Mission 016 `PASS`, `5b7fa7c`, Anthropic/Gemini adapters + wired outbound guard).
 - *Budget & Routing Strategist* (Mission 017 `PASS`, `f469cac`, fail-closed daily budgets + fallback routing).
 - *Access Control Guardian* (Mission 018 `PASS`, `8e05adc`, Alembic `0004` + RBAC cookie sessions + rate limiting).
+- *Telemetry Operator* (Mission 019 `PASS`, `ef58231`, live `/models` budget card + fallback chain UI).
