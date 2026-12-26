@@ -10,6 +10,7 @@ from agentforge_api.modules.agents import models as agent_models  # noqa: F401
 from agentforge_api.modules.audit import models as audit_models  # noqa: F401
 from agentforge_api.modules.auth import models as auth_models  # noqa: F401
 from agentforge_api.modules.providers import models as provider_models  # noqa: F401
+from agentforge_api.modules.teams import models as team_models  # noqa: F401
 from agentforge_api.modules.workflows import models as workflow_models  # noqa: F401
 
 config = context.config
