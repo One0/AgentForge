@@ -79,8 +79,7 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Workflow Studio",
     href: "/workflows",
     section: "Orchestration",
-    versionTag: "v0.2",
-    status: "planned",
+    status: "active",
     icon: Workflow,
   },
   {

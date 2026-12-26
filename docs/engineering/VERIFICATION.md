@@ -12,7 +12,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Node.js / pnpm | `v24.22.1` / `12.25.1` | PASS |
 | `uv` | `0.13.14` | PASS |
 | Newer Python builds | `3.14.10`, `3.14.7`, `3.13.18` detected | PASS |
-| MySQL formulas | `mysql 261000_1` note: `mysql 26.10.0_1` & `mysql@8.4 8.4.13_1` installed; `/opt/homebrew/var/mysql` holds `261000` (`acore_*`) | PASS |
+| MySQL formulas | `mysql 26.10.0_1` & `mysql@8.4 8.4.13_1` installed; `/opt/homebrew/var/mysql` holds `261000` (`acore_*`) | PASS |
 | Docker | `29.8.2` | PASS |
 | LM Studio (`:1234`) | Local server was not running during audit | NOT RUN |
 

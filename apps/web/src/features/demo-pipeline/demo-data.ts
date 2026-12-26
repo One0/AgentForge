@@ -154,5 +154,6 @@ export const ROADMAP_SNAPSHOT: ReadonlyArray<MilestoneItem> = [
   { id: "016", label: "Cloud Gateway Trio", status: "done" },
   { id: "017", label: "Cloud Budgets & Routing", status: "done" },
   { id: "018", label: "Auth/RBAC & Sessions", status: "done" },
-  { id: "019", label: "Gateway Budget UI", status: "active" },
+  { id: "019", label: "Gateway Budget UI", status: "done" },
+  { id: "020", label: "Workflow Studio", status: "active" },
 ];
