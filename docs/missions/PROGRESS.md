@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
-- **Developer Level:** Level 16 (Workflow Orchestrator)
-- **Verified XP:** `3850 XP`
+- **Developer Level:** Level 17 (Release Sentinel)
+- **Verified XP:** `4000 XP`
 - **Latest Release:** `v0.1.0 — Genesis` (`c28ffe8`, signed tag)
-- **Current Version:** `v0.2.0-dev`
-- **Active Branch:** `feature/docker-and-age-backup-verify` (base `main` @ `b8d47cc`)
-- **Active Pull Request:** None (PR #23 planned for Mission 022)
-- **Current Quality Gate:** Mission 022 (`NOT RUN` — local `docker build` & `age` test pending)
-- **Next Objective:** Verify both production Docker images locally (`docker build` + `read_only` non-root smoke checks) and test `scripts/backup_mysql.sh` / `scripts/restore_mysql.sh` with `age` installed (fail-closed validation, live round-trip backup, integrity verify, tamper detection).
+- **Current Version:** `v0.2.0` (release prep in progress)
+- **Active Branch:** `chore/release-v020` (base `main` @ `5808284`)
+- **Active Pull Request:** None (PR #24 planned for Mission 023)
+- **Current Quality Gate:** Mission 023 (`NOT RUN` — pre-flight pending)
+- **Next Objective:** Bump version to `0.2.0` across all 4 manifests and `uv.lock`, update `CHANGELOG.md` and `README.md`, run `make api-test-mysql`, `make compose-prod-validate`, `make release-check`, complete manual browser walkthrough across all 6 routes, merge PR #24, and publish ED25519-signed tag/release `v0.2.0`.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -26,7 +26,8 @@
 | 019 | Model Gateway Budget & Routing UI (`PR #20`, `ef58231`) | 200 XP | PASS | 200 XP |
 | 020 | Workflow Studio (`/workflows`, `PR #21`, `35649fb`) | 225 XP | PASS | 225 XP |
 | 021 | VPS Production Blueprint & Hardening (`T-14`) + `auth/cli.py` Tests (`PR #22`, `b8d47cc`) | 250 XP | PASS | 250 XP |
-| 022 | Local Docker Build & Encrypted Backup (`age`) Verification | 150 XP | IN PROGRESS | 0 XP |
+| 022 | Local Docker Build & Encrypted Backup (`age`) Verification (`PR #23`, `5808284`) | 150 XP | PASS | 150 XP |
+| 023 | Release `v0.2.0` Prep, Browser Walkthrough & Signed Tag | 250 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (Mission 002 `PASS`).
@@ -49,3 +50,4 @@
 - *Telemetry Operator* (Mission 019 `PASS`, `ef58231`, live `/models` budget card + fallback chain UI).
 - *Workflow Orchestrator* (Mission 020 `PASS`, `35649fb`, `/workflows` DAG CRUD + approvals history).
 - *Fortress Blueprint Architect* (Mission 021 `PASS`, `b8d47cc`, `compose.prod.yaml`, Caddy, `age` scripts & `auth/cli.py` `92%`).
+- *Release Sentinel* (Mission 022 `PASS`, `5808284`, verified hardened Docker builds + `age v1.4.0` encrypted backup).

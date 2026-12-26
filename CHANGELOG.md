@@ -5,6 +5,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
+### Added
+- **MySQL 8.4 Integration Tests & Release Automation:** Added `mysql_integration` test suite (`make api-test-mysql` with >= 75% branch coverage gate) and stdlib `scripts/verify_release.py` (`make release-check`, `make docs-check`).
+- **Workflows & Persistent Approval Gates (`0003_workflows_and_approvals`):** Added `workflows`, `workflow_runs`, and `approvals` tables, Kahn DAG validation, least-privilege workflow action allowlists, atomic `SELECT ... FOR UPDATE` approval decisions, PyMySQL `3819` handling, `LiveWorkflowsPanel` on `/`, and full **Workflow Studio** (`/workflows`) with DAG CRUD, run start/cancel, checkpoint/audit traces, and filterable approvals history.
+- **Audit Logs Explorer (`/audit`):** Added strictly read-only `GET /api/v1/audit-logs` with filters, pagination, facets, and read-time redaction, plus an XSS-tested `/audit` UI.
+- **Cloud-First AI Trio (`ADR-0007`):** Added `AnthropicCloudAdapter` (`x-api-key`) and `GeminiCloudAdapter` (`x-goog-api-key`, validated model IDs) alongside `OpenAICloudAdapter`, `DemoAdapter`, and `LMStudioAdapter`.
+- **Cloud Spend Budgets & Routing (`T-11`):** Added fail-closed daily UTC token/USD budgets (`200000` tokens / `$2.00` approximate reference rates backed by `audit_logs`), `GET /api/v1/models/budget-status`, transient-only fallback routing (disabled by default), and live `/models` budget card, fallback selector, per-request USD cap, and cost/routing telemetry.
+- **Auth/RBAC & Hardened Sessions (`T-02`, `0004_auth_users_and_sessions`):** Added `users`, `auth_sessions`, and `auth_login_attempts`, stdlib `scrypt` password hashing, opaque SHA-256 `HttpOnly` cookie sessions (`Secure` in `cloud` + `production`), Origin/Referer CSRF validation, persistent throttling/lockout (`429`), centralized RBAC (`viewer` < `operator` < `admin`), `bootstrap-admin` CLI with unit tests (`92%` coverage), `/login` UI, `SessionStatusBadge`, and `credentials: "include"` on `/api/v1/*`.
+- **VPS Production Blueprint (`T-14`):** Added `.dockerignore`, multi-stage non-root (UID `10001`) Dockerfiles (`apps/api/Dockerfile`, `apps/web/Dockerfile` with Next.js `output: "standalone"`), isolated `compose.prod.yaml` (`db_net`, `edge_net`, `egress_net`, Caddy-only `80`/`443`), `deploy/vps/Caddyfile`, tracked `deploy/vps/.env.prod.example` (`.env.prod` remains ignored), `age`-encrypted MySQL backup/restore scripts (`scripts/backup_mysql.sh`, `scripts/restore_mysql.sh`), `docs/deployment/VPS_HARDENING_CHECKLIST.md`, `make auth-bootstrap`, and `make compose-prod-validate`.
+- **README & Visual Assets:** Added adaptive dark/light SVG hero banners and 5 Retina workspace screenshots under `docs/assets/`.
+
+### Changed
+- Adopted `ADR-0007` (Cloud-First, Local-Capable AI & self-managed VPS hosting), superseding `ADR-0005` and amending `ADR-0006`; runtime defaults remain `AGENTFORGE_DEPLOYMENT_PROFILE=local`, `AGENTFORGE_ALLOW_CLOUD_EGRESS=false`, `AGENTFORGE_OUTBOUND_SECRET_GUARD=true`, and `AGENTFORGE_AUTH_REQUIRED_IN_LOCAL=false`.
+- Updated `apps/web/next.config.ts` with `output: "standalone"` and origin-scoped production `connect-src` CSP (preserving loopback origins in dev/default builds).
+- Enabled `allow_credentials=True` on CORS (wildcard `*` remains forbidden) to support cookie-based sessions across web and API.
+- Bumped version across all 4 manifests and `apps/api/uv.lock` from `0.1.0` to `0.2.0`.
+
+### Security
+- Wired `providers/outbound_guard.py` into cloud `generate()` and agent `dry-run` paths to block high-confidence secrets (`400 outbound_secret_detected`, rule-name-only logging).
+- Verified local hardened `docker build` + runtime smoke (`--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`, `uid=10001`, no `.env` baked in) for both `api` and `web` images (`arm64/linux`), and verified `age v1.4.0` encrypted backup fail-closed checks, live MySQL `8.4` dump, `--verify-only`, and tamper rejection.
+- Pre-rollout VPS gates remain documented in `docs/deployment/VPS_HARDENING_CHECKLIST.md`: `amd64` image build/buildx, `@sha256:` base-image digest pinning, full HTTP container startup smoke, live OS hardening, off-site backups, and scratch DB restore drill.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

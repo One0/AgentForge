@@ -22,7 +22,7 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `user.name` / `user.email` | Local repo set to company author; GitHub `noreply` email configured | PASS |
 | `gpg.format` / `commit.gpgsign` | `ssh` / `true` | PASS |
 | `user.signingkey` | `~/.ssh/id_ed25519_github_signing.pub` | PASS |
-| Signed commits & tags | ED25519 verified across `79d4516`..`21bd939` and tag `v0.1.0` | PASS |
+| Signed commits & tags | ED25519 verified across `79d4516`..`28bfeba` and tag `v0.1.0` | PASS |
 
 ## Mission 003 — Repository Foundation & Public Launch (2026-12-24)
 | Check | Evidence / Notes | Status |
@@ -227,9 +227,8 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | `backup_mysql.sh` / `restore_mysql.sh` `--help` | Both passed (`--dry-run` placeholder `AGE_RECIPIENT` check skipped pending `age` install in Mission 022) | PASS |
 | Full local `make release-check` | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`25` `.md`, `7` assets, `0` issues), `uv lock` (`42`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `87`, `mypy` `82`, `112 passed, 5 deselected, 1 warning in 2.00s`, `93.07%`; `auth/cli.py` `92%`); `web-check` (`Vitest` `17/17` / `43/43`, `next build` `16.5.3` Turbopack `210ms`, `output: "standalone"`, `8/8` routes) | PASS |
 | Post-commit `make secret-check` & ED25519 | `57 commits scanned`, `~1.69 MB` in `537ms`, `no leaks found`; `951995f`, `f483555`, `21bd939` signed | PASS |
-| GitHub Actions CI (`PR #22`, `21bd939`) | Run `51936480853` (`Backend` `20s`, `Frontend` `44s`, `MySQL 8.4` `49s`) | PASS |
+| GitHub Actions CI (`PR #22`, `21bd939` & `main` `b8d47cc`) | Run `51936480853` (`Backend` `20s`, `Frontend` `44s`, `MySQL 8.4` `49s`); `main` push run `51936895594` (`58s`) | PASS |
 | PR #22 merged into `main` | Merge commit `b8d47cc` (`22 files changed, 995 insertions(+), 28 deletions(-)`) | PASS |
-| `main` push CI (`b8d47cc`) | Run `51936895594` (`58s`) | PASS |
 
 ## Mission 022 — Local Docker Build & Encrypted Backup (`age`) Verification (2026-12-26)
 | Check | Evidence / Notes | Status |
@@ -241,5 +240,18 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Live encrypted backup (`agentforge-mysql`, `compose.yaml`) | `9064 B` `.sql.gz.age` (`0600`) + `111 B` `.sha256` (`0600`) in `0700` dir; no plaintext `CREATE TABLE` marker | PASS |
 | `restore_mysql.sh --verify-only` & tamper check | Valid archive verified (`.sha256 OK`, decrypted + `gzip -t`); appended byte rejected | PASS |
 | Temp artifacts cleanup | Removed `/tmp/agentforge-age-test.*` and `agentforge-{api,web}:prod-test` tags | PASS |
+| Full local `make release-check` (`28bfeba`) | `VERSION_CHECK` (`0.1.0` x4), `DOCS_CHECK` (`25` `.md`, `7` assets, `0` issues), `uv lock` (`42`, `4ms`), `pnpm peers`, `pnpm audit --prod` clean; `api-check` (`Ruff` `87`, `mypy` `82`, `112 passed, 5 deselected, 1 warning in 2.27s`, `93.07%`; `auth/cli.py` `92%`); `web-check` (`Vitest` `17/17` / `43/43`, `2.75s`, `next build` `16.5.3` Turbopack `392ms`, `8/8` routes) | PASS |
+| Post-commit `make secret-check` & ED25519 | `59 commits scanned`, `~1.70 MB` in `522ms`, `no leaks found`; `bfe6a1d`, `28bfeba` signed | PASS |
+| GitHub Actions CI (`PR #23`, `28bfeba`) | Run `51938687966` (`Backend` `20s`, `Frontend` `38s`, `MySQL 8.4` `48s`) | PASS |
+| PR #23 merged into `main` | Merge commit `5808284` (`9 files changed, 57 insertions(+), 36 deletions(-)`) | PASS |
 | Full container HTTP startup, scratch DB restore & `amd64` / `@sha256:` pinning | Deferred to pre-rollout VPS gate | NOT RUN |
-| `make release-check`, `secret-check`, ED25519 & CI (`PR #23`) | Pending PR creation | NOT RUN |
+| `main` push CI (`5808284`) | Pending check in Mission 023 Step 2 | NOT RUN |
+
+## Mission 023 — Release `v0.2.0` Prep, Browser Walkthrough & Signed Tag (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (manifests, `CHANGELOG.md`, `README.md`, `uv.lock`, version strings) | Pending Step 2 | NOT RUN |
+| Version bump `0.1.0` -> `0.2.0`, `CHANGELOG.md`, `README.md` & UI sync | Pending implementation | NOT RUN |
+| `make api-test-mysql`, `make compose-prod-validate` & `make release-check` | Pending implementation | NOT RUN |
+| Manual browser walkthrough (`/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login`) | Pending owner verification | NOT RUN |
+| PR #24 merge, ED25519-signed tag `v0.2.0` & GitHub Release | Pending PR #24 | NOT RUN |
