@@ -276,11 +276,21 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 025 — VPS Pre-Rollout Verification Gate (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Base-image `@sha256:` multi-arch pinning | Pinned `python:3.14-slim`, `ghcr.io/astral-sh/uv:0.13`, `node:24-slim`, `mysql:8.4`, and `caddy:2` (7 refs across `apps/api/Dockerfile`, `apps/web/Dockerfile`, `compose.prod.yaml`) to verified multi-arch index digests (`linux/amd64` + `linux/arm64`) | PASS |
+| Base-image `@sha256:` multi-arch pinning | Pinned `python:3.14-slim`, `ghcr.io/astral-sh/uv:0.13`, `node:24-slim`, `mysql:8.4`, and `caddy:2` (7 refs across `apps/api/Dockerfile`, `apps/web/Dockerfile`, `compose.prod.yaml`) to multi-arch index digests (`linux/amd64` + `linux/arm64`) | PASS |
 | `make compose-prod-validate` & `caddy validate` | Port-isolated (`caddy` only: `80/tcp`, `443/tcp`, `443/udp`), `bash -n` OK; pinned `caddy:2` returned `Valid configuration` (non-blocking `caddy fmt` line 2 notice) | PASS |
-| `linux/amd64` `docker buildx` checks | `agentforge-api:amd64-test` (`11.2s`, `amd64/linux`, `65,826,561 bytes` inspect size); `agentforge-web:amd64-test` (`34.9s`, `amd64/linux`, `92,881,870 bytes` inspect size) | PASS |
-| Hardened `migrate` & `api` HTTP smoke | `--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`; `alembic` `0001`->`0004`; `/health` `200` + headers; `/health/ready` `200` (`production`, `0.2.0`, `database: ok`, `demo_mode: false`); `/api/v1/system/status` & `/api/v1/agents` `401`; `/docs`, `/redoc`, `/openapi.json` `404` | PASS |
+| `linux/amd64` `docker buildx` checks | `agentforge-api:amd64-test` (`11.2s`, `amd64/linux`, `65,826,561 bytes`); `agentforge-web:amd64-test` (`34.9s`, `amd64/linux`, `92,881,870 bytes`) | PASS |
+| Hardened `migrate` & `api` HTTP smoke | `--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`; `alembic` `0001`->`0004`; `/health` `200`; `/health/ready` `200` (`production`, `0.2.0`, `database: ok`, `demo_mode: false`); `/api/v1/system/status` & `/api/v1/agents` `401`; `/docs`, `/redoc`, `/openapi.json` `404` | PASS |
 | Hardened `web` HTTP smoke & CSP | `/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login` all `200`; `connect-src 'self' https://forge.example.com` (no loopback, no `x-powered-by`), `nosniff`, `DENY`, `no-referrer` | PASS |
-| Scratch `age` restore drill (disposable MySQL `8.4`) | `11,504 B` `.sql.gz.age` (`0600`) + `111 B` `.sha256` (`0600`); `--verify-only` OK; rejected without `--confirm-overwrite`; restored matched `0004_auth_users_and_sessions` and all `11` tables (`agents: 5`, `agent_runs: 5`, `approvals: 2`, `audit_logs: 69`, `workflows: 1`, `workflow_runs: 2`, others `0`, `alembic_version: 1`); `CLEANUP: done` | PASS |
+| Scratch `age` restore drill (disposable MySQL `8.4`) | `11,504 B` `.sql.gz.age` (`0600`) + `111 B` `.sha256` (`0600`); `--verify-only` OK; rejected without `--confirm-overwrite`; matched `0004_auth_users_and_sessions` across all `11` tables; `CLEANUP: done` | PASS |
+| Full local `make release-check` (`5c2ddb4`) | `VERSION_CHECK: PASS (0.2.0 across 4 manifests)`, `DOCS_CHECK` (`25` `.md`, `10` assets, `0` issues), `uv lock` (`42`, `3ms`), `pnpm peers`, `audit --prod` clean; `api-check` (`Ruff` `87`, `mypy` `82`, `112 passed`, `93.07%`, `auth/cli.py` `92%`); `web-check` (`Vitest` `17/17` / `43/43`, `2.18s`, `next build` `16.5.3` Turbopack `419ms`, `8/8` routes) | PASS |
+| Post-commit `make secret-check` & ED25519 | `64 commits scanned`, `~1.78 MB` in `529ms`, `no leaks found`; `b01649e`, `5c2ddb4` signed | PASS |
+| GitHub Actions CI (`PR #26`, `5c2ddb4` & `main` `6e9bafa`) | PR run `51948587471` (`Backend` `16s`, `MySQL 8.4` `42s`, `Frontend` `42s`); `main` run `51949045585` (`MySQL 8.4` `43s`, `Backend` `17s`, `Frontend` `32s`) | PASS |
+| PR #26 merged into `main` | Merge commit `6e9bafa` (`9 files changed, 50 insertions(+), 52 deletions(-)`) | PASS |
 | Live VPS OS hardening, Let's Encrypt DNS/TLS & off-site backups | Pending actual VPS provisioning | NOT RUN |
-| `make release-check`, `secret-check`, ED25519 & CI (`PR #26`) | Pending PR #26 creation | NOT RUN |
+
+## Mission 026 — Agent Teams (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (existing `teams` specs, `main.py`, `alembic/env.py`, `policy.py`, nav) | Pending Step 2 | NOT RUN |
+| Alembic `0005`, backend API, RBAC, UI `/teams` & tests | Pending implementation | NOT RUN |
+| `make api-test-mysql`, `make release-check`, `secret-check`, ED25519 & CI (`PR #27`) | Pending PR creation | NOT RUN |

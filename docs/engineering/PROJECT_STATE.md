@@ -3,21 +3,21 @@
 - **Last Updated:** 2026-12-26
 - **Target Repository:** `https://github.com/One0/AgentForge` (`PUBLIC`, default branch `main`, `apache-2.0`, 20 topics configured)
 - **Local Directory:** `/Users/przemek/Developer/AgentForge`
-- **Active Branch:** `chore/vps-pre-rollout-gate` (base `main` @ `f0e33f0`)
-- **Latest Published Release:** `v0.2.0 — Cloud-First, Auth/RBAC, Workflows & VPS Blueprint` (`4c8d4fb`, ED25519-signed tag, GitHub Release live)
+- **Active Branch:** `feature/agent-teams` (base `main` @ `6e9bafa`)
+- **Latest Published Release:** `v0.2.0 — Cloud-First, Auth/RBAC, Workflows & VPS Blueprint` (`4c8d4fb`, ED25519-signed tag, GitHub Release live — kept immutable)
 - **Previous Release:** `v0.1.0 — Genesis` (`c28ffe8`, ED25519-signed tag)
-- **Current Version:** `0.2.0` (all 4 manifests & `apps/api/uv.lock`)
+- **Current Version:** `0.2.0` (target post-Agent-Teams release: `0.3.0` recommended per SemVer)
 - **License:** Apache-2.0 (`ADR-0002`)
 - **Author / Copyright Holder:** Internet Terminal Advanced Technologies Sp. z o.o.
 - **Accepted Design:** `DESIGN V2`
 - **Python Runtime:** `3.14.7` via `uv` (`apps/api/.python-version`, `apps/api/uv.lock`)
 - **Frontend Runtime:** Node.js `v24.22.1`, pnpm `12.25.1` (`apps/web`, Next.js `16.5.3` `output: "standalone"`, React `19.3.1`, TypeScript `6.0.3`, Tailwind `4.3.5`, Vitest `5.1.2`, `@tanstack/react-query`)
-- **Active Web Routes:** `/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login` (`8/8` static routes incl. `/_not-found`)
-- **Showcase Assets & Scripts:** `docs/assets/` (`10` assets: 2 SVG banners + 8 Retina `2880x1800` PNGs live on `main` @ `f0e33f0`), `scripts/seed_showcase_agents.py`, `scripts/capture_screenshots.py`
-- **VPS Blueprint (`T-14`):** `compose.prod.yaml` (isolated `db_net`/`edge_net`/`egress_net`, Caddy on `80`/`443` only, non-root UID `10001`, `read_only`, `cap_drop: [ALL]`), `deploy/vps/Caddyfile`, `deploy/vps/.env.prod.example`, `scripts/backup_mysql.sh` & `scripts/restore_mysql.sh` (`age v1.4.0`), `docs/deployment/VPS_HARDENING_CHECKLIST.md`, `make auth-bootstrap`, `make compose-prod-validate`
+- **Active Web Routes:** `/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login` (`8/8` static routes incl. `/_not-found`; `/teams` planned in Mission 026)
+- **Showcase Assets & Scripts:** `docs/assets/` (`10` assets: 2 SVG banners + 8 Retina `2880x1800` PNGs), `scripts/seed_showcase_agents.py`, `scripts/capture_screenshots.py`
+- **VPS Blueprint (`T-14`):** `compose.prod.yaml` & Dockerfiles pinned to multi-arch `@sha256:` digests; `caddy validate`, `linux/amd64` buildx checks, hardened HTTP smoke (`production` + `cloud`), and scratch `age` restore drill across 11 MySQL `8.4` tables all passed in Mission 025
 - **AI Strategy (`ADR-0007`):** **Cloud-First, Local-Capable** with **OpenAI**, **Anthropic**, and **Google Gemini** adapters, `outbound_guard.py`, fail-closed daily UTC token/USD budgets (`200000` / `$2.00` approximate reference rates), transient-only fallback routing (disabled by default), and live `/models` budget/routing UI, plus preserved `DemoAdapter` and LM Studio `nvidia/nemotron-3-nano-4b` fallback. Runtime defaults remain `AGENTFORGE_DEPLOYMENT_PROFILE=local`, `AGENTFORGE_ALLOW_CLOUD_EGRESS=false`, `AGENTFORGE_OUTBOUND_SECRET_GUARD=true`, and `AGENTFORGE_AUTH_REQUIRED_IN_LOCAL=false`.
 - **Auth & RBAC (`T-02`):** Alembic `0004_auth_users_and_sessions` (`users`, `auth_sessions`, `auth_login_attempts`), stdlib `scrypt`, SHA-256 `HttpOnly` sessions, Origin/Referer CSRF guard, persistent lockout (`429`), centralized RBAC (`viewer` < `operator` < `admin`), `/login` UI, `credentials: "include"` on `/api/v1/*`, `auth/cli.py` at `92%` coverage.
 - **Database:** `compose.yaml` Docker `mysql:8.4` on `127.0.0.1:3309` (preserves `/opt/homebrew/var/mysql` `261000` / `acore_*`); Alembic revision `0004_auth_users_and_sessions (head)`
-- **Completed Missions:** `001`–`024` + hotfix `009.1` (`4400 XP`, Level 17 — Release Sentinel)
-- **Active Mission:** `025 — VPS Pre-Rollout Verification Gate` (`250 XP`)
-- **Next Horizon:** Live VPS deployment (when ready) and `v0.3.0-dev` (dedicated usage ledger, MFA/passkeys, isolated tool sandbox)
+- **Completed Missions:** `001`–`025` + hotfix `009.1` (`4650 XP`, Level 18 — VPS Gatekeeper)
+- **Active Mission:** `026 — Agent Teams` (`300 XP`)
+- **Next Horizon:** Ship `Agent Teams` (PR #27 + next signed release), live VPS rollout when provisioned, dedicated usage ledger, MFA/passkeys, isolated tool sandbox
