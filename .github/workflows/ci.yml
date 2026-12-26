@@ -102,7 +102,7 @@ jobs:
           uv run python -c "from agentforge_api.core.config import get_settings; from agentforge_api.core.database import check_database_connection; assert check_database_connection(get_settings()) == 'ok'"
 
       - name: Run MySQL 8.4 repository integration tests
-        run: uv run pytest -m mysql_integration -o addopts="-q --strict-markers" --cov=agentforge_api.modules.agents.repository --cov=agentforge_api.modules.workflows.repository --cov=agentforge_api.modules.audit.repository --cov=agentforge_api.modules.providers.usage_repository --cov=agentforge_api.modules.auth.repository --cov-branch --cov-report=term-missing --cov-fail-under=75
+        run: uv run pytest -m mysql_integration -o addopts="-q --strict-markers" --cov=agentforge_api.modules.agents.repository --cov=agentforge_api.modules.workflows.repository --cov=agentforge_api.modules.audit.repository --cov=agentforge_api.modules.providers.usage_repository --cov=agentforge_api.modules.auth.repository --cov=agentforge_api.modules.teams.repository --cov-branch --cov-report=term-missing --cov-fail-under=75
 
   frontend-quality:
     name: Frontend (lint, typecheck, test, build)
