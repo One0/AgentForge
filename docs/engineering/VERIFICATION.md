@@ -276,9 +276,11 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 025 — VPS Pre-Rollout Verification Gate (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (`buildx`, live multi-arch `@sha256:` digests, `mysql` source status) | Pending Step 2 | NOT RUN |
-| Base-image `@sha256:` pinning (`Dockerfile`s & `compose.prod.yaml`) | Pending implementation | NOT RUN |
-| `linux/amd64` `docker buildx` build verification | Pending implementation | NOT RUN |
-| Full hardened HTTP container smoke (`api` & `web`) | Pending implementation | NOT RUN |
-| Scratch `age` restore drill into disposable MySQL `8.4` + row-count diff | Pending implementation | NOT RUN |
-| `make compose-prod-validate`, `make release-check`, `secret-check`, ED25519 & CI (`PR #26`) | Pending PR creation | NOT RUN |
+| Base-image `@sha256:` multi-arch pinning | Pinned `python:3.14-slim`, `ghcr.io/astral-sh/uv:0.13`, `node:24-slim`, `mysql:8.4`, and `caddy:2` (7 refs across `apps/api/Dockerfile`, `apps/web/Dockerfile`, `compose.prod.yaml`) to verified multi-arch index digests (`linux/amd64` + `linux/arm64`) | PASS |
+| `make compose-prod-validate` & `caddy validate` | Port-isolated (`caddy` only: `80/tcp`, `443/tcp`, `443/udp`), `bash -n` OK; pinned `caddy:2` returned `Valid configuration` (non-blocking `caddy fmt` line 2 notice) | PASS |
+| `linux/amd64` `docker buildx` checks | `agentforge-api:amd64-test` (`11.2s`, `amd64/linux`, `65,826,561 bytes` inspect size); `agentforge-web:amd64-test` (`34.9s`, `amd64/linux`, `92,881,870 bytes` inspect size) | PASS |
+| Hardened `migrate` & `api` HTTP smoke | `--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`; `alembic` `0001`->`0004`; `/health` `200` + headers; `/health/ready` `200` (`production`, `0.2.0`, `database: ok`, `demo_mode: false`); `/api/v1/system/status` & `/api/v1/agents` `401`; `/docs`, `/redoc`, `/openapi.json` `404` | PASS |
+| Hardened `web` HTTP smoke & CSP | `/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login` all `200`; `connect-src 'self' https://forge.example.com` (no loopback, no `x-powered-by`), `nosniff`, `DENY`, `no-referrer` | PASS |
+| Scratch `age` restore drill (disposable MySQL `8.4`) | `11,504 B` `.sql.gz.age` (`0600`) + `111 B` `.sha256` (`0600`); `--verify-only` OK; rejected without `--confirm-overwrite`; restored matched `0004_auth_users_and_sessions` and all `11` tables (`agents: 5`, `agent_runs: 5`, `approvals: 2`, `audit_logs: 69`, `workflows: 1`, `workflow_runs: 2`, others `0`, `alembic_version: 1`); `CLEANUP: done` | PASS |
+| Live VPS OS hardening, Let's Encrypt DNS/TLS & off-site backups | Pending actual VPS provisioning | NOT RUN |
+| `make release-check`, `secret-check`, ED25519 & CI (`PR #26`) | Pending PR #26 creation | NOT RUN |
