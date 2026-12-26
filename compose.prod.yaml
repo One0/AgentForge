@@ -2,7 +2,7 @@ name: agentforge-prod
 
 services:
   mysql:
-    image: mysql:8.4
+    image: mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     command:
       - --character-set-server=utf8mb4
@@ -162,7 +162,7 @@ services:
         max-file: "5"
 
   caddy:
-    image: caddy:2
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     restart: unless-stopped
     environment:
       AGENTFORGE_DOMAIN: "${AGENTFORGE_DOMAIN:?Set AGENTFORGE_DOMAIN in deploy/vps/.env.prod}"

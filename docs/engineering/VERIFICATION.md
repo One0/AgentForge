@@ -265,8 +265,22 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
 | `scripts/seed_showcase_agents.py` (`py_compile` & live seed) | `created=5, existing=0, dry_runs=5` (`pr-security-auditor`, `adr-architect`, `release-readiness-gate`, `incident-triage-analyst`, `qa-test-strategist`; `demo=True`, `52-56` tok., `persisted=True`) | PASS |
-| Hero SVG banners updated (`dark` & `light`) | `4` text replacements each (`v0.2.0`, `CLOUD-FIRST`); XML check executed in Mission 024 finalization | PASS |
+| Hero SVG banners updated (`dark` & `light`) | `4` text replacements each (`v0.2.0`, `CLOUD-FIRST`); XML validated via `xml.etree.ElementTree` | PASS |
 | `scripts/capture_screenshots.py --update-readme` | Captured 8 Retina PNGs (`2880x1800`, `322.4-480.4 KiB`) in `14.4s` across all 6 routes, Light mode & `Cmd+K`; updated `README.md` Preview | PASS |
-| `make docs-check` | `25 markdown files, 10 assets, 0 suspicious markers, 0 google-links, 0 broken links, 0 missing assets` | PASS |
-| Visual inspection of `docs/assets/*.png` | Pending owner confirmation before PR #25 merge | NOT RUN |
-| `make release-check`, `secret-check`, ED25519 & CI (`PR #25`) | Pending PR #25 creation | NOT RUN |
+| Full local `make release-check` (`df3f233`) | `VERSION_CHECK: PASS (0.2.0 across 4 manifests)`, `DOCS_CHECK` (`25` `.md`, `10` assets, `0` issues), `uv lock` (`42`, `4ms`), `pnpm peers`, `audit --prod` clean; `api-check` (`Ruff` `87`, `mypy` `82`, `112 passed`, `93.07%`, `auth/cli.py` `92%`); `web-check` (`Vitest` `17/17` / `43/43`, `2.22s`, `next build` `16.5.3` Turbopack `220ms`, `8/8` routes) | PASS |
+| Post-commit `make secret-check` & ED25519 | `62 commits scanned`, `~1.77 MB` in `518ms`, `no leaks found`; `df3f233` signed | PASS |
+| GitHub Actions CI (`PR #25`, `df3f233` & `main` `f0e33f0`) | PR run `51946009068` (`MySQL 8.4` `36s`, `Backend` `20s`, `Frontend` `48s`); `main` run `51947156310` (`Backend` `16s`, `Frontend` `46s`, `MySQL 8.4` `36s`) | PASS |
+| PR #25 merged into `main` | Merge commit `f0e33f0` (`17 files changed, 772 insertions(+), 85 deletions(-)`); `v0.2.0` tag remains at `4c8d4fb` | PASS |
+| Explicit owner visual sign-off note for `docs/assets/*.png` | PR #25 merged without pasted visual sign-off note | NOT RUN |
+
+## Mission 025 — VPS Pre-Rollout Verification Gate (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Base-image `@sha256:` multi-arch pinning | Pinned `python:3.14-slim`, `ghcr.io/astral-sh/uv:0.13`, `node:24-slim`, `mysql:8.4`, and `caddy:2` (7 refs across `apps/api/Dockerfile`, `apps/web/Dockerfile`, `compose.prod.yaml`) to verified multi-arch index digests (`linux/amd64` + `linux/arm64`) | PASS |
+| `make compose-prod-validate` & `caddy validate` | Port-isolated (`caddy` only: `80/tcp`, `443/tcp`, `443/udp`), `bash -n` OK; pinned `caddy:2` returned `Valid configuration` (non-blocking `caddy fmt` line 2 notice) | PASS |
+| `linux/amd64` `docker buildx` checks | `agentforge-api:amd64-test` (`11.2s`, `amd64/linux`, `65,826,561 bytes` inspect size); `agentforge-web:amd64-test` (`34.9s`, `amd64/linux`, `92,881,870 bytes` inspect size) | PASS |
+| Hardened `migrate` & `api` HTTP smoke | `--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`; `alembic` `0001`->`0004`; `/health` `200` + headers; `/health/ready` `200` (`production`, `0.2.0`, `database: ok`, `demo_mode: false`); `/api/v1/system/status` & `/api/v1/agents` `401`; `/docs`, `/redoc`, `/openapi.json` `404` | PASS |
+| Hardened `web` HTTP smoke & CSP | `/`, `/models`, `/agents`, `/workflows`, `/audit`, `/login` all `200`; `connect-src 'self' https://forge.example.com` (no loopback, no `x-powered-by`), `nosniff`, `DENY`, `no-referrer` | PASS |
+| Scratch `age` restore drill (disposable MySQL `8.4`) | `11,504 B` `.sql.gz.age` (`0600`) + `111 B` `.sha256` (`0600`); `--verify-only` OK; rejected without `--confirm-overwrite`; restored matched `0004_auth_users_and_sessions` and all `11` tables (`agents: 5`, `agent_runs: 5`, `approvals: 2`, `audit_logs: 69`, `workflows: 1`, `workflow_runs: 2`, others `0`, `alembic_version: 1`); `CLEANUP: done` | PASS |
+| Live VPS OS hardening, Let's Encrypt DNS/TLS & off-site backups | Pending actual VPS provisioning | NOT RUN |
+| `make release-check`, `secret-check`, ED25519 & CI (`PR #26`) | Pending PR #26 creation | NOT RUN |

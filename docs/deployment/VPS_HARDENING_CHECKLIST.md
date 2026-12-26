@@ -1,6 +1,6 @@
 # VPS Production Blueprint & Hardening Checklist (`T-14`)
 
-> **Status:** Blueprint delivered in `Mission 021` (no live VPS is deployed yet). Complete every gate below before exposing AgentForge outside `127.0.0.1`.
+> **Status:** Blueprint delivered in `Mission 021` and pre-rollout gates verified locally in `Mission 025` (multi-arch `@sha256:` pins, `caddy validate`, `linux/amd64` buildx checks, hardened HTTP smoke under `production` + `cloud`, and scratch `age` restore drill across 11 tables). No live VPS is deployed yet; complete host OS, DNS/TLS, and off-site backup steps below before public exposure.
 
 ## Architecture Summary
 
@@ -37,7 +37,7 @@ Generate the backup encryption keypair **on your trusted local machine (off-serv
 - [ ] Copy [`deploy/vps/.env.prod.example`](../../deploy/vps/.env.prod.example) to `deploy/vps/.env.prod` (`chmod 600`).
 - [ ] Replace `AGENTFORGE_DOMAIN`, `ACME_EMAIL`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, and `AGE_RECIPIENT` with real unique values (`>= 24` random chars for DB passwords).
 - [ ] Keep `AGENTFORGE_ALLOW_CLOUD_EGRESS=false` until spend limits (`AGENTFORGE_CLOUD_DAILY_TOKEN_LIMIT`, `AGENTFORGE_CLOUD_DAILY_BUDGET_USD`) and provider keys are verified.
-- [ ] Before production rollout, pin container base images (`python:3.14-slim`, `ghcr.io/astral-sh/uv:0.13`, `node:24-slim`, `mysql:8.4`, `caddy:2`) to immutable `@sha256:` digests.
+- [x] Container base images (`python:3.14-slim`, `ghcr.io/astral-sh/uv:0.13`, `node:24-slim`, `mysql:8.4`, `caddy:2`) are pinned to multi-arch `@sha256:` index digests in `apps/api/Dockerfile`, `apps/web/Dockerfile`, and `compose.prod.yaml` (Mission 025; refresh digests intentionally during routine maintenance).
 
 ## 4. Validate, Deploy & Bootstrap Admin
 
