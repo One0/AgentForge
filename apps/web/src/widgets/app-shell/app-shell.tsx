@@ -242,7 +242,7 @@ export function AppShell({ children }: AppShellProps) {
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--af-border)] bg-[var(--af-surface)] px-4 py-2 text-xs text-[var(--af-text-muted)]">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="font-mono">v0.2.0</span>
+          <span className="font-mono">v0.3.0</span>
           <ApiHealthBadge />
           <SessionStatusBadge />
           <span className="hidden items-center gap-1.5 sm:inline-flex">
@@ -251,7 +251,7 @@ export function AppShell({ children }: AppShellProps) {
           </span>
         </div>
         <div className="font-mono text-xs">
-          AgentForge Progress: <span className="text-[var(--af-text)]">Level 17 • 4000 XP</span>
+          AgentForge Progress: <span className="text-[var(--af-text)]">Level 18 • 4950 XP</span>
         </div>
       </footer>
 

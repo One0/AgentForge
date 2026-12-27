@@ -1,6 +1,6 @@
 {
   "name": "agentforge-monorepo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "AgentForge local-first AI agent orchestration monorepo",
   "author": "Internet Terminal Advanced Technologies Sp. z o.o.",

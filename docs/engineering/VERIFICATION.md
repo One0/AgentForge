@@ -291,6 +291,20 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 026 — Agent Teams (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (existing `teams` specs, `main.py`, `alembic/env.py`, `policy.py`, nav) | Pending Step 2 | NOT RUN |
-| Alembic `0005`, backend API, RBAC, UI `/teams` & tests | Pending implementation | NOT RUN |
-| `make api-test-mysql`, `make release-check`, `secret-check`, ED25519 & CI (`PR #27`) | Pending PR creation | NOT RUN |
+| Alembic cycle `0005` <-> `0004` | Fixed `downgrade()` to drop tables in FK order (avoiding MySQL `1553`); `0005_agent_teams_tables (head)` verified locally and in CI | PASS |
+| `make api-test-mysql` (MySQL `8.4`, incl. `teams.repository`) | `6 passed, 117 deselected, 1 warning in 1.01s`; `agents` `79%`, `audit` `89%`, `auth` `73%`, `usage_repository` `80%`, `teams` `76%`, `workflows` `78%`; total `78.18%` (threshold `75%`) | PASS |
+| Full local `make release-check` (`5df08b6` code) | `VERSION_CHECK: PASS (0.2.0 across 4 manifests)`, `DOCS_CHECK` (`25` `.md`, `10` assets, `0` issues), `uv lock` (`42`, `4ms`), `pnpm peers`, `audit --prod` clean; `api-check` (`Ruff` `97`, `mypy` `91`, `117 passed`, `90.00%`); `web-check` (`Vitest` `19/19` / `47/47`, `2.60s`, `next build` `16.5.3` Turbopack `639ms`, `9/9` routes incl. `/teams`) | PASS |
+| CI coverage parity (`.github/workflows/ci.yml:105`, `8232e34`) | Added `--cov=agentforge_api.modules.teams.repository` matching `Makefile:105` | PASS |
+| Post-commit `make secret-check` & ED25519 | `67 commits scanned`, `~1.92 MB` in `596ms`, `no leaks found`; `d579fb7`, `5df08b6`, `8232e34` signed | PASS |
+| GitHub Actions CI (`PR #27`, `8232e34` & `main` `02ad18c`) | PR run `51951556205` (`Backend` `14s`, `Frontend` `33s`, `MySQL 8.4` `41s`); `main` run `51952001144` (`Backend` `14s`, `MySQL 8.4` `46s`, `Frontend` `39s`) | PASS |
+| PR #27 merged into `main` | Merge commit `02ad18c` (`25 files changed, 3779 insertions(+), 38 deletions(-)`); `v0.2.0` tag untouched at `4c8d4fb` | PASS |
+| Manual browser walkthrough `/teams` | Pending combined 7-route verification in Mission 027 | NOT RUN |
+
+## Mission 027 — Release `v0.3.0` Prep, 7-Route Walkthrough & Signed Tag (2026-12-26)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Pre-flight (manifests, version grep, SVG banners, `teams` API status) | Pending Step 2 | NOT RUN |
+| Version bump `0.2.0` -> `0.3.0`, `uv.lock`, `CHANGELOG.md`, `README.md`, SVG & UI sync | Pending implementation | NOT RUN |
+| `make api-test-mysql`, `make compose-prod-validate` & `make release-check` | Pending implementation | NOT RUN |
+| Manual 7-route browser walkthrough (incl. `/teams`) | Pending owner verification | NOT RUN |
+| PR #28 merge, ED25519-signed tag `v0.3.0` & GitHub Release | Pending PR #28 | NOT RUN |

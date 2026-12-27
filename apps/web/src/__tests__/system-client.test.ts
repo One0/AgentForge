@@ -14,7 +14,7 @@ describe("system-client", () => {
       status: "ok",
       ready: true,
       service: "agentforge-api",
-      version: "0.2.0",
+      version: "0.3.0",
       environment: "development",
       demo_mode: true,
       checks: { api: "ok", database: "ok", lm_studio: "not_checked" },
@@ -62,7 +62,7 @@ describe("system-client", () => {
   it("validates /api/v1/system/status payload and handles network failure", async () => {
     const statusPayload = {
       service: "agentforge-api",
-      version: "0.2.0",
+      version: "0.3.0",
       environment: "development",
       demo_mode: true,
       cloud_egress_allowed: false,

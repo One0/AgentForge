@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
+### Added
+- **Agent Teams (`0005_agent_teams_tables`, `/teams`):** Added reversible MySQL `8.4` tables `agent_teams`, `agent_team_members` (`UNIQUE(team_id, agent_id)`, `FK CASCADE`), and `agent_team_runs` with `CHECK` constraints for modes, roles, turn/token/timeout bounds, and status values.
+- **Multi-Agent Orchestration & RBAC (`modules/teams/`):** Added `sequential` (ascending `step_order`) and `supervisor` (`plan` -> `specialists` -> `synthesis`) execution routed through `ModelGatewayService` (inheriting `outbound_guard.py`, SSRF guards, cloud egress gates, and UTC spend budgets), centralized RBAC (`viewer` / `operator` / `admin`), redacted `transcript_summary_json` metadata, and REST endpoints `/api/v1/teams*`.
+- **Agent Teams UI & Test Parity:** Activated `/teams` in navigation with Zod-validated `teams-client.ts` (`credentials: "include"`), `AgentTeams` workspace widget, `test_teams.py`, `test_teams_mysql_integration.py` (added to both `Makefile` and `.github/workflows/ci.yml` `--cov` gates), `teams-client.test.ts`, and `agent-teams.test.tsx`.
+- **Showcase Scripts & Retina Assets (`#25`, `#28`):** Added stdlib-only idempotent seed scripts (`scripts/seed_showcase_agents.py`, `scripts/seed_showcase_teams.py`), reproducible Playwright screenshot generator (`scripts/capture_screenshots.py`), updated dark/light hero SVG banners (`v0.3.0 · CLOUD-FIRST`), and 11 Retina screenshots covering all 7 active routes, Light mode, sequential team runs, and `⌘K`.
+
+### Changed
+- **Multi-Arch `@sha256:` Base-Image Pinning (`#26`, `T-14`):** Pinned all 7 image references (`python:3.14-slim`, `ghcr.io/astral-sh/uv:0.13`, `node:24-slim`, `mysql:8.4`, `caddy:2`) across `apps/api/Dockerfile`, `apps/web/Dockerfile`, and `compose.prod.yaml` to verified `linux/amd64` + `linux/arm64` manifest index digests.
+- Updated `<select>` elements in `apps/web/src/widgets/agent-teams/agent-teams.tsx` to use theme-aware `DESIGN V2` tokens across Dark and Light modes.
+- Bumped version across all 4 manifests and `apps/api/uv.lock` from `0.2.0` to `0.3.0`.
+
+### Security
+- Completed local VPS pre-rollout verification gate (`#26`): pinned `caddy:2` `caddy validate`, `linux/amd64` `docker buildx` builds (`api` and `web`), hardened HTTP container smoke (`--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges`, `cloud` + `production`: `401` APIs, `404` `/docs`, origin-scoped CSP, all 6 `v0.2.0` web routes `200`), and a scratch `age` restore drill matching `0004` across all 11 MySQL `8.4` tables.
+- Live VPS OS hardening, Let's Encrypt DNS/TLS issuance, and off-site backups remain pre-deployment gates in `docs/deployment/VPS_HARDENING_CHECKLIST.md`.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
