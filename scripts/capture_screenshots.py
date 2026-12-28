@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture Retina (2x) screenshots of AgentForge v0.3.0 and update README.md Preview."""
+"""Capture Retina (2x) screenshots of AgentForge v0.4.0 and update README.md Preview."""
 
 from __future__ import annotations
 
@@ -106,6 +106,34 @@ SHOTS: tuple[ShotSpec, ...] = (
         theme="dark",
         wait_text="Approvals History",
         label="Workflow Studio (/workflows)",
+    ),
+    ShotSpec(
+        filename="github-center-dark.png",
+        route="/github",
+        theme="dark",
+        wait_text="DEMO SNAPSHOT",
+        label="GitHub Center (/github) — Dark",
+    ),
+    ShotSpec(
+        filename="github-center-light.png",
+        route="/github",
+        theme="light",
+        wait_text="DEMO SNAPSHOT",
+        label="GitHub Center (/github) — Light",
+    ),
+    ShotSpec(
+        filename="security-center-dark.png",
+        route="/security",
+        theme="dark",
+        wait_text="Runtime Posture Checks",
+        label="Security Center (/security) — Dark",
+    ),
+    ShotSpec(
+        filename="security-center-light.png",
+        route="/security",
+        theme="light",
+        wait_text="Runtime Posture Checks",
+        label="Security Center (/security) — Light",
     ),
     ShotSpec(
         filename="audit-explorer-dark.png",
@@ -394,7 +422,7 @@ def build_preview_markdown(out_dir: Path) -> str:
         "",
         "| Active Routes | Alembic Migrations | Backend Tests (Branch Cov.) | Frontend Tests | Supply Chain |",
         "| :---: | :---: | :---: | :---: | :---: |",
-        "| **`7`** (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/audit`, `/login`) | **`5`** (`0001`–`0005`, MySQL `8.4`) | **`117` unit (`90.00%`) + `6` MySQL (`78.18%`)** | **`47` (`19` Vitest suites)** | **ED25519 + `@sha256:` + `gitleaks` + SHA-pinned CI** |",
+        "| **`9`** (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/audit`, `/login`) | **`5`** (`0001`–`0005`, MySQL `8.4`) | **`135` unit (`89.95%`) + `7` MySQL (`78.87%`)** | **`56` (`23` Vitest suites)** | **ED25519 + `@sha256:` + `gitleaks` + SHA-pinned CI** |",
         "",
         "### Command Center (`/`) — Adaptive Dark & Light (`DESIGN V2`)",
         "",
@@ -415,12 +443,40 @@ def build_preview_markdown(out_dir: Path) -> str:
     if has_asset("agent-teams-dark.png") and has_asset("agent-teams-light.png"):
         lines.extend(
             [
-                "### Agent Teams (`/teams`) — New in `v0.3.0` (`sequential` & `supervisor`)",
+                "### Agent Teams (`/teams`) — Multi-Agent Orchestration (`sequential` & `supervisor`)",
                 "",
                 "<picture>",
                 '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/agent-teams-dark.png" />',
                 '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/agent-teams-light.png" />',
                 '  <img alt="Agent Teams workspace with saved sequential squad, theme-aware team builder, and inherited least-privilege policy" src="docs/assets/agent-teams-dark.png" width="100%" />',
+                "</picture>",
+                "",
+            ]
+        )
+
+    if has_asset("github-center-dark.png") and has_asset("github-center-light.png"):
+        lines.extend(
+            [
+                "### Engineering — GitHub Center (`/github`, Read-Only) — New in `v0.4.0`",
+                "",
+                "<picture>",
+                '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/github-center-dark.png" />',
+                '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/github-center-light.png" />',
+                '  <img alt="Read-only GitHub Center showing DEMO SNAPSHOT, pull requests, releases, CI runs, and locked write scopes" src="docs/assets/github-center-dark.png" width="100%" />',
+                "</picture>",
+                "",
+            ]
+        )
+
+    if has_asset("security-center-dark.png") and has_asset("security-center-light.png"):
+        lines.extend(
+            [
+                "### Engineering — Security Center (`/security`, Zero-Egress) — New in `v0.4.0`",
+                "",
+                "<picture>",
+                '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/security-center-dark.png" />',
+                '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/security-center-light.png" />',
+                '  <img alt="Security Center showing posture checks, least-privilege matrices, redacted MySQL telemetry, and in-memory Outbound Secret Guard Tester" src="docs/assets/security-center-dark.png" width="100%" />',
                 "</picture>",
                 "",
             ]
@@ -455,7 +511,7 @@ def build_preview_markdown(out_dir: Path) -> str:
     if has_asset("command-palette-dark.png"):
         extras.append(
             "#### Command Palette (`⌘K`)\n\n"
-            "![AgentForge Command Palette indexing all 7 active routes](docs/assets/command-palette-dark.png)"
+            "![AgentForge Command Palette indexing all 9 active routes](docs/assets/command-palette-dark.png)"
         )
     if extras:
         lines.extend(
@@ -485,6 +541,10 @@ def update_readme_file(readme_path: Path, out_dir: Path) -> None:
         "model-gateway-dark.png",
         "agent-studio-dark.png",
         "workflow-studio-dark.png",
+        "github-center-dark.png",
+        "github-center-light.png",
+        "security-center-dark.png",
+        "security-center-light.png",
         "audit-explorer-dark.png",
     ]
     missing = [name for name in required if not (out_dir / name).is_file()]
