@@ -58,16 +58,13 @@ def _build_checks(settings: Settings, config: SecurityConfigFlags) -> list[Secur
     )
     egress_check = SecurityPostureCheck(
         id="cloud_egress_policy",
-        label="Cloud Egress Gate",
+        label="Cloud LLM Egress Gate",
         status="pass" if not config.cloud_egress_allowed else "warn",
         value="OFF" if not config.cloud_egress_allowed else "ENABLED",
         detail=(
-            "Cloud egress is blocked by default across LLM providers and live GitHub reads."
+            "Cloud LLM egress is blocked by default (independent of GitHub Live reads)."
             if not config.cloud_egress_allowed
-            else (
-                "AGENTFORGE_ALLOW_CLOUD_EGRESS=true is a shared flag enabling both live GitHub "
-                "reads and any configured cloud LLM adapters."
-            )
+            else ("AGENTFORGE_ALLOW_CLOUD_EGRESS=true enables configured cloud LLM adapters.")
         ),
     )
     auth_check = SecurityPostureCheck(
@@ -135,9 +132,24 @@ def _build_checks(settings: Settings, config: SecurityConfigFlags) -> list[Secur
             else "Demo mode is disabled; live providers handle generation when egress is allowed."
         ),
     )
+    github_egress_check = SecurityPostureCheck(
+        id="github_egress_policy",
+        label="GitHub Live Egress",
+        status="pass" if not config.github_egress_allowed else "info",
+        value="OFF" if not config.github_egress_allowed else "READ-ONLY",
+        detail=(
+            "GitHub live API reads are disabled; offline demo mode remains available."
+            if not config.github_egress_allowed
+            else (
+                "AGENTFORGE_ALLOW_GITHUB_EGRESS=true permits read-only api.github.com "
+                "requests only and does not enable cloud LLM adapters."
+            )
+        ),
+    )
     return [
         guard_check,
         egress_check,
+        github_egress_check,
         auth_check,
         cookie_secure_check,
         cookie_samesite_check,
@@ -168,6 +180,7 @@ class SecurityCenterService:
             cookie_secure=s.effective_cookie_secure,
             cookie_samesite=s.agentforge_auth_cookie_samesite,
             cloud_egress_allowed=s.agentforge_allow_cloud_egress,
+            github_egress_allowed=s.agentforge_allow_github_egress,
             outbound_secret_guard=s.agentforge_outbound_secret_guard,
             daily_cloud_token_limit=s.agentforge_cloud_daily_token_limit,
             daily_cloud_budget_usd=s.agentforge_cloud_daily_budget_usd,

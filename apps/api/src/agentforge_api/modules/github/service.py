@@ -180,7 +180,7 @@ class GitHubCenterService:
             read_only=True,
             required_scope=GITHUB_READ_SCOPE,
             blocked_scopes=list(GITHUB_BLOCKED_SCOPES),
-            cloud_egress_allowed=self._settings.agentforge_allow_cloud_egress,
+            github_egress_allowed=self._settings.agentforge_allow_github_egress,
             token_configured=bool(
                 self._settings.agentforge_github_token.get_secret_value().strip()
             ),
@@ -190,7 +190,7 @@ class GitHubCenterService:
     def _resolve_mode(self, requested: GitHubMode | None) -> GitHubMode:
         if requested is not None:
             return requested
-        if self._settings.agentforge_demo_mode or not self._settings.agentforge_allow_cloud_egress:
+        if self._settings.agentforge_demo_mode or not self._settings.agentforge_allow_github_egress:
             return "demo"
         return "live"
 
@@ -251,13 +251,13 @@ class GitHubCenterService:
                 correlation_id=corr_id,
             )
 
-        if not self._settings.agentforge_allow_cloud_egress:
+        if not self._settings.agentforge_allow_github_egress:
             raise AppError(
-                code="cloud_egress_denied",
+                code="github_egress_denied",
                 status_code=403,
                 message=(
-                    "Live GitHub API reads are blocked while AGENTFORGE_ALLOW_CLOUD_EGRESS=false. "
-                    "Use demo mode or enable cloud egress explicitly."
+                    "Live GitHub API reads are blocked while AGENTFORGE_ALLOW_GITHUB_EGRESS=false. "
+                    "Use demo mode or enable GitHub egress explicitly."
                 ),
             )
 

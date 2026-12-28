@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     agentforge_deployment_profile: DeploymentProfile = "local"
     agentforge_demo_mode: bool = True
     agentforge_allow_cloud_egress: bool = False
+    agentforge_allow_github_egress: bool = False
     agentforge_outbound_secret_guard: bool = True
     agentforge_cloud_daily_token_limit: int = Field(default=200_000, ge=1, le=50_000_000)
     agentforge_cloud_daily_budget_usd: float = Field(default=2.0, gt=0.0, le=10_000.0)

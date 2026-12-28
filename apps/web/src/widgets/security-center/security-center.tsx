@@ -142,7 +142,7 @@ export function SecurityCenter() {
             </div>
 
             <div className="rounded-xl border border-[var(--af-border)] bg-[var(--af-surface)] p-4">
-              <div className="text-xs text-[var(--af-text-muted)]">Cloud Egress</div>
+              <div className="text-xs text-[var(--af-text-muted)]">Cloud LLM Egress</div>
               <p
                 className={`mt-2 font-mono text-xl font-semibold ${
                   data.config.cloud_egress_allowed ? "text-amber-500" : "text-emerald-500"
@@ -151,8 +151,9 @@ export function SecurityCenter() {
                 {data.config.cloud_egress_allowed ? "ENABLED" : "OFF"}
               </p>
               <p className="mt-1 font-mono text-xs text-[var(--af-text-muted)]">
-                Limit: {data.config.daily_cloud_token_limit.toLocaleString()} tok / $
-                {data.config.daily_cloud_budget_usd.toFixed(2)}
+                {data.config.daily_cloud_token_limit.toLocaleString()} tok / $
+                {data.config.daily_cloud_budget_usd.toFixed(2)} • GH:{" "}
+                {data.config.github_egress_allowed ? "RO" : "OFF"}
               </p>
             </div>
 

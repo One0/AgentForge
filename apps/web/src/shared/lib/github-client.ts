@@ -7,7 +7,7 @@ export const GitHubPolicyPostureSchema = z.object({
   read_only: z.boolean(),
   required_scope: z.string(),
   blocked_scopes: z.array(z.string()),
-  cloud_egress_allowed: z.boolean(),
+  github_egress_allowed: z.boolean(),
   token_configured: z.boolean(),
   api_base_url: z.string(),
 });

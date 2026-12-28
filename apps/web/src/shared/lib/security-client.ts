@@ -27,6 +27,7 @@ export const SecurityOverviewResponseSchema = z.object({
     cookie_secure: z.boolean(),
     cookie_samesite: z.string(),
     cloud_egress_allowed: z.boolean(),
+    github_egress_allowed: z.boolean(),
     outbound_secret_guard: z.boolean(),
     daily_cloud_token_limit: z.number(),
     daily_cloud_budget_usd: z.number(),

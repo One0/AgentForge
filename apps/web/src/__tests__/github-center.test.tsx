@@ -61,7 +61,7 @@ const DEMO_PAYLOAD = {
     read_only: true,
     required_scope: "repo:read",
     blocked_scopes: ["cloud:egress_override", "fs:delete", "git:merge", "git:push", "shell:exec"],
-    cloud_egress_allowed: false,
+    github_egress_allowed: false,
     token_configured: false,
     api_base_url: "https://api.github.com",
   },
@@ -85,8 +85,8 @@ describe("GitHubCenter", () => {
         return new Response(
           JSON.stringify({
             error: {
-              code: "cloud_egress_denied",
-              message: "Live GitHub API reads are blocked while AGENTFORGE_ALLOW_CLOUD_EGRESS=false.",
+              code: "github_egress_denied",
+              message: "Live GitHub API reads are blocked while AGENTFORGE_ALLOW_GITHUB_EGRESS=false.",
             },
           }),
           { status: 403 },
@@ -115,7 +115,7 @@ describe("GitHubCenter", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Live API/i }));
     await screen.findByText(/GitHub read blocked or unavailable/i);
-    expect(screen.getByText(/AGENTFORGE_ALLOW_CLOUD_EGRESS=false/i)).toBeInTheDocument();
+    expect(screen.getByText(/AGENTFORGE_ALLOW_GITHUB_EGRESS=false/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Switch back to Demo/i }));
     await screen.findByText("DEMO SNAPSHOT");

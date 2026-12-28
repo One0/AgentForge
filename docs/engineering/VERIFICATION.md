@@ -324,7 +324,17 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 029 — Security Center (2026-12-28)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Read-only pre-flight (`auth`, `audit`, `redaction`, `.env.example`, `providers`) | Pending Step 2 | NOT RUN |
-| `modules/security/` API, RBAC, telemetry, secret guard tester & tests | Pending implementation | NOT RUN |
-| `/security` UI (`DESIGN V2`), `navigation.ts`, XP sync & Vitest | Pending implementation | NOT RUN |
-| `make release-check`, `make api-test-mysql`, `make secret-check`, ED25519 & `PR #31` | Pending PR creation | NOT RUN |
+| `make api-test-mysql` (MySQL `8.4`, 7 repositories) | `7 passed, 134 deselected, 1 warning in 1.26s`; `security.repository` `95%`, total `78.87%` (threshold `75%`) | PASS |
+| Full local `AGENTFORGE_ALLOW_CLOUD_EGRESS=false make release-check` | `VERSION_CHECK` (`0.3.0` x4), `DOCS_CHECK` (`25` `.md`, `13` assets, `0` issues), `Ruff` (`111`), `mypy --strict` (`105`), `134 passed` (`89.95%`), `Vitest` `23/23` / `56/56`, `next build` `11/11` incl. `/security`, `gitleaks` `74 commits` clean | PASS |
+| GitHub Actions CI (`PR #31` `053298c` & `main` `9aac7e0`) | PR run `52309643316` (`Backend` `16s`, `Frontend` `49s`, `MySQL 8.4` `43s`); `main` run `52310958637` (`MySQL 8.4` `37s`, `Backend` `25s`, `Frontend` `52s`) | PASS |
+| Live smoke `/api/v1/security/overview` & `/scan-preview` | `summary`: `pass=5, warn=3, fail=0, info=0`; `egress=True, guard=True, gh_token_set=True`; telemetry `available=True` (`alerts_24h=6, recent=5`); `scan-preview`: `200, blocked=True, matched=['github_token'], persisted=False, echoed=False` | PASS |
+| PR #31 merged into `main` | Merge commit `9aac7e0` (`22 files changed, 1780 insertions(+), 7 deletions(-)`); ED25519 signed `f2d369a`, `053298c` | PASS |
+| Manual browser walkthrough (`/security`, `/github`, `/teams`) | Not explicitly confirmed in chat log yet | NOT RUN |
+
+## Mission 030 — Split `AGENTFORGE_ALLOW_GITHUB_EGRESS` (2026-12-28)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Cross-flag isolation (`config.py`, `github/`, `security/`, `.env.example`, UI) | Pending Step 2–3 | NOT RUN |
+| `AGENTFORGE_ALLOW_CLOUD_EGRESS=false AGENTFORGE_ALLOW_GITHUB_EGRESS=false make release-check` | Pending Step 4 | NOT RUN |
+| Local `.env` split & live smoke (`/security` without LLM `warn` + `/github?mode=live`) | Pending Step 5 | NOT RUN |
+| Post-commit `make secret-check`, ED25519 & CI (`PR #32`) | Pending PR creation | NOT RUN |

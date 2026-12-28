@@ -251,7 +251,7 @@ export function GitHubCenter() {
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[var(--af-text-muted)]">
-              <span>egress={String(data.policy.cloud_egress_allowed)}</span>
+              <span>github_egress={String(data.policy.github_egress_allowed)}</span>
               <span>token={data.policy.token_configured ? "configured" : "unset"}</span>
             </div>
           </section>

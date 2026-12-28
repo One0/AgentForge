@@ -25,6 +25,7 @@ const SAMPLE_OVERVIEW = {
     cookie_secure: false,
     cookie_samesite: "lax",
     cloud_egress_allowed: false,
+    github_egress_allowed: false,
     outbound_secret_guard: true,
     daily_cloud_token_limit: 200000,
     daily_cloud_budget_usd: 2.0,
