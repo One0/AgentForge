@@ -59,6 +59,7 @@ def _make_client(
         agentforge_deployment_profile="local",
         agentforge_demo_mode=True,
         agentforge_allow_cloud_egress=False,
+        agentforge_allow_github_egress=False,
         agentforge_outbound_secret_guard=True,
         mysql_password=SecretStr("unit-test-placeholder"),
     )
@@ -84,6 +85,7 @@ def test_security_overview_local_defaults_and_non_pii_telemetry() -> None:
     checks = {item["id"]: item for item in data["checks"]}
     assert checks["outbound_secret_guard"]["status"] == "pass"
     assert checks["cloud_egress_policy"]["status"] == "pass"
+    assert checks["github_egress_policy"]["status"] == "pass"
     assert checks["auth_enforcement"]["status"] == "warn"
     assert checks["cookie_secure_flag"]["status"] == "warn"
     assert checks["github_read_only"]["status"] == "pass"
@@ -118,6 +120,7 @@ def test_security_overview_flags_disabled_guard_and_enabled_egress() -> None:
         agentforge_deployment_profile="local",
         agentforge_demo_mode=False,
         agentforge_allow_cloud_egress=True,
+        agentforge_allow_github_egress=False,
         agentforge_outbound_secret_guard=False,
         mysql_password=SecretStr(""),
     )
@@ -139,6 +142,7 @@ def test_security_overview_cloud_production_hardened_passes() -> None:
         agentforge_web_origin="https://agentforge.example.com",
         agentforge_demo_mode=True,
         agentforge_allow_cloud_egress=False,
+        agentforge_allow_github_egress=False,
         agentforge_outbound_secret_guard=True,
         mysql_password=SecretStr("prod-placeholder"),
     )
@@ -205,3 +209,25 @@ def test_security_alert_timestamp_normalization_sanity() -> None:
         created_at=naive_now.replace(tzinfo=UTC),
     )
     assert event.created_at.tzinfo == UTC
+
+
+def test_security_overview_github_egress_is_info_without_llm_warn() -> None:
+    settings = Settings(
+        agentforge_env="test",
+        agentforge_deployment_profile="local",
+        agentforge_demo_mode=True,
+        agentforge_allow_cloud_egress=False,
+        agentforge_allow_github_egress=True,
+        agentforge_outbound_secret_guard=True,
+        mysql_password=SecretStr("unit-test-placeholder"),
+    )
+    client = _make_client(settings=settings)
+    resp = client.get("/api/v1/security/overview")
+    assert resp.status_code == 200
+    data = resp.json()
+    checks = {item["id"]: item for item in data["checks"]}
+    assert data["config"]["cloud_egress_allowed"] is False
+    assert data["config"]["github_egress_allowed"] is True
+    assert checks["cloud_egress_policy"]["status"] == "pass"
+    assert checks["github_egress_policy"]["status"] == "info"
+    assert checks["github_egress_policy"]["value"] == "READ-ONLY"

@@ -23,6 +23,7 @@ from agentforge_api.modules.github.service import GitHubCenterService
 def _make_client(
     *,
     allow_egress: bool = False,
+    allow_github_egress: bool = False,
     demo_mode: bool = True,
     repo: str = "One0/AgentForge",
     api_base_url: str = "https://api.github.com",
@@ -33,6 +34,7 @@ def _make_client(
         agentforge_env="test",
         agentforge_demo_mode=demo_mode,
         agentforge_allow_cloud_egress=allow_egress,
+        agentforge_allow_github_egress=allow_github_egress,
         agentforge_github_repo=repo,
         agentforge_github_api_base_url=api_base_url,
         agentforge_github_token=SecretStr(token),
@@ -98,10 +100,10 @@ def test_github_overview_demo_mode_default_and_policy_posture() -> None:
 
 
 def test_github_overview_live_denied_without_egress() -> None:
-    client = _make_client(allow_egress=False, demo_mode=False)
+    client = _make_client(allow_egress=True, allow_github_egress=False, demo_mode=False)
     resp = client.get("/api/v1/github/overview?mode=live")
     assert resp.status_code == 403
-    assert resp.json()["error"]["code"] == "cloud_egress_denied"
+    assert resp.json()["error"]["code"] == "github_egress_denied"
 
 
 def test_github_overview_live_parses_upstream_and_sends_token() -> None:
@@ -185,7 +187,8 @@ def test_github_overview_live_parses_upstream_and_sends_token() -> None:
         return httpx.Response(404, json={"message": "not found"})
 
     client = _make_client(
-        allow_egress=True,
+        allow_egress=False,
+        allow_github_egress=True,
         demo_mode=False,
         token="test-readonly-token",
         transport=httpx.MockTransport(handler),
@@ -218,7 +221,12 @@ def test_github_overview_live_maps_http_errors(
     expected_code: str,
 ) -> None:
     transport = httpx.MockTransport(lambda _req: httpx.Response(status_code, json={}))
-    client = _make_client(allow_egress=True, demo_mode=False, transport=transport)
+    client = _make_client(
+        allow_egress=False,
+        allow_github_egress=True,
+        demo_mode=False,
+        transport=transport,
+    )
     resp = client.get("/api/v1/github/overview?mode=live")
     assert resp.status_code == expected_status
     assert resp.json()["error"]["code"] == expected_code
@@ -226,7 +234,12 @@ def test_github_overview_live_maps_http_errors(
 
 def test_github_overview_live_handles_invalid_json_and_network_error() -> None:
     bad_json_transport = httpx.MockTransport(lambda _req: httpx.Response(200, content=b"not-json"))
-    client_bad = _make_client(allow_egress=True, demo_mode=False, transport=bad_json_transport)
+    client_bad = _make_client(
+        allow_egress=False,
+        allow_github_egress=True,
+        demo_mode=False,
+        transport=bad_json_transport,
+    )
     resp_bad = client_bad.get("/api/v1/github/overview?mode=live")
     assert resp_bad.status_code == 502
     assert resp_bad.json()["error"]["code"] == "github_upstream_error"
@@ -234,7 +247,12 @@ def test_github_overview_live_handles_invalid_json_and_network_error() -> None:
     non_dict_transport = httpx.MockTransport(
         lambda _req: httpx.Response(200, content=json.dumps([]).encode("utf-8"))
     )
-    client_list = _make_client(allow_egress=True, demo_mode=False, transport=non_dict_transport)
+    client_list = _make_client(
+        allow_egress=False,
+        allow_github_egress=True,
+        demo_mode=False,
+        transport=non_dict_transport,
+    )
     resp_list = client_list.get("/api/v1/github/overview?mode=live")
     assert resp_list.status_code == 502
 
@@ -242,7 +260,8 @@ def test_github_overview_live_handles_invalid_json_and_network_error() -> None:
         raise httpx.ConnectError("network down")
 
     client_net = _make_client(
-        allow_egress=True,
+        allow_egress=False,
+        allow_github_egress=True,
         demo_mode=False,
         transport=httpx.MockTransport(boom),
     )

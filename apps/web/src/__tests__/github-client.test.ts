@@ -30,7 +30,7 @@ const SAMPLE_OVERVIEW = {
     read_only: true,
     required_scope: "repo:read",
     blocked_scopes: ["git:merge", "git:push"],
-    cloud_egress_allowed: false,
+    github_egress_allowed: false,
     token_configured: false,
     api_base_url: "https://api.github.com",
   },
@@ -74,7 +74,7 @@ describe("github-client", () => {
         new Response(
           JSON.stringify({
             error: {
-              code: "cloud_egress_denied",
+              code: "github_egress_denied",
               message: "Cloud egress disabled.",
             },
           }),
@@ -85,7 +85,7 @@ describe("github-client", () => {
 
     await expect(fetchGitHubOverview("live")).rejects.toMatchObject({
       name: "GitHubApiError",
-      code: "cloud_egress_denied",
+      code: "github_egress_denied",
       status: 403,
     } satisfies Partial<GitHubApiError>);
   });

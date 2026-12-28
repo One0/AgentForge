@@ -5,14 +5,21 @@ import { QueryProvider } from "@/shared/providers/query-provider";
 import { SecurityCenter } from "@/widgets/security-center/security-center";
 
 const OVERVIEW_PAYLOAD = {
-  summary: { pass_count: 5, warn_count: 2, fail_count: 0, info_count: 1 },
+  summary: { pass_count: 6, warn_count: 2, fail_count: 0, info_count: 1 },
   checks: [
     {
       id: "cloud_egress_policy",
-      label: "Cloud Egress Gate",
-      status: "warn",
-      value: "ENABLED",
-      detail: "Shared flag enables cloud providers and live GitHub reads.",
+      label: "Cloud LLM Egress Gate",
+      status: "pass",
+      value: "OFF",
+      detail: "Cloud LLM egress is blocked by default.",
+    },
+    {
+      id: "github_egress_policy",
+      label: "GitHub Live Egress",
+      status: "info",
+      value: "READ-ONLY",
+      detail: "Read-only api.github.com access only.",
     },
   ],
   config: {
@@ -22,7 +29,8 @@ const OVERVIEW_PAYLOAD = {
     auth_required: false,
     cookie_secure: false,
     cookie_samesite: "lax",
-    cloud_egress_allowed: true,
+    cloud_egress_allowed: false,
+    github_egress_allowed: true,
     outbound_secret_guard: true,
     daily_cloud_token_limit: 200000,
     daily_cloud_budget_usd: 2.0,
@@ -97,8 +105,9 @@ describe("SecurityCenter", () => {
       </QueryProvider>,
     );
 
-    await screen.findByText("Cloud Egress Gate");
-    expect(screen.getByText("5 pass • 2 warn")).toBeInTheDocument();
+    await screen.findByText("Cloud LLM Egress Gate");
+    expect(screen.getByText("GitHub Live Egress")).toBeInTheDocument();
+    expect(screen.getByText("6 pass • 2 warn")).toBeInTheDocument();
     expect(screen.getByText("git:push")).toBeInTheDocument();
     expect(screen.getByText("provider.egress")).toBeInTheDocument();
 

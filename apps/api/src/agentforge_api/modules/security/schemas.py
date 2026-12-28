@@ -40,6 +40,7 @@ class SecurityConfigFlags(BaseModel):
     cookie_secure: bool
     cookie_samesite: str
     cloud_egress_allowed: bool
+    github_egress_allowed: bool
     outbound_secret_guard: bool
     daily_cloud_token_limit: int
     daily_cloud_budget_usd: float

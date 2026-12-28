@@ -11,7 +11,7 @@ class GitHubPolicyPosture(BaseModel):
     read_only: bool
     required_scope: str
     blocked_scopes: list[str]
-    cloud_egress_allowed: bool
+    github_egress_allowed: bool
     token_configured: bool
     api_base_url: str
 
