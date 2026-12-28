@@ -69,6 +69,9 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     anthropic_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     gemini_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    agentforge_github_repo: str = "One0/AgentForge"
+    agentforge_github_api_base_url: str = "https://api.github.com"
+    agentforge_github_token: SecretStr = Field(default_factory=lambda: SecretStr(""))
 
     @field_validator("agentforge_env", mode="before")
     @classmethod
