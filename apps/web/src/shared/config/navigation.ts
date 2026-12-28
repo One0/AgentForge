@@ -86,8 +86,7 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "GitHub Center",
     href: "/github",
     section: "Engineering",
-    versionTag: "v0.3",
-    status: "planned",
+    status: "active",
     icon: GitBranch,
   },
   {
@@ -95,7 +94,7 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Security Center",
     href: "/security",
     section: "Engineering",
-    versionTag: "v0.3",
+    versionTag: "v0.4",
     status: "planned",
     icon: ShieldCheck,
   },

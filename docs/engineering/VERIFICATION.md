@@ -309,3 +309,11 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | GitHub Actions CI (`PR #28` `512807a` & `main` `67bfd36`) | PR run `51954388093` (`Backend` `16s`, `Frontend` `40s`, `MySQL 8.4` `43s`); `main` run `52128288503` (`MySQL 8.4` `48s`, `Frontend` `37s`, `Backend` `22s`) | PASS |
 | ED25519-signed tag `v0.3.0` & GitHub Release | Tag `v0.3.0` -> `67bfd361e0a9893b4455c19f76e478f9f5e6eb21` (`Good "git" signature`); published at `https://github.com/One0/AgentForge/releases/tag/v0.3.0` | PASS |
 | Explicit owner 7-route browser walkthrough & `agent-teams-light.png` sign-off note | Release published before pasted visual sign-off note | NOT RUN |
+
+## Mission 028 — GitHub Center (2026-12-28)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Read-only pre-flight (`config.py`, `security.py`, `permissions.py`, `globals.css`) | Completed on `main` @ `a9692a6`; `gh version 2.108.0` | PASS |
+| `modules/github/` API, SSRF/URL policy, RBAC & `test_github.py` | Pending implementation | NOT RUN |
+| `/github` UI (`DESIGN V2`), `navigation.ts`, XP sync (`Level 19 • 5200 XP`) & Vitest | Pending implementation | NOT RUN |
+| `make release-check`, `make secret-check`, ED25519 & CI (`PR #30`) | Pending PR creation | NOT RUN |

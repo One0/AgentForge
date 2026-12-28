@@ -40,6 +40,7 @@ _VIEWER_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("GET", re.compile(r"^/api/v1/teams$")),
     ("GET", re.compile(r"^/api/v1/teams/[^/]+$")),
     ("GET", re.compile(r"^/api/v1/teams/[^/]+/runs$")),
+    ("GET", re.compile(r"^/api/v1/github/overview$")),
     ("GET", re.compile(r"^/api/v1/audit-logs$")),
     ("GET", re.compile(r"^/api/v1/workflows(?:/.*)?$")),
     ("GET", re.compile(r"^/api/v1/workflow-runs(?:/.*)?$")),
