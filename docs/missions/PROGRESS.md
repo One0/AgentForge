@@ -1,13 +1,13 @@
 # Mission Progress — AgentForge
 
 - **Developer Level:** Level 19 (Orchestration Release Captain)
-- **Verified XP:** `5500 XP`
+- **Verified XP:** `5750 XP`
 - **Latest Release:** `v0.3.0 — Agent Teams, @sha256: Pinning & VPS Pre-Rollout Gate` (`67bfd36`, signed tag & GitHub Release live)
 - **Current Version:** `0.3.0` (`v0.4.0-dev` in progress)
-- **Active Branch:** `feature/security-center` (base `main` @ `527b2e1`)
-- **Active Pull Request:** None (PR #31 planned for Mission 029)
-- **Current Quality Gate:** Mission 029 (`NOT RUN` — pre-flight pending)
-- **Next Objective:** Ship **Security Center** (`/security`, PR #31) covering posture checks, redacted security telemetry, least-privilege matrices, and an in-memory outbound secret guard tester.
+- **Active Branch:** `feature/split-github-egress` (base `main` @ `9aac7e0`)
+- **Active Pull Request:** None (PR #32 planned for Mission 030)
+- **Current Quality Gate:** Mission 030 (`NOT RUN` — implementation in progress)
+- **Next Objective:** Isolate `AGENTFORGE_ALLOW_GITHUB_EGRESS` from `AGENTFORGE_ALLOW_CLOUD_EGRESS` across config, GitHub Center, Security Center, tests, and local `.env`.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -20,7 +20,8 @@
 | 026 | Agent Teams (`0005`, `sequential`/`supervisor`, RBAC, `/teams`, CI parity, `PR #27`, `02ad18c`) | 300 XP | PASS | 300 XP |
 | 027 | Release `v0.3.0` Prep, Signed Tag & Close-Out (`PR #28` `67bfd36`, `PR #29` `a9692a6`) | 250 XP | PASS | 250 XP |
 | 028 | Engineering: GitHub Center (`/github`, read-only, `PR #30`, `527b2e1`) | 300 XP | PASS | 300 XP |
-| 029 | Engineering: Security Center (`/security`, posture & secret guard tester) | 250 XP | IN PROGRESS | 0 XP |
+| 029 | Engineering: Security Center (`/security`, posture & tester, `PR #31`, `9aac7e0`) | 250 XP | PASS | 250 XP |
+| 030 | Security Isolation: Split `AGENTFORGE_ALLOW_GITHUB_EGRESS` | 200 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (002) · *Repository Launched* (003) · *First Green CI* (004) · *Database Keeper* (005) · *Blueprint Architect* (006)
@@ -28,4 +29,4 @@
 - *Debt Clearer* (012) · *Gatekeeper of Persistence* (013) · *Audit Trail Sentinel* (014) · *Cloud-First Architect* (015) · *Cloud Gateway Engineer* (016)
 - *Budget & Routing Strategist* (017) · *Access Control Guardian* (018) · *Telemetry Operator* (019) · *Workflow Orchestrator* (020)
 - *Fortress Blueprint Architect* (021) · *Release Sentinel* (022) · *v0.2.0 Release Captain* (023) · *Showcase Curator* (024) · *VPS Gatekeeper* (025)
-- *Squad Commander* (026) · *v0.3.0 Release Captain* (027, `v0.3.0` live) · *Repo Watchkeeper* (028, PR #30, GitHub Center)
+- *Squad Commander* (026) · *v0.3.0 Release Captain* (027, `v0.3.0` live) · *Repo Watchkeeper* (028) · *Posture Sentinel* (029)
