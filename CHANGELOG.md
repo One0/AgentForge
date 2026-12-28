@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
+### Added
+- **GitHub Center (`/github`, `#30`):** Added strictly read-only `modules/github/` (`GET /api/v1/github/overview`) supporting deterministic offline `DEMO SNAPSHOT` mode and opt-in `live` reads against `https://api.github.com` (`follow_redirects=False`, SSRF allowlist, `owner/repo` slug validation, `https://github.com` link sanitization, HTTP error mapping), RBAC (`viewer`; mutations fail closed to `admin`), Zod-validated `github-client.ts`, `/github` UI (`Pull Requests`, `CI Workflows`, `Releases`), and read-only policy banner (`git:push` and `git:merge` remain locked).
+- **Security Center (`/security`, `#31`):** Added zero-egress `modules/security/` exposing `GET /api/v1/security/overview` (fail-closed posture checks, least-privilege allowlist/blocklist matrices across agents, workflows, `ALLOWED_API_KEY_ENV_VARS`, and secret guard rules, plus redacted aggregate MySQL `8.4` telemetry with graceful DB-unavailable degradation) and in-memory `POST /api/v1/security/scan-preview` (`persisted=false`, matched rule names only, max `16,000` chars). Added `test_security.py`, `test_security_mysql_integration.py` (with `--cov=agentforge_api.modules.security.repository` parity in `Makefile` and `.github/workflows/ci.yml`), `security-client.ts`, and `/security` UI.
+- **Retina Showcase Refresh (`#33`):** Extended `scripts/capture_screenshots.py` to capture Dark/Light Retina screenshots for `/github` and `/security` (`15` PNGs + `2` updated `v0.4.0` SVG hero banners across all `9` active routes).
+
+### Changed
+- **Independent GitHub vs. Cloud LLM Egress (`#32`):** Added `AGENTFORGE_ALLOW_GITHUB_EGRESS=false` in `core/config.py` and `.env.example`, decoupling live `api.github.com` reads (`403 github_egress_denied`) from `AGENTFORGE_ALLOW_CLOUD_EGRESS` (dedicated to cloud LLM adapters). Updated `Security Center` to report `Cloud LLM Egress Gate` separately from `GitHub Live Egress` (`pass` / `info READ-ONLY`), verified in both cross-flag directions.
+- Documented optional `AGENTFORGE_GITHUB_*` settings in `.env.example` and exported `list_secret_guard_rules()` from `modules/providers/outbound_guard.py`.
+- Updated `GitHub Center` `User-Agent` to `AgentForge-GitHubCenter/0.4.0`, synced UI progress labels (`Level 19 • 5950 XP`) and roadmap snapshot (`v0.1.0 → v0.4.0`), and bumped version across all 4 manifests and `apps/api/uv.lock` from `0.3.0` to `0.4.0`.
+
+### Security
+- Verified zero secret exposure in `GitHub Center` (`token_configured` boolean only) and `Security Center` (`scan-preview` returns rule names only without persisting or echoing input; telemetry excludes usernames, IPs, `actor_id`, and `details_json`), alongside `gitleaks` history scans.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

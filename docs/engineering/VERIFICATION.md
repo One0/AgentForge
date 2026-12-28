@@ -334,7 +334,17 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 030 — Split `AGENTFORGE_ALLOW_GITHUB_EGRESS` (2026-12-28)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Cross-flag isolation (`config.py`, `github/`, `security/`, `.env.example`, UI) | Pending Step 2–3 | NOT RUN |
-| `AGENTFORGE_ALLOW_CLOUD_EGRESS=false AGENTFORGE_ALLOW_GITHUB_EGRESS=false make release-check` | Pending Step 4 | NOT RUN |
-| Local `.env` split & live smoke (`/security` without LLM `warn` + `/github?mode=live`) | Pending Step 5 | NOT RUN |
-| Post-commit `make secret-check`, ED25519 & CI (`PR #32`) | Pending PR creation | NOT RUN |
+| Full local `AGENTFORGE_ALLOW_CLOUD_EGRESS=false AGENTFORGE_ALLOW_GITHUB_EGRESS=false make release-check` | `VERSION_CHECK` (`0.3.0` x4), `DOCS_CHECK` (`25` `.md`, `13` assets, `0` issues), `Ruff` (`111`), `mypy --strict` (`105`), `135 passed` (`89.95%`), `Vitest` `23/23` / `56/56`, `next build` `11/11` | PASS |
+| Live cross-flag isolation smoke (both directions) | `llm=True, github=False`: `cloud_egress_policy=warn`, `openai/test` ok (`95` models); `llm=False, github=True`: `cloud_egress_policy=pass`, `github_egress_policy=info/READ-ONLY`, `github/overview?mode=live` `pulls=8`, `openai/test` `403 cloud_egress_denied` (`cid=f25f24d8716644d7b5c97bec88167180`) | PASS |
+| Post-commit `make secret-check` & ED25519 | `76 commits scanned`, `~2.10 MB` in `671ms`, `no leaks found`; `eb3acbc` and `6a1a0da` signed | PASS |
+| GitHub Actions CI (`PR #32` `6a1a0da` & `main` `ad031da`) | PR run `52346305785` (`MySQL 8.4` `39s`, `Frontend` `47s`, `Backend` `23s`); `main` run `52348587106` (`Backend` `22s`, `Frontend` `44s`, `MySQL 8.4` `46s`) | PASS |
+| PR #32 merged into `main` | Merge commit `ad031da` (`23 files changed, 152 insertions(+), 70 deletions(-)`); branch deleted locally and remotely | PASS |
+
+## Mission 031 — Release `AgentForge v0.4.0` (2026-12-28)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Read-only release pre-flight (`0.3.0` refs, SVGs, `capture_screenshots.py`, `CHANGELOG.md`, `README.md`) | Pending Step 2 | NOT RUN |
+| Version bump `0.4.0` (4 manifests + `uv.lock`), `CHANGELOG.md`, `README.md`, SVG banners & UI sync | Pending implementation | NOT RUN |
+| Retina screenshots (`/github`, `/security`) & `docs/assets/` check | Pending capture | NOT RUN |
+| Consolidated 9-route browser walkthrough (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/audit`, `/login`) | Pending owner check | NOT RUN |
+| `make release-check`, `make api-test-mysql`, `make secret-check`, PR #33 CI, signed tag `v0.4.0` & GitHub Release | Pending PR & tag | NOT RUN |
