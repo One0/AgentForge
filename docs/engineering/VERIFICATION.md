@@ -343,8 +343,11 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 031 — Release `AgentForge v0.4.0` (2026-12-28)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Read-only release pre-flight (`0.3.0` refs, SVGs, `capture_screenshots.py`, `CHANGELOG.md`, `README.md`) | Pending Step 2 | NOT RUN |
-| Version bump `0.4.0` (4 manifests + `uv.lock`), `CHANGELOG.md`, `README.md`, SVG banners & UI sync | Pending implementation | NOT RUN |
-| Retina screenshots (`/github`, `/security`) & `docs/assets/` check | Pending capture | NOT RUN |
-| Consolidated 9-route browser walkthrough (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/audit`, `/login`) | Pending owner check | NOT RUN |
-| `make release-check`, `make api-test-mysql`, `make secret-check`, PR #33 CI, signed tag `v0.4.0` & GitHub Release | Pending PR & tag | NOT RUN |
+| `make api-test-mysql` (MySQL `8.4`, `7` repositories) | `7 passed, 135 deselected, 1 warning in 1.09s`; `security.repository` `95%`, total `78.87%` (threshold `75%`) | PASS |
+| Retina showcase refresh (`scripts/capture_screenshots.py`) | `15/15` PNGs (`2880x1800`) captured in `27.0s` + `2` updated `v0.4.0` SVG banners (`17` assets total); `README.md` Preview updated | PASS |
+| Full local `make release-check` (`b99f956`, egress flags `false`) | `VERSION_CHECK` (`0.4.0` x4), `DOCS_CHECK` (`25` `.md`, `17` assets, `0` issues), `uv lock` (`42`, `5ms`), `Ruff` (`111`), `mypy --strict` (`105`), `135 passed` (`89.95%`), `Vitest` `23/23` / `56/56`, `next build` `11/11` routes | PASS |
+| Post-commit `make secret-check` & ED25519 commits | `78 commits scanned`, `~2.12 MB` in `688ms`, `no leaks found`; `a20ab5f` and `b99f956` signed | PASS |
+| GitHub Actions CI (`PR #33` `b99f956` & `main` `c2e3346`) | PR run `52350735403` (`MySQL 8.4` `42s`, `Backend` `25s`, `Frontend` `52s`); `main` run `52351481833` (`Backend` `21s`, `Frontend` `48s`, `MySQL 8.4` `50s`) | PASS |
+| PR #33 merged into `main` | Merge commit `c2e3346` (`36 files changed, 187 insertions(+), 63 deletions(-)`); branch deleted locally and remotely | PASS |
+| ED25519-signed tag `v0.4.0` & GitHub Release | Tag `v0.4.0` -> `c2e334621f2d41073b0ccce251b2224a6c5793a2` (`Good "git" signature`); published at `https://github.com/One0/AgentForge/releases/tag/v0.4.0` (`isDraft=false`, `isPrerelease=false`) | PASS |
+| Owner visual review of new PNGs & `9`-route browser walkthrough | Not explicitly confirmed in chat log yet | NOT RUN |
