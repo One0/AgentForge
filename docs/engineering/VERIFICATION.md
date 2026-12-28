@@ -351,3 +351,11 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | PR #33 merged into `main` | Merge commit `c2e3346` (`36 files changed, 187 insertions(+), 63 deletions(-)`); branch deleted locally and remotely | PASS |
 | ED25519-signed tag `v0.4.0` & GitHub Release | Tag `v0.4.0` -> `c2e334621f2d41073b0ccce251b2224a6c5793a2` (`Good "git" signature`); published at `https://github.com/One0/AgentForge/releases/tag/v0.4.0` (`isDraft=false`, `isPrerelease=false`) | PASS |
 | Owner visual review of new PNGs & `9`-route browser walkthrough | Not explicitly confirmed in chat log yet | NOT RUN |
+
+## Mission 032 — Developer Journey (2026-12-28)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Read-only pre-flight (`navigation.ts`, `app-shell.tsx`, `PROGRESS.md`) | Completed on `main` @ `f97825a` (`PR #34` `main` CI run `52377081670` PASS); `30` achievements confirmed, `225 XP` historical rollup gap flagged in `001–024` summary rows | PASS |
+| `/journey` UI (`DESIGN V2`), typed `journey-data.ts`, `navigation.ts` & XP sync (`Level 20 • 6200 XP`) | Pending Step 2 | NOT RUN |
+| `journey-data.test.ts` parity test vs `PROGRESS.md` & `developer-journey.test.tsx` | Pending Step 2 | NOT RUN |
+| `make release-check`, `make secret-check`, ED25519 & CI (`PR #35`) | Pending Step 3 | NOT RUN |
