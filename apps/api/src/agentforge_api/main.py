@@ -20,6 +20,7 @@ from agentforge_api.modules.auth.router import auth_router, enforce_api_access
 from agentforge_api.modules.github.router import github_router
 from agentforge_api.modules.health.router import health_router, system_router
 from agentforge_api.modules.providers.router import models_router, providers_router
+from agentforge_api.modules.security.router import security_router
 from agentforge_api.modules.teams.router import teams_router
 from agentforge_api.modules.workflows.router import workflows_router
 
@@ -99,6 +100,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(providers_router, prefix="/api/v1", dependencies=api_deps)
     app.include_router(models_router, prefix="/api/v1", dependencies=api_deps)
     app.include_router(github_router, prefix="/api/v1", dependencies=api_deps)
+    app.include_router(security_router, prefix="/api/v1", dependencies=api_deps)
     app.include_router(teams_router, prefix="/api/v1", dependencies=api_deps)
     app.include_router(workflows_router, prefix="/api/v1", dependencies=api_deps)
     return app

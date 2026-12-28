@@ -52,6 +52,11 @@ class OutboundGuardResult:
     matched_rules: tuple[str, ...]
 
 
+def list_secret_guard_rules() -> tuple[str, ...]:
+    """Return configured outbound secret guard rule identifiers."""
+    return tuple(rule_name for rule_name, _ in _SECRET_RULES)
+
+
 def scan_outbound_payload(*texts: str) -> OutboundGuardResult:
     """Inspect outbound strings for high-confidence credentials."""
     matched: list[str] = []
