@@ -94,8 +94,7 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Security Center",
     href: "/security",
     section: "Engineering",
-    versionTag: "v0.4",
-    status: "planned",
+    status: "active",
     icon: ShieldCheck,
   },
   {

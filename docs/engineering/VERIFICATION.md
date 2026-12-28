@@ -314,6 +314,17 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
 | Read-only pre-flight (`config.py`, `security.py`, `permissions.py`, `globals.css`) | Completed on `main` @ `a9692a6`; `gh version 2.108.0` | PASS |
-| `modules/github/` API, SSRF/URL policy, RBAC & `test_github.py` | Pending implementation | NOT RUN |
-| `/github` UI (`DESIGN V2`), `navigation.ts`, XP sync (`Level 19 • 5200 XP`) & Vitest | Pending implementation | NOT RUN |
-| `make release-check`, `make secret-check`, ED25519 & CI (`PR #30`) | Pending PR creation | NOT RUN |
+| Full local `make release-check` (`1a2474a` code) | `VERSION_CHECK` (`0.3.0` x4), `DOCS_CHECK` (`25` `.md`, `13` assets, `0` issues), `uv lock` (`42`, `4ms`), `pnpm peers`, `audit --prod` clean; `api-check` (`Ruff` `104`, `mypy --strict` `98`, `126 passed`, `90.18%`); `web-check` (`Vitest` `21/21` / `51/51`, `2.77s`, `next build` `16.5.3` Turbopack `694ms`, `10/10` routes incl. `/github`) | PASS |
+| Live GitHub API smoke (`?mode=live`) | `cid=53b31ee185e54aa69677da2a6e619fa7`: `One0/AgentForge` (`Apache-2.0`, `20` topics), `8` merged PRs (`#22`–`#29`), `3` releases (`v0.1.0`–`v0.3.0`), `8` green CI runs (latest `52299416781`), `read_only=true`, `token_configured=true`, no secret leakage | PASS |
+| Post-commit `make secret-check` & ED25519 | `72 commits scanned`, `~2.02 MB` in `648ms`, `no leaks found`; `fb4179d` and `1a2474a` signed | PASS |
+| GitHub Actions CI (`PR #30` `1a2474a` & `main` `527b2e1`) | PR run `52305870171` (`Backend` `20s`, `MySQL 8.4` `35s`, `Frontend` `34s`); `main` run `52306381284` (`Frontend` `38s`, `MySQL 8.4` `39s`, `Backend` `21s`) | PASS |
+| PR #30 merged into `main` | Merge commit `527b2e1` (`23 files changed, 1730 insertions(+), 22 deletions(-)`); branch deleted locally and remotely | PASS |
+| Manual browser walkthrough `/github` (`Demo` -> `Live API`, Dark/Light) | Not explicitly confirmed in chat log yet | NOT RUN |
+
+## Mission 029 — Security Center (2026-12-28)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Read-only pre-flight (`auth`, `audit`, `redaction`, `.env.example`, `providers`) | Pending Step 2 | NOT RUN |
+| `modules/security/` API, RBAC, telemetry, secret guard tester & tests | Pending implementation | NOT RUN |
+| `/security` UI (`DESIGN V2`), `navigation.ts`, XP sync & Vitest | Pending implementation | NOT RUN |
+| `make release-check`, `make api-test-mysql`, `make secret-check`, ED25519 & `PR #31` | Pending PR creation | NOT RUN |
