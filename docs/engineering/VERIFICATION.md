@@ -303,8 +303,9 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 027 — Release `v0.3.0` Prep, 7-Route Walkthrough & Signed Tag (2026-12-26)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Pre-flight (manifests, version grep, SVG banners, `teams` API status) | Pending Step 2 | NOT RUN |
-| Version bump `0.2.0` -> `0.3.0`, `uv.lock`, `CHANGELOG.md`, `README.md`, SVG & UI sync | Pending implementation | NOT RUN |
-| `make api-test-mysql`, `make compose-prod-validate` & `make release-check` | Pending implementation | NOT RUN |
-| Manual 7-route browser walkthrough (incl. `/teams`) | Pending owner verification | NOT RUN |
-| PR #28 merge, ED25519-signed tag `v0.3.0` & GitHub Release | Pending PR #28 | NOT RUN |
+| Version bump `0.2.0` -> `0.3.0`, `uv.lock`, `CHANGELOG.md`, `README.md`, SVG & UI sync | `512807a` (`29 files changed, 333 insertions(+), 77 deletions(-)`); theme-aware `<select>` (`bg-[var(--af-surface)] text-[var(--af-text)]`); valid XML SVG banners | PASS |
+| Showcase seed & Retina capture | `scripts/seed_showcase_teams.py` (`pr-review-pipeline`, `sequential`, `demo=True`, `3` turns, `348` tok.); `11` PNGs (`2880x1800`) in `19.9s`; `DOCS_CHECK` (`25` `.md`, `13` assets, `0` issues) | PASS |
+| `make api-test-mysql`, `make compose-prod-validate` & `make release-check` | `6 passed` (`78.18%`, `teams.repository` `76%`); port isolation OK; `117 passed` (`90.00%`), `Vitest` `19/19` / `47/47`, `next build` `9/9`, `gitleaks` `69 commits` clean | PASS |
+| GitHub Actions CI (`PR #28` `512807a` & `main` `67bfd36`) | PR run `51954388093` (`Backend` `16s`, `Frontend` `40s`, `MySQL 8.4` `43s`); `main` run `52128288503` (`MySQL 8.4` `48s`, `Frontend` `37s`, `Backend` `22s`) | PASS |
+| ED25519-signed tag `v0.3.0` & GitHub Release | Tag `v0.3.0` -> `67bfd361e0a9893b4455c19f76e478f9f5e6eb21` (`Good "git" signature`); published at `https://github.com/One0/AgentForge/releases/tag/v0.3.0` | PASS |
+| Explicit owner 7-route browser walkthrough & `agent-teams-light.png` sign-off note | Release published before pasted visual sign-off note | NOT RUN |
