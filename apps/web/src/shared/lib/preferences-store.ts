@@ -1,7 +1,9 @@
 export type ThemeMode = "dark" | "light";
+export type GitHubDefaultMode = "demo" | "live";
 
-const THEME_STORAGE_KEY = "agentforge.theme";
-const MOTION_STORAGE_KEY = "agentforge.reduced-motion";
+export const THEME_STORAGE_KEY = "agentforge.theme";
+export const MOTION_STORAGE_KEY = "agentforge.reduced-motion";
+export const GITHUB_MODE_STORAGE_KEY = "agentforge.github-default-mode";
 
 const listeners = new Set<() => void>();
 
@@ -14,7 +16,12 @@ function notify(): void {
 export function subscribePreferences(listener: () => void): () => void {
   listeners.add(listener);
   const handleStorage = (event: StorageEvent) => {
-    if (event.key === THEME_STORAGE_KEY || event.key === MOTION_STORAGE_KEY) {
+    if (
+      event.key === null ||
+      event.key === THEME_STORAGE_KEY ||
+      event.key === MOTION_STORAGE_KEY ||
+      event.key === GITHUB_MODE_STORAGE_KEY
+    ) {
       listener();
     }
   };
@@ -71,6 +78,39 @@ export function setReducedMotionPreference(next: boolean): void {
     window.localStorage.setItem(MOTION_STORAGE_KEY, next ? "true" : "false");
   } catch {
     // Ignore storage write errors in restricted browsing contexts.
+  }
+  notify();
+}
+
+export function getGitHubDefaultModeSnapshot(): GitHubDefaultMode {
+  try {
+    const stored = window.localStorage.getItem(GITHUB_MODE_STORAGE_KEY);
+    return stored === "live" ? "live" : "demo";
+  } catch {
+    return "demo";
+  }
+}
+
+export function getServerGitHubDefaultModeSnapshot(): GitHubDefaultMode {
+  return "demo";
+}
+
+export function setGitHubDefaultModePreference(next: GitHubDefaultMode): void {
+  try {
+    window.localStorage.setItem(GITHUB_MODE_STORAGE_KEY, next);
+  } catch {
+    // Ignore storage write errors in restricted browsing contexts.
+  }
+  notify();
+}
+
+export function resetPreferences(): void {
+  try {
+    window.localStorage.removeItem(THEME_STORAGE_KEY);
+    window.localStorage.removeItem(MOTION_STORAGE_KEY);
+    window.localStorage.removeItem(GITHUB_MODE_STORAGE_KEY);
+  } catch {
+    // Ignore storage removal errors in restricted browsing contexts.
   }
   notify();
 }

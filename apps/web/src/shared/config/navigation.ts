@@ -118,8 +118,7 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Settings",
     href: "/settings",
     section: "Growth",
-    versionTag: "v0.1+",
-    status: "planned",
+    status: "active",
     icon: Settings,
   },
 ];

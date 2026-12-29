@@ -1,4 +1,4 @@
-export type JourneyEra = "v0.1.0" | "v0.2.0" | "v0.3.0" | "v0.4.0";
+export type JourneyEra = "v0.1.0" | "v0.2.0" | "v0.3.0" | "v0.4.0" | "v0.5.0";
 
 export type AchievementCategory =
   | "Foundation"
@@ -47,14 +47,14 @@ export interface DeveloperJourneySnapshot {
 export const DEVELOPER_JOURNEY_SNAPSHOT: DeveloperJourneySnapshot = {
   level: 20,
   rank: "Engineering Release Captain",
-  verifiedXp: 6200,
+  verifiedXp: 6450,
   currentVersion: "0.4.0",
   activeHorizon: "v0.5.0-dev",
   sourceDoc: "docs/missions/PROGRESS.md",
   repoUrl: "https://github.com/One0/AgentForge",
 };
 
-export const JOURNEY_ERAS: ReadonlyArray<JourneyEra> = ["v0.1.0", "v0.2.0", "v0.3.0", "v0.4.0"];
+export const JOURNEY_ERAS: ReadonlyArray<JourneyEra> = ["v0.1.0", "v0.2.0", "v0.3.0", "v0.4.0", "v0.5.0"];
 
 export const JOURNEY_ACHIEVEMENT_CATEGORIES: ReadonlyArray<AchievementCategory> = [
   "Foundation",
@@ -165,6 +165,15 @@ export const JOURNEY_MISSIONS: ReadonlyArray<JourneyMissionEntry> = [
     status: "PASS",
     reference: "PR #33 (c2e3346), PR #34 (f97825a)",
   },
+  {
+    id: "032",
+    title: "Growth: Developer Journey (/journey, parity test & XP sync)",
+    era: "v0.5.0",
+    rewardXp: 250,
+    verifiedXp: 250,
+    status: "PASS",
+    reference: "PR #35 (bc84129)",
+  },
 ];
 
 export const JOURNEY_RELEASES: ReadonlyArray<JourneyReleaseEntry> = [
@@ -253,4 +262,5 @@ export const JOURNEY_ACHIEVEMENTS: ReadonlyArray<JourneyAchievementEntry> = [
   { title: "Posture Sentinel", missionRef: "029", category: "Security", era: "v0.4.0" },
   { title: "Egress Separator", missionRef: "030", category: "Security", era: "v0.4.0" },
   { title: "v0.4.0 Release Captain", missionRef: "031", category: "Release", era: "v0.4.0" },
+  { title: "Pathfinder Chronicler", missionRef: "032", category: "Engineering", era: "v0.5.0" },
 ];
