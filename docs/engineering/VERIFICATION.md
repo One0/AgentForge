@@ -355,7 +355,16 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 032 — Developer Journey (2026-12-28)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Read-only pre-flight (`navigation.ts`, `app-shell.tsx`, `PROGRESS.md`) | Completed on `main` @ `f97825a` (`PR #34` `main` CI run `52377081670` PASS); `30` achievements confirmed, `225 XP` historical rollup gap flagged in `001–024` summary rows | PASS |
-| `/journey` UI (`DESIGN V2`), typed `journey-data.ts`, `navigation.ts` & XP sync (`Level 20 • 6200 XP`) | Pending Step 2 | NOT RUN |
-| `journey-data.test.ts` parity test vs `PROGRESS.md` & `developer-journey.test.tsx` | Pending Step 2 | NOT RUN |
-| `make release-check`, `make secret-check`, ED25519 & CI (`PR #35`) | Pending Step 3 | NOT RUN |
+| Full local `make release-check` (`e1d2cd1` code, egress flags `false`) | `VERSION_CHECK` (`0.4.0` x4), `DOCS_CHECK` (`25` `.md`, `17` assets, `0` issues), `uv lock` (`42`, `17ms`), `Ruff` (`111`), `mypy --strict` (`105`), `135 passed` (`89.95%`), `Vitest` `25/25` / `60/60` (`journey-data.test.ts` `3/3`), `next build` `12/12` routes incl. `/journey` | PASS |
+| Post-commit `make secret-check` & ED25519 | `81 commits scanned`, `~2.16 MB` in `654ms`, `no leaks found`; `54ff44e` and `e1d2cd1` signed | PASS |
+| GitHub Actions CI (`PR #35` `e1d2cd1` & `main` `bc84129`) | PR run `52501443757` (`Backend` `18s`, `Frontend` `39s`, `MySQL 8.4` `41s`); `main` run `52501961076` (`Backend` `19s`, `MySQL 8.4` `36s`, `Frontend` `49s`) | PASS |
+| PR #35 merged into `main` | Merge commit `bc84129` (`13 files changed, 845 insertions(+), 22 deletions(-)`); branch deleted locally and remotely | PASS |
+| Manual browser walkthrough (`/journey`) | Not explicitly confirmed in chat log yet | NOT RUN |
+
+## Mission 033 — Settings (2026-12-29)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Read-only pre-flight (`preferences-store.ts`, `env.ts`, `system-client.ts`, `github-center.tsx`, `navigation.ts`) | Completed on `main` @ `bc84129` | PASS |
+| `/settings` UI, `preferences-store.ts` extension, `github-center.tsx` default mode & XP sync (`6450 XP`) | Pending Step 2 | NOT RUN |
+| `preferences-store.test.ts`, `settings-panel.test.tsx`, `journey-data.test.ts` parity (`31` badges) | Pending Step 2 | NOT RUN |
+| `make release-check`, `make secret-check`, ED25519 & CI (`PR #36`) | Pending Step 3 | NOT RUN |

@@ -16,7 +16,13 @@ import {
   XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+import {
+  getGitHubDefaultModeSnapshot,
+  getServerGitHubDefaultModeSnapshot,
+  subscribePreferences,
+} from "@/shared/lib/preferences-store";
 
 import {
   type GitHubMode,
@@ -48,7 +54,13 @@ function RunStatusIcon({ conclusion, status }: { conclusion: string | null; stat
 }
 
 export function GitHubCenter() {
-  const [mode, setMode] = useState<GitHubMode>("demo");
+  const defaultMode = useSyncExternalStore(
+    subscribePreferences,
+    getGitHubDefaultModeSnapshot,
+    getServerGitHubDefaultModeSnapshot,
+  );
+  const [overrideMode, setMode] = useState<GitHubMode | null>(null);
+  const mode = overrideMode ?? defaultMode;
   const [activeTab, setActiveTab] = useState<TabId>("pulls");
 
   const overviewQuery = useQuery({

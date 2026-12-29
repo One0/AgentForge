@@ -7,7 +7,7 @@ describe("DeveloperJourney", () => {
   it("renders summary KPIs, filters missions, and switches between Releases and Achievements", () => {
     render(<DeveloperJourney />);
 
-    expect(screen.getByText("LEVEL 20 • 6200 XP")).toBeInTheDocument();
+    expect(screen.getByText("LEVEL 20 • 6450 XP")).toBeInTheDocument();
     expect(screen.getByText("Engineering Release Captain")).toBeInTheDocument();
     expect(screen.getByText(/Audit Note:/i)).toBeInTheDocument();
 
@@ -22,7 +22,7 @@ describe("DeveloperJourney", () => {
       screen.getByText("Engineering Workspace, Egress Isolation & Retina Showcase"),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Achievements \(30\)/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Achievements \(31\)/i }));
     fireEvent.click(screen.getByRole("button", { name: "All Eras" }));
     fireEvent.click(screen.getByRole("button", { name: "Release" }));
     expect(screen.getByText("v0.4.0 Release Captain")).toBeInTheDocument();
