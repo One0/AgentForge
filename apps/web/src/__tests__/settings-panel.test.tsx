@@ -28,7 +28,7 @@ describe("SettingsPanel", () => {
             status: "ok",
             ready: true,
             service: "agentforge-api",
-            version: "0.4.0",
+            version: "0.5.0",
             environment: "development",
             demo_mode: true,
             checks: { api: "ok", database: "ok", lm_studio: "not_checked" },
@@ -41,7 +41,7 @@ describe("SettingsPanel", () => {
         return new Response(
           JSON.stringify({
             service: "agentforge-api",
-            version: "0.4.0",
+            version: "0.5.0",
             environment: "development",
             demo_mode: true,
             cloud_egress_allowed: false,
@@ -110,7 +110,7 @@ describe("SettingsPanel", () => {
       </QueryProvider>,
     );
 
-    await screen.findByText(/ready • v0\.4\.0 • db=ok/i);
+    await screen.findByText(/ready • v0\.5\.0 • db=ok/i);
     expect(screen.getByText("nvidia/nemotron-3-nano-4b")).toBeInTheDocument();
     expect(screen.getByText(/READ-ONLY • One0\/AgentForge/i)).toBeInTheDocument();
 

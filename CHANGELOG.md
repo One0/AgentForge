@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
+### Added
+- **Developer Journey (`/journey`, `#35`):** Added standalone-safe typed snapshot (`apps/web/src/features/developer-journey/journey-data.ts`) capturing Level 20, verified XP (`6700 XP` across `Missions 001–033 + 009.1`), published ED25519-signed releases, mission timeline, and `32` internal AgentForge achievements (distinct from official GitHub Achievements). Added `DESIGN V2` Dark/Light UI with KPI cards, explicit `Audit Note` surfacing the historical `+225 XP` rollup delta in collapsed `001–024` summary rows, era/category filters, search, `safeGitHubUrl`-validated links, `developer-journey.test.tsx`, and `journey-data.test.ts` parity test against `docs/missions/PROGRESS.md`.
+- **Settings (`/settings`, `#36`):** Activated the final planned navigation item (`11/11` navigation items active; `13/13` static routes incl. `/_not-found`). Extended `preferences-store.ts` with `agentforge.github-default-mode` (`"demo" | "live"`, defaulting to `"demo"`), `resetPreferences()`, and cross-tab `localStorage` clear handling (`event.key === null`). Connected `GitHub Center` to read its default mode from `preferences-store.ts` while preserving per-view overrides. Added read-only runtime diagnostics (`fetchApiReadiness`, `fetchSystemStatus`, `fetchSecurityOverview`, `publicEnv` with boolean-only key presence and independent offline fallback), server-side `.env` boundary notice, `preferences-store.test.ts`, and `settings-panel.test.tsx`.
+- **Retina Showcase Refresh (`#37`):** Extended `scripts/capture_screenshots.py` with Dark/Light Retina screenshots for `/journey` and `/settings` (`19` PNGs + `2` updated `v0.5.0` SVG hero banners = `21` assets covering all `11` active routes).
+
+### Changed
+- Updated `GitHub Center` `User-Agent` to `AgentForge-GitHubCenter/0.5.0`, synced UI progress labels (`Level 20 • 6700 XP`), roadmap snapshot (`v0.1.0 → v0.5.0`), and `demo-data.ts` (`031` -> `done`, adds `034` active), and bumped version across all 4 manifests and `apps/api/uv.lock` from `0.4.0` to `0.5.0`.
+
+### Security
+- Maintained strict read-only configuration boundaries in `/settings`: no `.env`, API keys, GitHub PATs, database passwords, or egress flags can be modified from the browser; credential presence is displayed as boolean indicators only.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added

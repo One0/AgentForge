@@ -264,7 +264,7 @@ class GitHubCenterService:
         headers = {
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "AgentForge-GitHubCenter/0.4.0",
+            "User-Agent": "AgentForge-GitHubCenter/0.5.0",
         }
         token = self._settings.agentforge_github_token.get_secret_value().strip()
         if token:

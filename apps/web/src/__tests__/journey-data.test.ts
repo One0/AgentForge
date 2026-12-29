@@ -49,6 +49,6 @@ describe("journey-data parity with docs/missions/PROGRESS.md", () => {
     }
 
     expect(JOURNEY_ACHIEVEMENTS.map((a) => a.title)).toEqual(titlesFromDoc);
-    expect(titlesFromDoc.length).toBe(31);
+    expect(titlesFromDoc.length).toBe(32);
   });
 });

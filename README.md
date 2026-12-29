@@ -13,7 +13,7 @@
 Built as a modular monolith with multi-agent **Agent Teams**, fail-closed egress policies, outbound secret scanning, daily spend budgets, RBAC cookie sessions, atomic approval gates, pinned multi-arch containers, and ED25519-signed releases.
 
 [![CI](https://github.com/One0/AgentForge/actions/workflows/ci.yml/badge.svg)](https://github.com/One0/AgentForge/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/One0/AgentForge?label=release&color=0ea5e9)](https://github.com/One0/AgentForge/releases/tag/v0.4.0)
+[![Release](https://img.shields.io/github/v/release/One0/AgentForge?label=release&color=0ea5e9)](https://github.com/One0/AgentForge/releases/tag/v0.5.0)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](apps/api/pyproject.toml)
 [![MySQL](https://img.shields.io/badge/MySQL-8.4%20LTS-4479A1?logo=mysql&logoColor=white)](compose.yaml)
@@ -31,7 +31,7 @@ Built as a modular monolith with multi-agent **Agent Teams**, fail-closed egress
 
 | Active Routes | Alembic Migrations | Backend Tests (Branch Cov.) | Frontend Tests | Supply Chain |
 | :---: | :---: | :---: | :---: | :---: |
-| **`9`** (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/audit`, `/login`) | **`5`** (`0001`–`0005`, MySQL `8.4`) | **`135` unit (`89.95%`) + `7` MySQL (`78.87%`)** | **`56` (`23` Vitest suites)** | **ED25519 + `@sha256:` + `gitleaks` + SHA-pinned CI** |
+| **`11`** (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/journey`, `/audit`, `/login`, `/settings`) | **`5`** (`0001`–`0005`, MySQL `8.4`) | **`135` unit (`89.95%`) + `7` MySQL (`78.87%`)** | **`63` (`27` Vitest suites)** | **ED25519 + `@sha256:` + `gitleaks` + SHA-pinned CI** |
 
 ### Command Center (`/`) — Adaptive Dark & Light (`DESIGN V2`)
 
@@ -49,7 +49,7 @@ Built as a modular monolith with multi-agent **Agent Teams**, fail-closed egress
   <img alt="Agent Teams workspace with saved sequential squad, theme-aware team builder, and inherited least-privilege policy" src="docs/assets/agent-teams-dark.png" width="100%" />
 </picture>
 
-### Engineering — GitHub Center (`/github`, Read-Only) — New in `v0.4.0`
+### Engineering — GitHub Center (`/github`, Read-Only)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/github-center-dark.png" />
@@ -57,12 +57,28 @@ Built as a modular monolith with multi-agent **Agent Teams**, fail-closed egress
   <img alt="Read-only GitHub Center showing DEMO SNAPSHOT, pull requests, releases, CI runs, and locked write scopes" src="docs/assets/github-center-dark.png" width="100%" />
 </picture>
 
-### Engineering — Security Center (`/security`, Zero-Egress) — New in `v0.4.0`
+### Engineering — Security Center (`/security`, Zero-Egress)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/security-center-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/security-center-light.png" />
   <img alt="Security Center showing posture checks, least-privilege matrices, redacted MySQL telemetry, and in-memory Outbound Secret Guard Tester" src="docs/assets/security-center-dark.png" width="100%" />
+</picture>
+
+### Growth — Developer Journey (`/journey`) — New in `v0.5.0`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/developer-journey-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/developer-journey-light.png" />
+  <img alt="Developer Journey showing Level 20 progress, verified XP, Audit Note, mission timeline, releases, and internal badges" src="docs/assets/developer-journey-dark.png" width="100%" />
+</picture>
+
+### Growth — Settings (`/settings`, Local Prefs & Read-Only Runtime) — New in `v0.5.0`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/settings-panel-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/settings-panel-light.png" />
+  <img alt="Settings workspace showing browser-local preferences, reset control, boolean-only runtime diagnostics, and read-only .env boundary" src="docs/assets/settings-panel-dark.png" width="100%" />
 </picture>
 
 ### Core Workspaces
@@ -88,7 +104,7 @@ Built as a modular monolith with multi-agent **Agent Teams**, fail-closed egress
 
 #### Command Palette (`⌘K`)
 
-![AgentForge Command Palette indexing all 9 active routes](docs/assets/command-palette-dark.png)
+![AgentForge Command Palette indexing all 11 active routes](docs/assets/command-palette-dark.png)
 
 </details>
 
@@ -101,6 +117,7 @@ Built as a modular monolith with multi-agent **Agent Teams**, fail-closed egress
 Most AI agent demos default to unrestricted shell access, silent cloud calls, unauthenticated endpoints, and raw prompt logging. **AgentForge** takes the opposite engineering stance:
 
 - **Cloud-First strategy, Local-Capable defaults (`ADR-0007`):** Supports **OpenAI**, **Anthropic**, and **Google Gemini** alongside deterministic offline `DemoAdapter` and local **LM Studio / Bionic** (`nvidia/nemotron-3-nano-4b`). Cloud egress stays **off by default** (`AGENTFORGE_ALLOW_CLOUD_EGRESS=false`) until explicitly enabled with spend budgets and outbound secret scanning.
+- **Growth Workspace & Full 11-Route Navigation (`v0.5.0`):** Standalone-safe **Developer Journey** (`/journey`, parity-tested against `docs/missions/PROGRESS.md` with transparent `Audit Note`) and browser-local **Settings** (`/settings`, theme/motion/GitHub default mode preferences, reset control, and boolean-only read-only runtime diagnostics) — activating all `11/11` navigation items.
 - **Engineering Workspace & Isolated Egress (`v0.4.0`):** Strictly read-only **GitHub Center** (`/github`, offline `DEMO SNAPSHOT` + opt-in `api.github.com`) and zero-egress **Security Center** (`/security`, fail-closed posture checks, redacted MySQL `8.4` telemetry, in-memory Outbound Secret Guard Tester). `AGENTFORGE_ALLOW_GITHUB_EGRESS` is isolated from `AGENTFORGE_ALLOW_CLOUD_EGRESS` so read-only GitHub visibility never enables cloud LLM adapters.
 - **Role-based Agent Teams (`v0.3.0`):** Compose least-privilege Agent Studio specialists into `sequential` (step-ordered) or `supervisor` (`plan` -> `specialists` -> `synthesis`) squads with hard turn/token/timeout bounds, inherited locked permissions, and redacted run summaries.
 - **Hardened auth & RBAC (`T-02`):** Stdlib `scrypt` password hashing, opaque SHA-256 `HttpOnly` cookie sessions (`Secure` enforced in `cloud` + `production`), Origin/Referer CSRF validation, persistent login throttling/lockout (`429`), and fail-closed `viewer` < `operator` < `admin` RBAC with no public signup.
@@ -110,9 +127,9 @@ Most AI agent demos default to unrestricted shell access, silent cloud calls, un
 
 ---
 
-## What Ships in `v0.4.0`
+## What Ships in `v0.5.0`
 
-| Area | Implemented in `v0.4.0` | Pre-Rollout / `v0.5.0+` |
+| Area | Implemented in `v0.5.0` | Pre-Rollout / `v0.6.0+` |
 | :--- | :--- | :--- |
 | **Command Center (`/`)** | 5-node Demo pipeline, `LiveWorkflowsPanel`, Approval Gate Inspector, `⌘K` Command Palette, Dark/Light & Reduced Motion (`DESIGN V2`) | Multi-user workspace dashboards & alerting |
 | **Agent Teams (`/teams`)** | Alembic `0005` (`agent_teams`, `agent_team_members`, `agent_team_runs`), `sequential` & `supervisor` orchestration, RBAC, redacted run summaries, theme-aware builder UI, CI MySQL coverage parity | Parallel turn execution, team-level approval gates & workflow linkage |
@@ -121,6 +138,8 @@ Most AI agent demos default to unrestricted shell access, silent cloud calls, un
 | **Workflow Studio (`/workflows`)** | Alembic `0003` (`workflows`, `workflow_runs`, `approvals`), DAG template CRUD, run start/cancel, checkpoint/audit traces, filterable approvals history | Visual drag-and-drop DAG editor & conditional branching |
 | **GitHub Center (`/github`)** | Strictly read-only `GET /api/v1/github/overview` (`demo` + opt-in `live` `api.github.com`), SSRF/URL sanitization, RBAC (`viewer`), locked `git:push`/`git:merge`, isolated `AGENTFORGE_ALLOW_GITHUB_EGRESS` | Webhook event summaries & cached snapshots |
 | **Security Center (`/security`)** | Zero-egress posture checks, allowlist/blocklist matrices, redacted MySQL `8.4` aggregate telemetry (`95%` repo cov.), in-memory `POST /api/v1/security/scan-preview` (`persisted=false`) | Alert exports & automated policy drift notifications |
+| **Developer Journey (`/journey`)** | Standalone-safe progress snapshot synced to `docs/missions/PROGRESS.md` via `journey-data.test.ts`, era/category filters, search, signed release links, and honest `Audit Note` | Live GitHub release feed integration |
+| **Settings (`/settings`)** | Browser-local preferences (`theme`, `reduced-motion`, `GitHub Center` default mode + reset), boolean-only read-only runtime diagnostics with offline fallback, and `.env` boundary notice | Per-user server-side preferences (after MFA/SSO) |
 | **Audit Explorer (`/audit`)** | Strictly read-only `GET /api/v1/audit-logs`, filters, pagination, facets, read-time redaction, XSS-safe `<pre>` rendering | Retention/export automation & SIEM forwarding |
 | **Auth & RBAC (`/login`)** | Alembic `0004` (`users`, `auth_sessions`, `auth_login_attempts`), `scrypt`, `HttpOnly` cookie sessions, CSRF check, lockout (`429`), `bootstrap-admin` CLI (`92%` coverage) | TOTP / passkey MFA & SSO |
 | **VPS Blueprint (`T-14`)** | Multi-arch `@sha256:` pinned `compose.prod.yaml` & Dockerfiles, `caddy validate`, `linux/amd64` buildx checks, hardened HTTP smoke (`cloud` + `production`), and scratch `age` restore drill across 11 MySQL `8.4` tables | Live VPS OS hardening, Let's Encrypt DNS/TLS rollout & off-site backups |
@@ -143,6 +162,8 @@ flowchart LR
         UI_WF["Workflow Studio (/workflows)"]
         UI_GH["GitHub Center (/github)"]
         UI_SC["Security Center (/security)"]
+        UI_DJ["Developer Journey (/journey)"]
+        UI_ST["Settings (/settings)"]
         UI_AU["Audit Explorer (/audit)"]
         UI_LG["Sign In (/login)"]
     end
@@ -339,6 +360,8 @@ Validate the blueprint locally with `make compose-prod-validate`. Before exposin
 | `/workflows` | Workflow Studio | Sequential DAG template CRUD, run start/cancel, checkpoint/audit traces, filterable approvals history |
 | `/github` | GitHub Center | Read-only PRs, signed releases, and CI runs (`DEMO SNAPSHOT` + opt-in `live` `api.github.com`) |
 | `/security` | Security Center | Zero-egress posture checks, policy matrices, redacted MySQL telemetry, and secret guard tester |
+| `/journey` | Developer Journey | Mission timeline, signed releases, internal badges, and `PROGRESS.md` parity tracking |
+| `/settings` | Settings | Browser-local UI preferences, reset control, and boolean-only read-only runtime diagnostics |
 | `/audit` | Audit Explorer | Read-only `audit_logs` explorer with filters, pagination, facets, and redacted `<pre>` payloads |
 | `/login` | Access & Session | Sign-in/out, session status, and session revocation UI |
 
@@ -400,7 +423,7 @@ AgentForge/
 ├── deploy/vps/                    # Caddyfile & .env.prod.example template
 ├── docs/
 │   ├── architecture/              # ARCHITECTURE.md, ERD.md, adr/ADR-0001..0007
-│   ├── assets/                    # 2 SVG banners + 15 Retina screenshots
+│   ├── assets/                    # 2 SVG banners + 19 Retina screenshots
 │   ├── deployment/                # VPS_HARDENING_CHECKLIST.md
 │   ├── design/                    # DESIGN_V2_SUMMARY.md
 │   ├── engineering/               # PROJECT_STATE.md, AI_HANDOFF.md, VERIFICATION.md
@@ -410,7 +433,7 @@ AgentForge/
 ├── compose.yaml                   # Isolated dev MySQL 8.4 LTS (127.0.0.1:3309)
 ├── compose.prod.yaml              # Hardened VPS Compose blueprint (@sha256: pinned)
 ├── Makefile                       # Standardized local dev, DB, QA, ops, and security targets
-└── CHANGELOG.md                   # Keep a Changelog history (v0.4.0 - 2026-12-28)
+└── CHANGELOG.md                   # Keep a Changelog history (v0.5.0 - 2026-12-29)
 ```
 
 ---
@@ -437,7 +460,8 @@ AgentForge/
 - **`v0.2.0` (Released `2026-12-26`):** MySQL `8.4` integration suite, `verify_release.py`, Workflows & atomic Approvals (`0003`) + `/workflows`, read-only `/audit`, `ADR-0007` Cloud-First trio (OpenAI/Anthropic/Gemini) with outbound secret guard and UTC budgets + `/models` budget UI, Auth/RBAC cookie sessions (`0004`) + `/login` + `auth/cli.py` tests, and VPS blueprint (`compose.prod.yaml`, Caddy, `age`).
 - **`v0.3.0` (Released `2026-12-26`):** **Agent Teams** (`0005`: `sequential` / `supervisor` orchestration, RBAC, redacted run summaries, `/teams` UI, CI coverage parity), multi-arch `@sha256:` pinned containers, `linux/amd64` buildx checks, hardened HTTP smoke, scratch `age` restore drill across 11 tables, and refreshed `v0.3.0` Retina showcase.
 - **`v0.4.0` (Released `2026-12-28`):** **Engineering Workspace** — read-only **GitHub Center** (`/github`, `PR #30`), zero-egress **Security Center** (`/security`, `PR #31`, in-memory secret guard tester, redacted MySQL `8.4` telemetry, CI coverage parity), independent `AGENTFORGE_ALLOW_GITHUB_EGRESS` isolation (`PR #32`), and refreshed `v0.4.0` Retina showcase (`15` PNGs + `2` SVGs).
-- **`v0.5.0` (Planned):** Live VPS rollout (OS hardening, DNS/TLS, off-site backups), dedicated indexed usage ledger (`T-11`), MFA/passkeys (`T-02`), isolated tool execution sandboxing (`T-03`/`T-12`), and DNS rebinding protections for non-allowlisted external hosts.
+- **`v0.5.0` (Released `2026-12-29`):** **Growth Workspace & Full 11-Route Navigation** — **Developer Journey** (`/journey`, `PR #35`, parity test vs. `PROGRESS.md`, `Audit Note`), **Settings** (`/settings`, `PR #36`, local preferences + reset, `GitHub Center` default mode, boolean-only read-only diagnostics), and refreshed `v0.5.0` Retina showcase (`19` PNGs + `2` SVGs = `21` assets).
+- **`v0.6.0` (Planned):** Live VPS rollout (OS hardening, DNS/TLS, off-site backups), dedicated indexed usage ledger (`T-11`), MFA/passkeys (`T-02`), isolated tool execution sandboxing (`T-03`/`T-12`), and DNS rebinding protections for non-allowlisted external hosts.
 
 ---
 
