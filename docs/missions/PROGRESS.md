@@ -3,11 +3,11 @@
 - **Developer Level:** Level 20 (Engineering Release Captain)
 - **Verified XP:** `6200 XP`
 - **Latest Release:** `v0.4.0 — Engineering Workspace, Egress Isolation & Retina Showcase` (`c2e3346`, signed tag & GitHub Release live)
-- **Current Version:** `0.4.0` (`v0.5.0-dev` horizon next)
-- **Active Branch:** `docs/close-mission-031` (base `main` @ `c2e3346`)
-- **Active Pull Request:** None (PR #34 planned for Mission 031 close-out)
-- **Current Quality Gate:** Mission 031 **`PASS`** (`v0.4.0` released; `PR #34` docs close-out in progress)
-- **Next Objective:** Select **Mission 032 (`v0.5.0-dev`)** — Usage Ledger (`T-11`), TOTP MFA (`T-02`), isolated tool execution sandbox (`T-03`/`T-12`), or live VPS rollout.
+- **Current Version:** `0.4.0` (`v0.5.0-dev` in progress)
+- **Active Branch:** `feature/developer-journey` (base `main` @ `f97825a`)
+- **Active Pull Request:** None (PR #35 planned for Mission 032)
+- **Current Quality Gate:** Mission 032 (`NOT RUN` — implementation in progress)
+- **Next Objective:** Ship **Developer Journey** (`/journey`, PR #35), then **Settings** (`/settings`, Mission 033) under `v0.5.0-dev`.
 
 ## Mission Tracker (Active Window)
 | ID | Mission | Reward | Status | Verified XP |
@@ -23,6 +23,7 @@
 | 029 | Engineering: Security Center (`/security`, posture & tester, `PR #31`, `9aac7e0`) | 250 XP | PASS | 250 XP |
 | 030 | Security Isolation: Split `AGENTFORGE_ALLOW_GITHUB_EGRESS` (`PR #32`, `ad031da`) | 200 XP | PASS | 200 XP |
 | 031 | Release `AgentForge v0.4.0` (`PR #33`, `c2e3346`, signed tag & GitHub Release) | 250 XP | PASS | 250 XP |
+| 032 | Growth: Developer Journey (`/journey`, parity test & XP sync) | 250 XP | IN PROGRESS | 0 XP |
 
 ## Achievements (AgentForge Internal — distinct from official GitHub Achievements)
 - *First Signed Commit* (002) · *Repository Launched* (003) · *First Green CI* (004) · *Database Keeper* (005) · *Blueprint Architect* (006)

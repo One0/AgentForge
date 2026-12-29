@@ -102,8 +102,7 @@ export const NAV_ITEMS: ReadonlyArray<NavItem> = [
     label: "Developer Journey",
     href: "/journey",
     section: "Growth",
-    versionTag: "v0.5",
-    status: "planned",
+    status: "active",
     icon: Trophy,
   },
   {
