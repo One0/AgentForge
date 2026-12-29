@@ -3,18 +3,20 @@
 - **Last Updated:** 2026-12-29
 - **Target Repository:** `https://github.com/One0/AgentForge` (`PUBLIC`, default branch `main`, `apache-2.0`, 20 topics configured)
 - **Local Directory:** `/Users/przemek/Developer/AgentForge`
-- **Active Branch:** `feature/settings-page` (base `main` @ `bc84129`)
+- **Active Branch:** `chore/release-v050` (base `main` @ `4ec1a30`)
 - **Latest Published Release:** **`v0.4.0 — Engineering Workspace, Egress Isolation & Retina Showcase`** (`c2e3346`, ED25519-signed tag, GitHub Release live)
-- **Previous Releases:** `v0.3.0` (`67bfd36`), `v0.2.0` (`4c8d4fb`), `v0.1.0` (`c28ffe8`) — immutable
-- **Current Version:** `0.4.0` (`v0.5.0-dev` cycle in progress)
+- **Target Release:** **`v0.5.0`** (release preparation in progress)
+- **Previous Releases:** `v0.4.0` (`c2e3346`), `v0.3.0` (`67bfd36`), `v0.2.0` (`4c8d4fb`), `v0.1.0` (`c28ffe8`) — immutable
+- **Current Version:** `0.4.0` (bumping to `0.5.0` in Mission 034)
 - **License:** Apache-2.0 (`ADR-0002`)
 - **Author / Copyright Holder:** Internet Terminal Advanced Technologies Sp. z o.o.
 - **Accepted Design:** `DESIGN V2`
 - **Python Runtime:** `3.14.7` via `uv` (`apps/api/.python-version`, `apps/api/uv.lock`)
 - **Frontend Runtime:** Node.js `v24.22.1`, pnpm `12.25.1` (`apps/web`, Next.js `16.5.3` `output: "standalone"`, React `19.3.1`, TypeScript `6.0.3`, Tailwind `4.3.5`, Vitest `5.1.2`, `@tanstack/react-query`)
-- **Active Web Routes:** `/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/journey`, `/audit`, `/login` (`/settings` in Mission 033 — completes all 11 navigation items)
-- **Showcase Assets & Scripts:** `docs/assets/` (`17` assets: `2` SVG banners + `15` Retina `2880x1800` PNGs), `scripts/seed_showcase_agents.py`, `scripts/seed_showcase_teams.py`, `scripts/capture_screenshots.py`
+- **Active Web Routes:** `/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/journey`, `/audit`, `/login`, `/settings` (`11/11` navigation items active; `13/13` static routes incl. `/_not-found`)
+- **Growth Section:** `Developer Journey` (`/journey`, `PR #35`, standalone-safe data snapshot & parity test) and `Settings` (`/settings`, `PR #36`, local preferences reset & read-only runtime diagnostics)
+- **Showcase Assets & Scripts:** `docs/assets/` (`17` assets currently; target `21` assets: `2` SVG banners + `19` Retina `2880x1800` PNGs in Mission 034)
 - **Database:** `compose.yaml` Docker `mysql:8.4` on `127.0.0.1:3309`; Alembic revision `0005_agent_teams_tables (head)`
-- **Completed Missions:** `001`–`032` + hotfix `009.1` (`6450 XP`, Level 20 — Engineering Release Captain)
-- **Active Mission:** `033 — Growth: Settings (/settings)` (`250 XP`)
-- **Next Horizon (`v0.5.0-dev`):** Dedicated usage ledger (`T-11`), TOTP MFA (`T-02`), isolated tool execution sandbox (`T-03`/`T-12`), live VPS rollout when provisioned, `v0.5.0` release
+- **Completed Missions:** `001`–`033` + hotfix `009.1` (`6700 XP`, Level 20 — Engineering Release Captain)
+- **Active Mission:** `034 — Release AgentForge v0.5.0` (`250 XP` -> `6950 XP`, Level 20)
+- **Next Horizon (`v0.6.0-dev`):** Dedicated usage ledger (`T-11`), TOTP MFA (`T-02`), isolated tool execution sandbox (`T-03`/`T-12`), live VPS rollout (`T-14`) when provisioned

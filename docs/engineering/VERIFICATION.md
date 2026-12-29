@@ -364,7 +364,17 @@ Allowed statuses only: `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `NOT RUN`.
 ## Mission 033 — Settings (2026-12-29)
 | Check | Evidence / Notes | Status |
 | :--- | :--- | :---: |
-| Read-only pre-flight (`preferences-store.ts`, `env.ts`, `system-client.ts`, `github-center.tsx`, `navigation.ts`) | Completed on `main` @ `bc84129` | PASS |
-| `/settings` UI, `preferences-store.ts` extension, `github-center.tsx` default mode & XP sync (`6450 XP`) | Pending Step 2 | NOT RUN |
-| `preferences-store.test.ts`, `settings-panel.test.tsx`, `journey-data.test.ts` parity (`31` badges) | Pending Step 2 | NOT RUN |
-| `make release-check`, `make secret-check`, ED25519 & CI (`PR #36`) | Pending Step 3 | NOT RUN |
+| Full local `make release-check` (`52a7743` code, egress flags `false`) | `VERSION_CHECK` (`0.4.0` x4), `DOCS_CHECK` (`25` `.md`, `17` assets, `0` issues), `uv lock` (`42`, `5ms`), `Ruff` (`111`), `mypy --strict` (`105`), `135 passed` (`89.95%`), `Vitest` `27/27` / `63/63`, `next build` `13/13` routes incl. `/settings` | PASS |
+| Post-commit `make secret-check` & ED25519 | `83 commits scanned`, `~2.20 MB` in `574ms`, `no leaks found`; `b3fc29b` and `52a7743` signed | PASS |
+| GitHub Actions CI (`PR #36` `52a7743` & `main` `4ec1a30`) | PR run `52503402554` (`Backend` `20s`, `MySQL 8.4` `42s`, `Frontend` `47s`); `main` run `52503958269` (`Frontend` `42s`, `Backend` `20s`, `MySQL 8.4` `45s`) | PASS |
+| PR #36 merged into `main` | Merge commit `4ec1a30` (`18 files changed, 800 insertions(+), 39 deletions(-)`); branch deleted locally and remotely | PASS |
+| Manual browser walkthrough (`/settings`) | Not explicitly confirmed in chat log yet (folded into Mission 034 11-route check) | NOT RUN |
+
+## Mission 034 — Release `AgentForge v0.5.0` (2026-12-29)
+| Check | Evidence / Notes | Status |
+| :--- | :--- | :---: |
+| Read-only release pre-flight (`0.4.0` refs, `capture_screenshots.py`, `CHANGELOG.md`, `README.md`) | Pending Step 2 | NOT RUN |
+| Version bump `0.5.0` (4 manifests + `uv.lock`), `CHANGELOG.md`, `README.md`, SVG banners & UI/journey sync | Pending release patch | NOT RUN |
+| Retina screenshots (`/journey`, `/settings` + refresh -> `19` PNGs) & `docs/assets/` check | Pending capture | NOT RUN |
+| Consolidated 11-route browser walkthrough (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/journey`, `/audit`, `/login`, `/settings`) | Pending owner check | NOT RUN |
+| `make release-check`, `make api-test-mysql`, `make secret-check`, PR #37 CI, signed tag `v0.5.0` & GitHub Release | Pending PR & tag | NOT RUN |

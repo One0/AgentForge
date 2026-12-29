@@ -153,7 +153,7 @@ export function DeveloperJourney() {
             {DEVELOPER_JOURNEY_SNAPSHOT.verifiedXp.toLocaleString("en-US")} XP
           </p>
           <p className="mt-1 font-mono text-xs text-[var(--af-text-muted)]">
-            Missions 001–032 + 009.1
+            Missions 001–033 + 009.1
           </p>
         </div>
 

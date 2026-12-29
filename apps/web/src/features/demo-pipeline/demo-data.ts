@@ -163,5 +163,6 @@ export const ROADMAP_SNAPSHOT: ReadonlyArray<MilestoneItem> = [
   { id: "025", label: "VPS Pre-Rollout Gate", status: "done" },
   { id: "026", label: "Agent Teams", status: "done" },
   { id: "027", label: "Release v0.3.0", status: "done" },
-  { id: "031", label: "Release v0.4.0", status: "active" },
+  { id: "031", label: "Release v0.4.0", status: "done" },
+  { id: "034", label: "Release v0.5.0", status: "active" },
 ];

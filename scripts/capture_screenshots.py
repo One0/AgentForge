@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture Retina (2x) screenshots of AgentForge v0.4.0 and update README.md Preview."""
+"""Capture Retina (2x) screenshots of AgentForge v0.5.0 and update README.md Preview."""
 
 from __future__ import annotations
 
@@ -134,6 +134,34 @@ SHOTS: tuple[ShotSpec, ...] = (
         theme="light",
         wait_text="Runtime Posture Checks",
         label="Security Center (/security) — Light",
+    ),
+    ShotSpec(
+        filename="developer-journey-dark.png",
+        route="/journey",
+        theme="dark",
+        wait_text="Mission Timeline",
+        label="Developer Journey (/journey) — Dark",
+    ),
+    ShotSpec(
+        filename="developer-journey-light.png",
+        route="/journey",
+        theme="light",
+        wait_text="Mission Timeline",
+        label="Developer Journey (/journey) — Light",
+    ),
+    ShotSpec(
+        filename="settings-panel-dark.png",
+        route="/settings",
+        theme="dark",
+        wait_text="Local Workspace Preferences",
+        label="Settings (/settings) — Dark",
+    ),
+    ShotSpec(
+        filename="settings-panel-light.png",
+        route="/settings",
+        theme="light",
+        wait_text="Local Workspace Preferences",
+        label="Settings (/settings) — Light",
     ),
     ShotSpec(
         filename="audit-explorer-dark.png",
@@ -422,7 +450,7 @@ def build_preview_markdown(out_dir: Path) -> str:
         "",
         "| Active Routes | Alembic Migrations | Backend Tests (Branch Cov.) | Frontend Tests | Supply Chain |",
         "| :---: | :---: | :---: | :---: | :---: |",
-        "| **`9`** (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/audit`, `/login`) | **`5`** (`0001`–`0005`, MySQL `8.4`) | **`135` unit (`89.95%`) + `7` MySQL (`78.87%`)** | **`56` (`23` Vitest suites)** | **ED25519 + `@sha256:` + `gitleaks` + SHA-pinned CI** |",
+        "| **`11`** (`/`, `/models`, `/agents`, `/workflows`, `/teams`, `/github`, `/security`, `/journey`, `/audit`, `/login`, `/settings`) | **`5`** (`0001`–`0005`, MySQL `8.4`) | **`135` unit (`89.95%`) + `7` MySQL (`78.87%`)** | **`63` (`27` Vitest suites)** | **ED25519 + `@sha256:` + `gitleaks` + SHA-pinned CI** |",
         "",
         "### Command Center (`/`) — Adaptive Dark & Light (`DESIGN V2`)",
         "",
@@ -457,7 +485,7 @@ def build_preview_markdown(out_dir: Path) -> str:
     if has_asset("github-center-dark.png") and has_asset("github-center-light.png"):
         lines.extend(
             [
-                "### Engineering — GitHub Center (`/github`, Read-Only) — New in `v0.4.0`",
+                "### Engineering — GitHub Center (`/github`, Read-Only)",
                 "",
                 "<picture>",
                 '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/github-center-dark.png" />',
@@ -471,12 +499,40 @@ def build_preview_markdown(out_dir: Path) -> str:
     if has_asset("security-center-dark.png") and has_asset("security-center-light.png"):
         lines.extend(
             [
-                "### Engineering — Security Center (`/security`, Zero-Egress) — New in `v0.4.0`",
+                "### Engineering — Security Center (`/security`, Zero-Egress)",
                 "",
                 "<picture>",
                 '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/security-center-dark.png" />',
                 '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/security-center-light.png" />',
                 '  <img alt="Security Center showing posture checks, least-privilege matrices, redacted MySQL telemetry, and in-memory Outbound Secret Guard Tester" src="docs/assets/security-center-dark.png" width="100%" />',
+                "</picture>",
+                "",
+            ]
+        )
+
+    if has_asset("developer-journey-dark.png") and has_asset("developer-journey-light.png"):
+        lines.extend(
+            [
+                "### Growth — Developer Journey (`/journey`) — New in `v0.5.0`",
+                "",
+                "<picture>",
+                '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/developer-journey-dark.png" />',
+                '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/developer-journey-light.png" />',
+                '  <img alt="Developer Journey showing Level 20 progress, verified XP, Audit Note, mission timeline, releases, and internal badges" src="docs/assets/developer-journey-dark.png" width="100%" />',
+                "</picture>",
+                "",
+            ]
+        )
+
+    if has_asset("settings-panel-dark.png") and has_asset("settings-panel-light.png"):
+        lines.extend(
+            [
+                "### Growth — Settings (`/settings`, Local Prefs & Read-Only Runtime) — New in `v0.5.0`",
+                "",
+                "<picture>",
+                '  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/settings-panel-dark.png" />',
+                '  <source media="(prefers-color-scheme: light)" srcset="docs/assets/settings-panel-light.png" />',
+                '  <img alt="Settings workspace showing browser-local preferences, reset control, boolean-only runtime diagnostics, and read-only .env boundary" src="docs/assets/settings-panel-dark.png" width="100%" />',
                 "</picture>",
                 "",
             ]
@@ -511,7 +567,7 @@ def build_preview_markdown(out_dir: Path) -> str:
     if has_asset("command-palette-dark.png"):
         extras.append(
             "#### Command Palette (`⌘K`)\n\n"
-            "![AgentForge Command Palette indexing all 9 active routes](docs/assets/command-palette-dark.png)"
+            "![AgentForge Command Palette indexing all 11 active routes](docs/assets/command-palette-dark.png)"
         )
     if extras:
         lines.extend(
@@ -545,6 +601,10 @@ def update_readme_file(readme_path: Path, out_dir: Path) -> None:
         "github-center-light.png",
         "security-center-dark.png",
         "security-center-light.png",
+        "developer-journey-dark.png",
+        "developer-journey-light.png",
+        "settings-panel-dark.png",
+        "settings-panel-light.png",
         "audit-explorer-dark.png",
     ]
     missing = [name for name in required if not (out_dir / name).is_file()]

@@ -47,9 +47,9 @@ export interface DeveloperJourneySnapshot {
 export const DEVELOPER_JOURNEY_SNAPSHOT: DeveloperJourneySnapshot = {
   level: 20,
   rank: "Engineering Release Captain",
-  verifiedXp: 6450,
-  currentVersion: "0.4.0",
-  activeHorizon: "v0.5.0-dev",
+  verifiedXp: 6700,
+  currentVersion: "0.5.0",
+  activeHorizon: "v0.6.0-dev",
   sourceDoc: "docs/missions/PROGRESS.md",
   repoUrl: "https://github.com/One0/AgentForge",
 };
@@ -174,6 +174,15 @@ export const JOURNEY_MISSIONS: ReadonlyArray<JourneyMissionEntry> = [
     status: "PASS",
     reference: "PR #35 (bc84129)",
   },
+  {
+    id: "033",
+    title: "Growth: Settings (/settings, local preferences & read-only diagnostics)",
+    era: "v0.5.0",
+    rewardXp: 250,
+    verifiedXp: 250,
+    status: "PASS",
+    reference: "PR #36 (4ec1a30)",
+  },
 ];
 
 export const JOURNEY_RELEASES: ReadonlyArray<JourneyReleaseEntry> = [
@@ -263,4 +272,5 @@ export const JOURNEY_ACHIEVEMENTS: ReadonlyArray<JourneyAchievementEntry> = [
   { title: "Egress Separator", missionRef: "030", category: "Security", era: "v0.4.0" },
   { title: "v0.4.0 Release Captain", missionRef: "031", category: "Release", era: "v0.4.0" },
   { title: "Pathfinder Chronicler", missionRef: "032", category: "Engineering", era: "v0.5.0" },
+  { title: "Workspace Customizer", missionRef: "033", category: "Engineering", era: "v0.5.0" },
 ];
